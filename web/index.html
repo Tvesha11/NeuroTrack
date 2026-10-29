@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -18,21 +18,68 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NeuroTrack — learns your normal, notices change</title>
+  <meta name="description" content="A few minutes of games and a sleep log each day, compared with your own baseline — so meaningful change can be noticed early. A research screening tool, never a diagnosis.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3F5FB">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A1020">
+
+  <!-- Link previews -->
+  <meta property="og:title" content="NeuroTrack — your brain’s personal baseline">
+  <meta property="og:description" content="Learns your normal from one-minute games and a sleep log, then gently notices when something changes.">
+  <meta property="og:image" content="icons/Icon-512.png">
+  <meta property="og:type" content="website">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="neurotrack">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NeuroTrack">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>neurotrack</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- A calm loader in the site's own colours while Flutter starts. -->
+  <style>
+    :root { color-scheme: light dark; --bg: #F3F5FB; --ink: #454E70; --glow-a: rgba(124, 127, 245, .28); --glow-b: rgba(82, 205, 208, .22); }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0A1020; --ink: #AAB3D2; --glow-a: rgba(91, 95, 224, .45); --glow-b: rgba(31, 143, 154, .35); }
+    }
+    html, body { height: 100%; margin: 0; }
+    body { background: var(--bg); }
+    #nt-loader {
+      position: fixed; inset: 0; display: grid; place-items: center;
+      background:
+        radial-gradient(60vmax 60vmax at 12% 8%, var(--glow-a), transparent 60%),
+        radial-gradient(55vmax 55vmax at 92% 96%, var(--glow-b), transparent 60%),
+        var(--bg);
+      font: 500 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+      color: var(--ink);
+      transition: opacity .45s ease;
+    }
+    #nt-loader.done { opacity: 0; pointer-events: none; }
+    #nt-loader .mark { display: grid; justify-items: center; gap: 18px; }
+    #nt-loader img { width: 84px; height: 84px; border-radius: 22px; box-shadow: 0 18px 40px -16px rgba(42, 35, 120, .55); animation: nt-breathe 2.4s ease-in-out infinite; }
+    @keyframes nt-breathe { 50% { transform: scale(1.05); box-shadow: 0 24px 50px -16px rgba(42, 35, 120, .7); } }
+    @media (prefers-reduced-motion: reduce) { #nt-loader img { animation: none; } }
+  </style>
 </head>
 <body>
+  <div id="nt-loader" role="status" aria-label="Loading NeuroTrack">
+    <div class="mark">
+      <img src="icons/Icon-192.png" alt="">
+      <span>Learns your normal. Notices change.</span>
+    </div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var loader = document.getElementById('nt-loader');
+      if (!loader) return;
+      loader.classList.add('done');
+      setTimeout(function () { loader.remove(); }, 500);
+    });
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

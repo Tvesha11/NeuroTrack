@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "604257804659",
+    "project_id": "neurotrack-79634",
+    "storage_bucket": "neurotrack-79634.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:604257804659:android:6b7e7c7056425fe279a506",
+        "android_client_info": {
+          "package_name": "com.athena.neurotrack"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBpe6Hmb_1zckj3So9GgkpsNhne1Ii30vA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

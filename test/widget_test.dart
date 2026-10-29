@@ -1,30 +1,74 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+// Layout smoke tests: one codebase, two experiences — the app on phones and
+// a website on wide screens and in browsers.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:neurotrack/app.dart';
+import 'package:neurotrack/core/widgets/capsule_nav_bar.dart';
+import 'package:neurotrack/data/models/user_profile.dart';
+import 'package:neurotrack/data/services/auth_service.dart';
+import 'package:neurotrack/data/services/data_repository.dart';
+import 'package:neurotrack/data/services/demo_seed.dart';
+import 'package:neurotrack/features/landing/landing_page.dart';
+import 'package:neurotrack/features/shell/web_chrome.dart';
+import 'package:neurotrack/state/providers.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:neurotrack/main.dart';
+import 'helpers/fonts.dart';
+
+const _user = AppUser(uid: 'u1', email: 'volunteer@example.com', displayName: 'Asha Rao', providers: ['password']);
+
+Future<void> _pumpApp(WidgetTester tester, {required Size size, bool signedIn = true, bool web = false}) async {
+  tester.view.physicalSize = size * 2;
+  tester.view.devicePixelRatio = 2;
+  addTearDown(tester.view.reset);
+  SharedPreferences.setMockInitialValues({'onboardingSeen': true, 'themeMode': 'light'});
+  final prefs = await SharedPreferences.getInstance();
+  final demo = DemoSeed.generate(DateTime.now());
+  final repo = LocalDataRepository(sessions: demo.sessions, sleep: demo.sleep);
+  await repo.saveProfile(const UserProfile(uid: 'u1', name: 'Asha Rao', consentScreening: true, complete: true));
+  final container = ProviderContainer(overrides: [
+    appConfigProvider.overrideWithValue(AppConfig(firebaseReady: false, web: web)),
+    prefsProvider.overrideWithValue(prefs),
+    authServiceProvider.overrideWithValue(PreviewAuthService(signedIn: signedIn ? _user : null)),
+    repositoryProvider.overrideWithValue(repo),
+  ]);
+  addTearDown(container.dispose);
+  container.read(splashDoneProvider.notifier).finish();
+  await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const NeuroTrackApp()));
+  for (var i = 0; i < 12; i++) {
+    await tester.pump(const Duration(milliseconds: 120));
+  }
+}
+
+Future<void> _unmount(WidgetTester tester) async {
+  await tester.pumpWidget(const SizedBox());
+  await tester.pump(const Duration(seconds: 1));
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  setUpAll(loadAppFonts);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  testWidgets('phones get the floating capsule tab bar', (tester) async {
+    await _pumpApp(tester, size: const Size(393, 852));
+    expect(find.byType(CapsuleNavBar), findsOneWidget);
+    expect(find.byType(WebTopBar), findsNothing);
+    expect(find.text('Today'), findsWidgets);
+    await _unmount(tester);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  testWidgets('wide screens get the website top bar', (tester) async {
+    await _pumpApp(tester, size: const Size(1440, 900));
+    expect(find.byType(WebTopBar), findsOneWidget);
+    final capsule = tester.widget<CapsuleNavBar>(find.byType(CapsuleNavBar));
+    expect(capsule.inline, isTrue, reason: 'the capsule lives inside the top bar on the website');
+    await _unmount(tester);
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  testWidgets('browsers open on the landing page when signed out', (tester) async {
+    await _pumpApp(tester, size: const Size(1440, 900), signedIn: false, web: true);
+    expect(find.byType(LandingPage), findsOneWidget);
+    expect(find.text('Get started'), findsWidgets);
+    await _unmount(tester);
   });
 }

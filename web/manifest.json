@@ -1,12 +1,12 @@
 {
-    "name": "neurotrack",
-    "short_name": "neurotrack",
+    "name": "NeuroTrack",
+    "short_name": "NeuroTrack",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#0A1020",
+    "theme_color": "#7C7FF5",
+    "description": "Learns your normal from one-minute games and a sleep log, then gently notices when something changes.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

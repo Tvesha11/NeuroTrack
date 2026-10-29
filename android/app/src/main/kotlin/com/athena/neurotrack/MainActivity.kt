@@ -1,4 +1,4 @@
-package com.example.neurotrack
+package com.athena.neurotrack
 
 import io.flutter.embedding.android.FlutterActivity
 

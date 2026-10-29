@@ -1,0 +1,47 @@
+rules_version = '2';
+
+// NeuroTrack — every participant can read and write only their own data.
+// Researchers export consented data with the Admin SDK (which bypasses
+// these rules); filter on users/{uid}.consentResearch == true.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly([
+          'name', 'email', 'photoUrl', 'ageRange', 'sex', 'handedness', 'education', 'region',
+          'stroopLanguage', 'consentScreening', 'consentResearch', 'consentAt',
+          'createdAt', 'updatedAt', 'complete'
+        ])
+        && (!('consentResearch' in request.resource.data) || request.resource.data.consentResearch is bool);
+
+      // One document per completed task. Immutable once written, so the
+      // research record can't be edited after the fact.
+      match /sessions/{sessionId} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && request.resource.data.game is string
+          && request.resource.data.features is map
+          && request.resource.data.startedAt is timestamp
+          && request.resource.data.durationMs is int;
+        allow update: if false;
+      }
+
+      // One document per night, keyed by wake date (yyyy-MM-dd).
+      match /sleep/{nightId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.bedtime is timestamp
+          && request.resource.data.wakeTime is timestamp
+          && request.resource.data.wakeTime > request.resource.data.bedtime
+          && request.resource.data.awakenings is int
+          && request.resource.data.restlessness >= 1 && request.resource.data.restlessness <= 5
+          && request.resource.data.quality >= 1 && request.resource.data.quality <= 5;
+      }
+    }
+  }
+}
