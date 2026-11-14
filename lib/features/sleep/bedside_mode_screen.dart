@@ -165,7 +165,7 @@ class _BedsideModeScreenState extends ConsumerState<BedsideModeScreen> {
                 children: [
                   GlassIconButton(icon: CupertinoIcons.chevron_back, semanticLabel: 'Back', onPressed: () => Navigator.of(context).maybePop()),
                   const Spacer(),
-                  Text('BEDSIDE MODE · EXPERIMENTAL', style: NTType.overline.copyWith(color: NTColors.lavender)),
+                  Text('BEDSIDE MODE · EXPERIMENTAL', style: NTType.overline.copyWith(color: NTColors.mist)),
                   const SizedBox(height: Space.sm),
                   Text('Let your phone feel the night', style: NTType.largeTitle.copyWith(color: p.textPrimary)),
                   const SizedBox(height: Space.md),
@@ -189,7 +189,7 @@ class _BedsideModeScreenState extends ConsumerState<BedsideModeScreen> {
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Icon(icon, size: 18, color: NTColors.lavender),
+                                Icon(icon, size: 18, color: NTColors.mist),
                                 const SizedBox(width: Space.md),
                                 Expanded(child: Text(text, style: NTType.subhead.copyWith(color: p.textPrimary, fontWeight: FontWeight.w400))),
                               ],

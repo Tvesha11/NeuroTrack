@@ -13,8 +13,6 @@ import 'core/widgets/buttons.dart';
 import 'core/widgets/logo.dart';
 import 'core/widgets/page.dart';
 import 'features/auth/welcome_screen.dart';
-import 'features/landing/landing_page.dart';
-import 'features/onboarding/onboarding_screen.dart';
 import 'features/setup/profile_setup_screen.dart';
 import 'features/shell/main_shell.dart';
 import 'features/shell/web_chrome.dart';
@@ -60,9 +58,9 @@ class NeuroTrackApp extends ConsumerWidget {
 Widget _webTopBar(BuildContext context) => const WebTopBar();
 Widget _siteFooter(BuildContext context) => const SiteFooter();
 
-/// Decides what the person sees. App: opening animation → onboarding /
-/// welcome → profile setup → the app. Website: landing page → profile
-/// setup → the app. Any change of signed-in user clears pushed routes.
+/// Decides what the person sees. App: opening animation → welcome (sign in
+/// / sign up) → profile setup → the app. Website: the same, without the
+/// opening animation. Any change of signed-in user clears pushed routes.
 class RootGate extends ConsumerWidget {
   const RootGate({super.key});
 
@@ -82,11 +80,7 @@ class RootGate extends ConsumerWidget {
       if (!auth.hasValue) {
         child = const _Loading();
       } else if (user == null) {
-        child = web
-            ? const LandingPage()
-            : ref.watch(settingsProvider).onboardingSeen
-                ? const WelcomeScreen()
-                : const OnboardingScreen();
+        child = const WelcomeScreen();
       } else {
         final profile = ref.watch(profileProvider);
         if (profile.hasError && !profile.hasValue) {

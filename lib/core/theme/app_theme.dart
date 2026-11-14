@@ -7,7 +7,7 @@ import 'typography.dart';
 
 ThemeData buildNeuroTheme(NTPalette p) {
   final brightness = p.isDark ? Brightness.dark : Brightness.light;
-  final scheme = ColorScheme.fromSeed(seedColor: NTColors.violet, brightness: brightness).copyWith(
+  final scheme = ColorScheme.fromSeed(seedColor: NTColors.blue, brightness: brightness).copyWith(
     primary: p.accent,
     onPrimary: Colors.white,
     secondary: NTColors.cyan,
@@ -73,7 +73,7 @@ ThemeData buildNeuroTheme(NTPalette p) {
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
-      backgroundColor: p.isDark ? const Color(0xFF1C2444) : const Color(0xFF141B38),
+      backgroundColor: p.isDark ? const Color(0xFF242A33) : const Color(0xFF1D1D1F),
       contentTextStyle: NTType.subhead.copyWith(color: Colors.white),
       shape: const StadiumBorder(),
       elevation: 0,

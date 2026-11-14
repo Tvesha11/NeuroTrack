@@ -349,10 +349,12 @@ class _HeroCard extends StatelessWidget {
           Container(height: 0.6, color: p.hairline),
           const SizedBox(height: Space.md),
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               for (final d in Domain.values)
-                Expanded(
+                Flexible(
                   child: Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       Container(
                         width: 9,
@@ -457,7 +459,7 @@ class _CheckInCard extends ConsumerWidget {
                 value: v,
                 minHeight: 7,
                 backgroundColor: p.textPrimary.withValues(alpha: 0.08),
-                valueColor: const AlwaysStoppedAnimation(NTColors.lavender),
+                valueColor: const AlwaysStoppedAnimation(NTColors.mist),
               ),
             ),
           ),
@@ -617,7 +619,7 @@ class _StatsRow extends StatelessWidget {
     final items = [
       (CupertinoIcons.flame_fill, NTColors.tileWarm, '${report.streak}', report.streak == 1 ? 'day streak' : 'day streak'),
       (CupertinoIcons.bolt_fill, NTColors.tileSky, '${report.totalSessions}', 'tasks played'),
-      (CupertinoIcons.calendar, NTColors.tileIris, '${report.activeDays}', 'active days'),
+      (CupertinoIcons.calendar, NTColors.tileOcean, '${report.activeDays}', 'active days'),
     ];
     return Row(
       children: [

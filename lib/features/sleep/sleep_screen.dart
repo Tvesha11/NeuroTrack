@@ -69,7 +69,7 @@ class SleepScreen extends ConsumerWidget {
     final bedsideTile = _ActionTile(
       icon: CupertinoIcons.bed_double_fill,
       gradient: NTColors.tileSky,
-      title: 'Bedside Mode',
+      title: wide ? 'Bedside Mode' : 'Bedside',
       subtitle: wide ? 'Your phone’s motion sensor tracks the night' : 'Motion sensor',
       onTap: () => _bedside(context),
     );
@@ -174,12 +174,16 @@ class SleepScreen extends ConsumerWidget {
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(Space.gutter, Space.lg, Space.gutter, 0),
             sliver: SliverToBoxAdapter(
-              child: Row(
-                children: [
-                  Expanded(child: logTile),
-                  const SizedBox(width: Space.md),
-                  Expanded(child: bedsideTile),
-                ],
+              // Equal heights even when a label wraps at large text sizes.
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(child: logTile),
+                    const SizedBox(width: Space.md),
+                    Expanded(child: bedsideTile),
+                  ],
+                ),
               ),
             ),
           ),

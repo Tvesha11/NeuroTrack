@@ -74,7 +74,7 @@ class NeuroMarkPainter extends CustomPainter {
         ..strokeWidth = s * 0.027
         ..strokeCap = StrokeCap.round
         ..shader = SweepGradient(
-          colors: const [Color(0xFF52CDD0), Color(0xFFB0A1FF), Color(0xFF7C7FF5), Color(0xFF8FD8F0), Color(0xFF52CDD0)],
+          colors: const [Color(0xFF52CDD0), Color(0xFF9CC8F2), Color(0xFF3A8DDE), Color(0xFF8FD8F0), Color(0xFF52CDD0)],
           stops: const [0, 0.3, 0.55, 0.8, 1],
         ).createShader(arcRect);
       const sweep = (180 - 2 * gap) * math.pi / 180;
@@ -96,7 +96,7 @@ class NeuroMarkPainter extends CustomPainter {
             ..strokeCap = StrokeCap.round
             ..strokeJoin = StrokeJoin.round
             ..maskFilter = MaskFilter.blur(BlurStyle.normal, s * 0.035)
-            ..shader = const LinearGradient(colors: [Color(0xCC8F7BF7), Color(0xCC52CDD0)]).createShader(rect)
+            ..shader = const LinearGradient(colors: [Color(0xCC5AB8F5), Color(0xCC52CDD0)]).createShader(rect)
             ..color = Colors.white.withValues(alpha: glow),
         );
       }
@@ -107,7 +107,7 @@ class NeuroMarkPainter extends CustomPainter {
           ..strokeWidth = s * 0.058
           ..strokeCap = StrokeCap.round
           ..strokeJoin = StrokeJoin.round
-          ..shader = const LinearGradient(colors: [Color(0xFFFFFFFF), Color(0xFFEEF0FF), Color(0xFFCFF4F2)])
+          ..shader = const LinearGradient(colors: [Color(0xFFFFFFFF), Color(0xFFEAF4FF), Color(0xFFCFF4F2)])
               .createShader(rect),
       );
       // Start node.
@@ -151,7 +151,7 @@ class NeuroMarkPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF2A2378), Color(0xFF151A48), Color(0xFF080C1E)],
+          colors: [Color(0xFF1F4C86), Color(0xFF13294A), Color(0xFF080F1C)],
           stops: [0, 0.55, 1],
         ).createShader(rect),
     );
@@ -162,9 +162,9 @@ class NeuroMarkPainter extends CustomPainter {
             ..shader = RadialGradient(colors: [color, color.withValues(alpha: 0)])
                 .createShader(Rect.fromCircle(center: c, radius: r)),
         );
-    glowAt(Offset(s * 0.18, s * 0.12), s * 0.75, const Color(0x998F7BF7));
+    glowAt(Offset(s * 0.18, s * 0.12), s * 0.75, const Color(0x993A8DDE));
     glowAt(Offset(s * 0.98, s * 0.95), s * 0.62, const Color(0x6652CDD0));
-    glowAt(Offset(s * 0.85, s * 0.1), s * 0.35, const Color(0x33F291B8));
+    glowAt(Offset(s * 0.85, s * 0.1), s * 0.35, const Color(0x335FD6D2));
     // Glass sheen across the top.
     canvas.drawRect(
       Rect.fromLTWH(0, 0, s, s * 0.5),
@@ -303,7 +303,7 @@ class NeuroWordmark extends StatelessWidget {
     // gradient shader is positioned over the "Track" half.
     // Deeper stops on light backgrounds keep "Track" as legible as "Neuro".
     final track = LinearGradient(
-      colors: p.isDark ? const [Color(0xFFB0A1FF), Color(0xFF5FD6D2)] : const [Color(0xFF6B5DEC), Color(0xFF2B97B4)],
+      colors: p.isDark ? const [Color(0xFF8CC4FF), Color(0xFF5FD6D2)] : const [Color(0xFF0A6ED1), Color(0xFF16899A)],
     ).createShader(Rect.fromLTWH(size * 2.45, 0, size * 2.6, size));
     return Semantics(
       label: 'NeuroTrack',

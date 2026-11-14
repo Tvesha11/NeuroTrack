@@ -14,7 +14,7 @@ class Avatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final fallback = DecoratedBox(
       decoration: const BoxDecoration(
-        gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF4E55D8), Color(0xFF1E2A66)]),
+        gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF2F78D0), Color(0xFF173D6E)]),
       ),
       child: Center(
         child: Text(initials, style: NTType.headline.copyWith(color: Colors.white, fontSize: size * 0.36)),
@@ -29,7 +29,7 @@ class Avatar extends StatelessWidget {
         padding: const EdgeInsets.all(2),
         decoration: const ShapeDecoration(
           shape: CircleBorder(),
-          gradient: LinearGradient(colors: [Color(0xFFB0A1FF), Color(0xFF52CDD0)]),
+          gradient: LinearGradient(colors: [Color(0xFF7DBBF5), Color(0xFF52CDD0)]),
         ),
         child: ClipOval(
           child: SizedBox.expand(

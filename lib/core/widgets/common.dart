@@ -287,8 +287,8 @@ class NTSegmented<T extends Object> extends StatelessWidget {
       width: double.infinity,
       child: CupertinoSlidingSegmentedControl<T>(
         groupValue: value,
-        backgroundColor: p.isDark ? Colors.white.withValues(alpha: 0.08) : const Color(0x121E2A66),
-        thumbColor: p.isDark ? const Color(0xFF2B3360) : Colors.white,
+        backgroundColor: p.isDark ? Colors.white.withValues(alpha: 0.08) : const Color(0x121D1D1F),
+        thumbColor: p.isDark ? const Color(0xFF2E3644) : Colors.white,
         padding: const EdgeInsets.all(3),
         onValueChanged: (v) {
           if (v != null) onChanged(v);
@@ -328,7 +328,7 @@ Future<T?> showGlassSheet<T>(BuildContext context, {required WidgetBuilder build
                   filter: frostFilter(30),
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: p.isDark ? const Color(0xE6131A30) : const Color(0xF2F6F8FD),
+                      color: p.isDark ? const Color(0xE61A1E25) : const Color(0xF2F7F8FA),
                       border: Border.all(color: p.glassBorder),
                       borderRadius: BorderRadius.circular(Radii.xl),
                     ),
@@ -364,7 +364,7 @@ Future<T?> showGlassSheet<T>(BuildContext context, {required WidgetBuilder build
           filter: ui.ImageFilter.blur(sigmaX: 30, sigmaY: 30),
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: p.isDark ? const Color(0xE6131A30) : const Color(0xF2F6F8FD),
+              color: p.isDark ? const Color(0xE61A1E25) : const Color(0xF2F7F8FA),
               border: Border(top: BorderSide(color: p.glassBorder)),
             ),
             child: SafeArea(

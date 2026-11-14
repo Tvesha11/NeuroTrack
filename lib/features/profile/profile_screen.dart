@@ -164,7 +164,7 @@ class ProfileScreen extends ConsumerWidget {
           subtitle: wide ? 'On phones, a light tap confirms each touch' : null,
           trailing: CupertinoSwitch(
             value: settings.haptics,
-            activeTrackColor: NTColors.violet,
+            activeTrackColor: NTColors.blue,
             onChanged: ref.read(settingsProvider.notifier).setHaptics,
           ),
         ),
@@ -190,13 +190,13 @@ class ProfileScreen extends ConsumerWidget {
           subtitle: 'De-identified data only',
           trailing: CupertinoSwitch(
             value: profile?.consentResearch ?? false,
-            activeTrackColor: NTColors.violet,
+            activeTrackColor: NTColors.blue,
             onChanged: (v) => saveProfile((pr) => pr.copyWith(consentResearch: v)),
           ),
         ),
         GroupedTile(
           icon: CupertinoIcons.lab_flask_solid,
-          gradient: NTColors.tileIris,
+          gradient: NTColors.tileOcean,
           title: 'The science behind NeuroTrack',
           onTap: () => Navigator.of(context).push(CupertinoPageRoute(builder: (_) => const AboutScreen())),
         ),
@@ -216,7 +216,7 @@ class ProfileScreen extends ConsumerWidget {
       children: [
         GroupedTile(
           icon: CupertinoIcons.doc_on_clipboard_fill,
-          gradient: NTColors.tileIris,
+          gradient: NTColors.tileOcean,
           title: 'Copy my data as CSV',
           subtitle: '${sessions.length} tasks · ${nights.length} nights',
           onTap: () async {

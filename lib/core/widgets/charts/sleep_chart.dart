@@ -88,7 +88,7 @@ class _SleepPainter extends CustomPainter {
         canvas.drawRRect(
           rect.inflate(3),
           Paint()
-            ..color = NTColors.lavender.withValues(alpha: 0.35)
+            ..color = NTColors.mist.withValues(alpha: 0.35)
             ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
         );
       }

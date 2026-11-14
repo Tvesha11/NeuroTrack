@@ -100,7 +100,7 @@ class NightSkyArt extends CustomPainter {
     }
     final c = Offset(size.width * moon.dx, size.height * moon.dy);
     final rad = math.min(size.width, size.height) * 0.2 * moonScale;
-    canvas.drawCircle(c, rad * 2.1, _glow(const Color(0x66E0E7FF), 28));
+    canvas.drawCircle(c, rad * 2.1, _glow(const Color(0x66E3F0FF), 28));
     final crescent = Path.combine(
       PathOperation.difference,
       Path()..addOval(Rect.fromCircle(center: c, radius: rad)),
@@ -109,7 +109,7 @@ class NightSkyArt extends CustomPainter {
     canvas.drawPath(
       crescent,
       Paint()
-        ..shader = const LinearGradient(colors: [Color(0xFFFFFFFF), Color(0xFFE0E7FF)])
+        ..shader = const LinearGradient(colors: [Color(0xFFFFFFFF), Color(0xFFE3F0FF)])
             .createShader(Rect.fromCircle(center: c, radius: rad)),
     );
     if (!hills) return;
@@ -121,7 +121,7 @@ class NightSkyArt extends CustomPainter {
       hill
         ..lineTo(size.width, size.height)
         ..close();
-      canvas.drawPath(hill, Paint()..color = const Color(0xFF0B1026).withValues(alpha: alpha));
+      canvas.drawPath(hill, Paint()..color = const Color(0xFF0B1420).withValues(alpha: alpha));
     }
   }
 
@@ -141,7 +141,7 @@ class VennArt extends CustomPainter {
     final center = anchor.alongSize(size);
     final rad = math.min(size.width, size.height) * 0.26 * scale;
     final off = rad * 0.62;
-    const colors = [Color(0xFF8F95F8), Color(0xFF5FC6E8), Color(0xFFFBB07E)];
+    const colors = [Color(0xFF7DAEF2), Color(0xFF5FC6E8), Color(0xFFFBB07E)];
     final centers = [
       center + Offset(0, -off),
       center + Offset(off * math.cos(math.pi / 6), off * 0.5),

@@ -9,7 +9,7 @@ import 'package:neurotrack/data/models/user_profile.dart';
 import 'package:neurotrack/data/services/auth_service.dart';
 import 'package:neurotrack/data/services/data_repository.dart';
 import 'package:neurotrack/data/services/demo_seed.dart';
-import 'package:neurotrack/features/landing/landing_page.dart';
+import 'package:neurotrack/features/auth/welcome_screen.dart';
 import 'package:neurotrack/features/shell/web_chrome.dart';
 import 'package:neurotrack/state/providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -65,10 +65,10 @@ void main() {
     await _unmount(tester);
   });
 
-  testWidgets('browsers open on the landing page when signed out', (tester) async {
+  testWidgets('browsers open on the sign-in page when signed out', (tester) async {
     await _pumpApp(tester, size: const Size(1440, 900), signedIn: false, web: true);
-    expect(find.byType(LandingPage), findsOneWidget);
-    expect(find.text('Get started'), findsWidgets);
+    expect(find.byType(WelcomeScreen), findsOneWidget);
+    expect(find.text('Create an account'), findsOneWidget);
     await _unmount(tester);
   });
 }

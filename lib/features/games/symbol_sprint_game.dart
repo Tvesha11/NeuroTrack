@@ -39,7 +39,7 @@ class _SymbolSprintGameState extends ConsumerState<SymbolSprintGame> {
   static const _goCount = 30;
   static const _stopCount = 10;
   static const _stimulusMs = 900;
-  static const _colors = [Color(0xFF22D3EE), Color(0xFFFBBF24), Color(0xFFA78BFA), Color(0xFF34D399), Color(0xFF60A5FA)];
+  static const _colors = [Color(0xFF22D3EE), Color(0xFFFBBF24), Color(0xFFF9A8C0), Color(0xFF34D399), Color(0xFF60A5FA)];
 
   final _game = Games.symbolSprint;
   final _rnd = math.Random();

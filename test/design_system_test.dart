@@ -1,4 +1,4 @@
-// Guards the "Serene Glass" palette's accessibility guarantees (WCAG AA).
+// Guards the "Calm" palette's accessibility guarantees (WCAG AA).
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';

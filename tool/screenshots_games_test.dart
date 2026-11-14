@@ -32,7 +32,7 @@ void main() {
     _mockSensors();
   });
 
-  testWidgets('splash + onboarding', (tester) async {
+  testWidgets('splash', (tester) async {
     await base.pumpApp(tester, base.Env(signedIn: false, onboardingSeen: false, splash: true), settleFirst: false);
     for (var i = 0; i < 14; i++) {
       await tester.pump(const Duration(milliseconds: 120));
@@ -40,11 +40,6 @@ void main() {
     await base.shot(tester, '5_splash');
     await tester.pump(const Duration(seconds: 3));
     await base.settle(tester);
-    for (var page = 2; page <= 4; page++) {
-      await tester.drag(find.byType(PageView), const Offset(-380, 0));
-      await base.settle(tester, 10);
-      await base.shot(tester, '5_onboarding_$page');
-    }
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 5));
   });

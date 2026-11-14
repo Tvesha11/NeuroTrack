@@ -39,12 +39,7 @@ void main() {
     testWidgets('landing $mode', (tester) async {
       await pumpApp(tester, Env(signedIn: false, onboardingSeen: true, size: desktop, web: true, dark: dark));
       await settle(tester, 10);
-      await shot(tester, 'web_${mode}_landing_0', pixelRatio: 1);
-      for (var i = 1; i <= 6; i++) {
-        await tester.drag(find.byType(SingleChildScrollView).first, const Offset(0, -820));
-        await settle(tester, 10);
-        await shot(tester, 'web_${mode}_landing_$i', pixelRatio: 1);
-      }
+      await shot(tester, 'web_${mode}_landing', pixelRatio: 1);
       await tester.pumpWidget(const SizedBox());
     });
   }
@@ -74,10 +69,7 @@ void main() {
   testWidgets('mobile browser landing', (tester) async {
     await pumpApp(tester, Env(signedIn: false, onboardingSeen: true, web: true, dark: false));
     await settle(tester, 10);
-    await shot(tester, 'web_mobile_landing_0');
-    await tester.drag(find.byType(SingleChildScrollView).first, const Offset(0, -700));
-    await settle(tester, 10);
-    await shot(tester, 'web_mobile_landing_1');
+    await shot(tester, 'web_mobile_landing');
     await tester.pumpWidget(const SizedBox());
   });
 }

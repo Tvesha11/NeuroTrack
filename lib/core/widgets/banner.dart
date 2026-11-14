@@ -155,7 +155,7 @@ class CtaPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = Color.lerp(ink, const Color(0xFF0B1026), 0.35)!;
+    final color = Color.lerp(ink, const Color(0xFF0B1420), 0.35)!;
     return Container(
       padding: const EdgeInsets.fromLTRB(Space.lg, 10, Space.md, 10),
       decoration: ShapeDecoration(

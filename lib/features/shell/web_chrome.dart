@@ -21,11 +21,11 @@ import '../profile/about_screen.dart';
 /// capsule; the website shows the first four in its top bar and reaches
 /// Profile from the avatar.
 const appDestinations = [
-  NavDestination(icon: CupertinoIcons.house, activeIcon: CupertinoIcons.house_fill, label: 'Today', tint: [Color(0xFFB0A1FF), Color(0xFF7C7FF5)]),
+  NavDestination(icon: CupertinoIcons.house, activeIcon: CupertinoIcons.house_fill, label: 'Today', tint: [Color(0xFF7DBBF5), Color(0xFF3A8DDE)]),
   NavDestination(icon: CupertinoIcons.gamecontroller, activeIcon: CupertinoIcons.gamecontroller_fill, label: 'Play', tint: [Color(0xFF5FC6E8), Color(0xFF4DA9F0)]),
-  NavDestination(icon: CupertinoIcons.moon_stars, activeIcon: CupertinoIcons.moon_stars_fill, label: 'Sleep', tint: [Color(0xFF8F95F8), Color(0xFFC2B2FF)]),
+  NavDestination(icon: CupertinoIcons.moon_stars, activeIcon: CupertinoIcons.moon_stars_fill, label: 'Sleep', tint: [Color(0xFF6E9BEA), Color(0xFFA9CBF5)]),
   NavDestination(icon: CupertinoIcons.chart_bar, activeIcon: CupertinoIcons.chart_bar_fill, label: 'Insights', tint: [Color(0xFF5ED8B0), Color(0xFF4FC6E0)]),
-  NavDestination(icon: CupertinoIcons.person_crop_circle, activeIcon: CupertinoIcons.person_crop_circle_fill, label: 'Profile', tint: [Color(0xFFF5A3C6), Color(0xFFB0A1FF)]),
+  NavDestination(icon: CupertinoIcons.person_crop_circle, activeIcon: CupertinoIcons.person_crop_circle_fill, label: 'Profile', tint: [Color(0xFFF5B79A), Color(0xFF7DBBF5)]),
 ];
 
 const profileTab = 4;
@@ -125,7 +125,7 @@ class WebTopBar extends ConsumerWidget {
                             decoration: ShapeDecoration(
                               shape: const CircleBorder(),
                               gradient: index == profileTab
-                                  ? const LinearGradient(colors: [Color(0xFFF5A3C6), Color(0xFFB0A1FF)])
+                                  ? const LinearGradient(colors: [Color(0xFFF5B79A), Color(0xFF7DBBF5)])
                                   : solidGradient(Colors.transparent),
                             ),
                             child: Avatar(

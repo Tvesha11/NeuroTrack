@@ -249,7 +249,7 @@ class _ConsentCard extends StatelessWidget {
         onTap: () => onChanged(!value),
         child: GlassSurface(
           radius: Radii.md,
-          tint: value ? NTColors.violet : null,
+          tint: value ? NTColors.blue : null,
           tintStrength: 0.12,
           padding: const EdgeInsets.all(Space.lg),
           child: Row(
@@ -274,7 +274,7 @@ class _ConsentCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: Space.md),
-              CupertinoSwitch(value: value, onChanged: onChanged, activeTrackColor: NTColors.violet),
+              CupertinoSwitch(value: value, onChanged: onChanged, activeTrackColor: NTColors.blue),
             ],
           ),
         ),

@@ -66,10 +66,6 @@ void main() {
     await shot(tester, '3_splash');
     await tester.pump(const Duration(seconds: 2));
     await settle(tester);
-    await shot(tester, '3_onboarding');
-    await tester.pumpWidget(const SizedBox());
-
-    await pumpApp(tester, Env(signedIn: false, onboardingSeen: true));
     await shot(tester, '3_welcome');
     rootNavigatorKey.currentState!.push(CupertinoPageRoute(builder: (_) => const SignInScreen()));
     await settle(tester);

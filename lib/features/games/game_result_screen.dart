@@ -66,7 +66,7 @@ class _GameResultScreenState extends ConsumerState<GameResultScreen> {
     return Scaffold(
       body: Stack(
         children: [
-          Positioned.fill(child: AuroraBackground.custom(colors: [game.gradient.first, game.gradient.last, NTColors.violet])),
+          Positioned.fill(child: AuroraBackground.custom(colors: [game.gradient.first, game.gradient.last, NTColors.blue])),
           ListView(
             padding: EdgeInsets.fromLTRB(side, safe.top + Space.xxxl, side, safe.bottom + 170),
             children: [

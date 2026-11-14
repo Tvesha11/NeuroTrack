@@ -95,7 +95,7 @@ class GameFrame extends StatelessWidget {
               backgroundColor: p.bgDeep,
               body: Stack(
                 children: [
-                  Positioned.fill(child: AuroraBackground.custom(colors: [game.gradient.first, const Color(0xFF2C3488), game.gradient.last])),
+                  Positioned.fill(child: AuroraBackground.custom(colors: [game.gradient.first, const Color(0xFF1F4170), game.gradient.last])),
                   // On tablets and desktops the task plays in a phone-sized
                   // stage, so targets and stimuli keep the same size.
                   SafeArea(

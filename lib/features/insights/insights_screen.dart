@@ -110,7 +110,7 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
     const howToRead = [
       GroupedTile(
         icon: CupertinoIcons.hourglass,
-        gradient: NTColors.tileIris,
+        gradient: NTColors.tileOcean,
         title: 'Learning period',
         subtitle: 'Your first 14 days set your personal baseline.',
         chevron: false,
