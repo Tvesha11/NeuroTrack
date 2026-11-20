@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/palette.dart';
@@ -197,7 +196,7 @@ class _SleepLogSheetState extends ConsumerState<SleepLogSheet> {
           ),
           const SizedBox(height: Space.xl),
           _Label('How restless was the night?'),
-          _Scale(
+          StepScale(
             value: _restless,
             labels: const ['Very still', 'Calm', 'Some tossing', 'Restless', 'Very restless'],
             colors: NTColors.sleep,
@@ -205,10 +204,10 @@ class _SleepLogSheetState extends ConsumerState<SleepLogSheet> {
           ),
           const SizedBox(height: Space.xl),
           _Label('Sleep quality'),
-          _Scale(
+          StepScale(
             value: _quality,
             labels: const ['Poor', 'Fair', 'Okay', 'Good', 'Great'],
-            colors: const [Color(0xFF45CDBE), Color(0xFF3FCB97)],
+            colors: NTColors.movement,
             onChanged: (v) => setState(() => _quality = v),
           ),
           const SizedBox(height: Space.xxl),
@@ -305,57 +304,4 @@ class _StepButton extends StatelessWidget {
         opacity: onTap == null ? 0.4 : 1,
         child: GlassIconButton(icon: icon, semanticLabel: label, onPressed: onTap, blur: 0),
       );
-}
-
-/// Five-step capsule scale with a label for the current value.
-class _Scale extends StatelessWidget {
-  const _Scale({required this.value, required this.labels, required this.colors, required this.onChanged});
-
-  final int value;
-  final List<String> labels;
-  final List<Color> colors;
-  final ValueChanged<int> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.nt;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            for (var i = 1; i <= 5; i++) ...[
-              if (i > 1) const SizedBox(width: 6),
-              Expanded(
-                child: Pressable(
-                  onTap: () => onChanged(i),
-                  semanticLabel: labels[i - 1],
-                  child: Semantics(
-                    selected: i == value,
-                    child: AnimatedContainer(
-                      duration: Motion.fast,
-                      height: 44,
-                      alignment: Alignment.center,
-                      decoration: ShapeDecoration(
-                        shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(12)),
-                        gradient: i <= value ? LinearGradient(colors: colors) : solidGradient(p.textPrimary.withValues(alpha: 0.07)),
-                      ),
-                      child: Text(
-                        '$i',
-                        style: NTType.headline.copyWith(color: i <= value ? Colors.white : p.textSecondary),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ],
-        ),
-        Padding(
-          padding: const EdgeInsets.only(left: Space.xs, top: Space.sm),
-          child: Text(labels[value - 1], style: NTType.footnote.copyWith(color: p.textPrimary, fontWeight: FontWeight.w600)),
-        ),
-      ],
-    );
-  }
 }

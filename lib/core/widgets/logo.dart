@@ -74,7 +74,7 @@ class NeuroMarkPainter extends CustomPainter {
         ..strokeWidth = s * 0.027
         ..strokeCap = StrokeCap.round
         ..shader = SweepGradient(
-          colors: const [Color(0xFF52CDD0), Color(0xFF9CC8F2), Color(0xFF3A8DDE), Color(0xFF8FD8F0), Color(0xFF52CDD0)],
+          colors: const [Color(0xFF8BE3B0), Color(0xFFBFE4FB), Color(0xFFFFFFFF), Color(0xFFFFE3A3), Color(0xFF8BE3B0)],
           stops: const [0, 0.3, 0.55, 0.8, 1],
         ).createShader(arcRect);
       const sweep = (180 - 2 * gap) * math.pi / 180;
@@ -96,7 +96,7 @@ class NeuroMarkPainter extends CustomPainter {
             ..strokeCap = StrokeCap.round
             ..strokeJoin = StrokeJoin.round
             ..maskFilter = MaskFilter.blur(BlurStyle.normal, s * 0.035)
-            ..shader = const LinearGradient(colors: [Color(0xCC5AB8F5), Color(0xCC52CDD0)]).createShader(rect)
+            ..shader = const LinearGradient(colors: [Color(0xCC9FD8FF), Color(0xCC8BE3B0)]).createShader(rect)
             ..color = Colors.white.withValues(alpha: glow),
         );
       }
@@ -107,7 +107,7 @@ class NeuroMarkPainter extends CustomPainter {
           ..strokeWidth = s * 0.058
           ..strokeCap = StrokeCap.round
           ..strokeJoin = StrokeJoin.round
-          ..shader = const LinearGradient(colors: [Color(0xFFFFFFFF), Color(0xFFEAF4FF), Color(0xFFCFF4F2)])
+          ..shader = const LinearGradient(colors: [Color(0xFFFFFFFF), Color(0xFFF2FAFF), Color(0xFFE2F8EA)])
               .createShader(rect),
       );
       // Start node.
@@ -123,7 +123,7 @@ class NeuroMarkPainter extends CustomPainter {
         end,
         s * 0.085 * k,
         Paint()
-          ..color = const Color(0xFF52CDD0).withValues(alpha: 0.55 * glow)
+          ..color = const Color(0xFFFFD27A).withValues(alpha: 0.6 * glow)
           ..maskFilter = MaskFilter.blur(BlurStyle.normal, s * 0.03),
       );
       canvas.drawCircle(
@@ -132,7 +132,7 @@ class NeuroMarkPainter extends CustomPainter {
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = s * 0.014
-          ..color = const Color(0xFFB8F0EE),
+          ..color = const Color(0xFFFFF1CC),
       );
       canvas.drawCircle(end, s * 0.04 * k, Paint()..color = Colors.white);
     }
@@ -151,7 +151,7 @@ class NeuroMarkPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF1F4C86), Color(0xFF13294A), Color(0xFF080F1C)],
+          colors: [Color(0xFF3E9BE6), Color(0xFF2C86C4), Color(0xFF1F8A57)],
           stops: [0, 0.55, 1],
         ).createShader(rect),
     );
@@ -162,9 +162,9 @@ class NeuroMarkPainter extends CustomPainter {
             ..shader = RadialGradient(colors: [color, color.withValues(alpha: 0)])
                 .createShader(Rect.fromCircle(center: c, radius: r)),
         );
-    glowAt(Offset(s * 0.18, s * 0.12), s * 0.75, const Color(0x993A8DDE));
-    glowAt(Offset(s * 0.98, s * 0.95), s * 0.62, const Color(0x6652CDD0));
-    glowAt(Offset(s * 0.85, s * 0.1), s * 0.35, const Color(0x335FD6D2));
+    glowAt(Offset(s * 0.18, s * 0.12), s * 0.75, const Color(0x8077C4F7));
+    glowAt(Offset(s * 0.98, s * 0.95), s * 0.62, const Color(0x7748C483));
+    glowAt(Offset(s * 0.85, s * 0.1), s * 0.35, const Color(0x55FFD27A));
     // Glass sheen across the top.
     canvas.drawRect(
       Rect.fromLTWH(0, 0, s, s * 0.5),
@@ -172,7 +172,7 @@ class NeuroMarkPainter extends CustomPainter {
         ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Colors.white.withValues(alpha: 0.14), Colors.white.withValues(alpha: 0)],
+          colors: [Colors.white.withValues(alpha: 0.22), Colors.white.withValues(alpha: 0)],
         ).createShader(Rect.fromLTWH(0, 0, s, s * 0.5)),
     );
     canvas.restore();
@@ -303,20 +303,20 @@ class NeuroWordmark extends StatelessWidget {
     // gradient shader is positioned over the "Track" half.
     // Deeper stops on light backgrounds keep "Track" as legible as "Neuro".
     final track = LinearGradient(
-      colors: p.isDark ? const [Color(0xFF8CC4FF), Color(0xFF5FD6D2)] : const [Color(0xFF0A6ED1), Color(0xFF16899A)],
+      colors: p.isDark ? const [Color(0xFF8FD0FF), Color(0xFF7BE0A6)] : const [Color(0xFF1868C2), Color(0xFF177A4B)],
     ).createShader(Rect.fromLTWH(size * 2.45, 0, size * 2.6, size));
     return Semantics(
       label: 'NeuroTrack',
       excludeSemantics: true,
       child: Text.rich(
         TextSpan(children: [
-          TextSpan(text: 'Neur', style: base.copyWith(fontWeight: FontWeight.w700, color: color ?? p.textPrimary)),
+          TextSpan(text: 'Neur', style: base.copyWith(fontWeight: FontWeight.w900, color: color ?? p.textPrimary)),
           // Kerning can't cross font weights, so tighten the o|T seam by hand.
           TextSpan(
             text: 'o',
-            style: base.copyWith(fontWeight: FontWeight.w700, color: color ?? p.textPrimary, letterSpacing: -size * 0.11),
+            style: base.copyWith(fontWeight: FontWeight.w900, color: color ?? p.textPrimary, letterSpacing: -size * 0.06),
           ),
-          TextSpan(text: 'Track', style: base.copyWith(fontWeight: FontWeight.w500, foreground: Paint()..shader = track)),
+          TextSpan(text: 'Track', style: base.copyWith(fontWeight: FontWeight.w700, foreground: Paint()..shader = track)),
         ]),
       ),
     );
@@ -375,8 +375,9 @@ class _GooglePainter extends CustomPainter {
   bool shouldRepaint(_GooglePainter old) => false;
 }
 
-/// Renders the mark to PNG bytes (used to export app icons).
-Future<List<int>> renderMarkPng(int size, {bool fullBleed = true, bool background = true, double scale = 1}) async {
+/// Renders the mark to PNG bytes (used to export app icons). [tileOnly]
+/// draws just the sky-to-meadow tile (Android adaptive-icon background).
+Future<List<int>> renderMarkPng(int size, {bool fullBleed = true, bool background = true, double scale = 1, bool tileOnly = false}) async {
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder);
   final s = size.toDouble();
@@ -384,7 +385,10 @@ Future<List<int>> renderMarkPng(int size, {bool fullBleed = true, bool backgroun
     canvas.translate(s * (1 - scale) / 2, s * (1 - scale) / 2);
     canvas.scale(scale);
   }
-  NeuroMarkPainter(background: background, fullBleed: fullBleed).paint(canvas, Size.square(s));
+  final painter = tileOnly
+      ? NeuroMarkPainter(background: background, fullBleed: fullBleed, ring: 0, signal: 0, node: 0, glow: 0)
+      : NeuroMarkPainter(background: background, fullBleed: fullBleed);
+  painter.paint(canvas, Size.square(s));
   final image = await recorder.endRecording().toImage(size, size);
   final data = await image.toByteData(format: ui.ImageByteFormat.png);
   return data!.buffer.asUint8List();

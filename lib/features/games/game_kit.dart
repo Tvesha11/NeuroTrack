@@ -82,7 +82,7 @@ class GameFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Theme(
-      data: buildNeuroTheme(NTPalette.dark),
+      data: buildNeuroTheme(NTPalette.task),
       child: Builder(
         builder: (context) {
           final p = context.nt;
@@ -95,7 +95,7 @@ class GameFrame extends StatelessWidget {
               backgroundColor: p.bgDeep,
               body: Stack(
                 children: [
-                  Positioned.fill(child: AuroraBackground.custom(colors: [game.gradient.first, const Color(0xFF1F4170), game.gradient.last])),
+                  Positioned.fill(child: AuroraBackground.custom(colors: [game.stage.first, const Color(0xFF1F4170), game.stage.last])),
                   // On tablets and desktops the task plays in a phone-sized
                   // stage, so targets and stimuli keep the same size.
                   SafeArea(
@@ -116,12 +116,12 @@ class GameFrame extends StatelessWidget {
                                   Expanded(
                                     child: Column(
                                       children: [
-                                        Text(game.title, style: NTType.headline.copyWith(color: p.textPrimary)),
+                                        Text(game.title, style: TaskType.headline.copyWith(color: p.textPrimary)),
                                         if (instruction != null)
                                           Text(
                                             instruction!,
                                             textAlign: TextAlign.center,
-                                            style: NTType.caption.copyWith(color: p.textSecondary),
+                                            style: TaskType.caption.copyWith(color: p.textSecondary),
                                           ),
                                       ],
                                     ),
@@ -131,7 +131,7 @@ class GameFrame extends StatelessWidget {
                                     child: Text(
                                       status ?? '',
                                       textAlign: TextAlign.right,
-                                      style: NTType.headline.copyWith(color: p.textPrimary, fontFeatures: NTType.tabular),
+                                      style: TaskType.headline.copyWith(color: p.textPrimary, fontFeatures: TaskType.tabular),
                                     ),
                                   ),
                                 ],
@@ -146,7 +146,7 @@ class GameFrame extends StatelessWidget {
                                     value: progress!.clamp(0.0, 1.0),
                                     minHeight: 4,
                                     backgroundColor: Colors.white.withValues(alpha: 0.1),
-                                    valueColor: AlwaysStoppedAnimation(game.gradient.last),
+                                    valueColor: AlwaysStoppedAnimation(game.stage.last),
                                   ),
                                 ),
                               ),
@@ -219,10 +219,10 @@ class _CountdownState extends State<Countdown> {
             child: Text(
               '$_n',
               key: ValueKey(_n),
-              style: NTType.display.copyWith(fontSize: 128, color: p.textPrimary, fontFeatures: NTType.tabular),
+              style: TaskType.display.copyWith(fontSize: 128, color: p.textPrimary, fontFeatures: TaskType.tabular),
             ),
           ),
-          if (widget.label != null) Text(widget.label!, style: NTType.headline.copyWith(color: p.textSecondary)),
+          if (widget.label != null) Text(widget.label!, style: TaskType.headline.copyWith(color: p.textSecondary)),
         ],
       ),
     );
@@ -256,21 +256,21 @@ class ReadyCard extends StatelessWidget {
       child: Column(
         children: [
           const Spacer(),
-          GradientIcon(icon ?? game.icon, gradient: game.gradient, size: 76),
+          GradientIcon(icon ?? game.icon, gradient: game.stage, size: 76),
           const SizedBox(height: Space.xxl),
           Text(
             title,
             textAlign: TextAlign.center,
-            style: NTType.title1.copyWith(color: p.textPrimary),
+            style: TaskType.title1.copyWith(color: p.textPrimary),
           ),
           const SizedBox(height: Space.md),
           Text(
             body,
             textAlign: TextAlign.center,
-            style: NTType.body.copyWith(color: p.textSecondary),
+            style: TaskType.body.copyWith(color: p.textSecondary),
           ),
           const Spacer(),
-          NTButton(label: buttonLabel, gradient: game.gradient, onPressed: onStart),
+          NTButton(label: buttonLabel, gradient: game.stage, onPressed: onStart),
           const SizedBox(height: Space.lg),
         ],
       ),

@@ -43,7 +43,7 @@ Future<void> main() async {
   } else {
     final demo = DemoSeed.generate(DateTime.now());
     auth = PreviewAuthService();
-    repository = LocalDataRepository(sessions: demo.sessions, sleep: demo.sleep);
+    repository = LocalDataRepository(sessions: demo.sessions, sleep: demo.sleep, moods: demo.moods);
   }
 
   runApp(ProviderScope(

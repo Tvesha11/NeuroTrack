@@ -7,6 +7,7 @@ import '../../data/services/baseline_engine.dart';
 import '../theme/palette.dart';
 import '../theme/tokens.dart';
 import '../theme/typography.dart';
+import 'buttons.dart';
 import 'glass.dart';
 import 'pressable.dart';
 
@@ -238,7 +239,8 @@ class ChoiceChips<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.nt;
-    final colors = accent ?? NTColors.brandButton;
+    // White labels stay ≥ 4.5:1 whatever accent is passed.
+    final colors = legibleGradient(accent ?? NTColors.brandButton);
     return Wrap(
       spacing: Space.sm,
       runSpacing: Space.sm,
@@ -272,6 +274,59 @@ class ChoiceChips<T> extends StatelessWidget {
   }
 }
 
+/// Five-step capsule scale (1–5) with a label for the current value.
+class StepScale extends StatelessWidget {
+  const StepScale({super.key, required this.value, required this.labels, required this.colors, required this.onChanged});
+
+  final int value;
+  final List<String> labels;
+  final List<Color> colors;
+  final ValueChanged<int> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.nt;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            for (var i = 1; i <= 5; i++) ...[
+              if (i > 1) const SizedBox(width: 6),
+              Expanded(
+                child: Pressable(
+                  onTap: () => onChanged(i),
+                  semanticLabel: labels[i - 1],
+                  child: Semantics(
+                    selected: i == value,
+                    child: AnimatedContainer(
+                      duration: Motion.fast,
+                      height: 44,
+                      alignment: Alignment.center,
+                      decoration: ShapeDecoration(
+                        shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(12)),
+                        gradient: i <= value ? LinearGradient(colors: colors) : solidGradient(p.textPrimary.withValues(alpha: 0.07)),
+                      ),
+                      child: Text(
+                        '$i',
+                        style: NTType.headline.copyWith(color: i <= value ? Colors.white : p.textSecondary),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+        Padding(
+          padding: const EdgeInsets.only(left: Space.xs, top: Space.sm),
+          child: Text(labels[value - 1], style: NTType.footnote.copyWith(color: p.textPrimary, fontWeight: FontWeight.w600)),
+        ),
+      ],
+    );
+  }
+}
+
 /// Themed iOS sliding segmented control.
 class NTSegmented<T extends Object> extends StatelessWidget {
   const NTSegmented({super.key, required this.segments, required this.value, required this.onChanged});
@@ -287,8 +342,8 @@ class NTSegmented<T extends Object> extends StatelessWidget {
       width: double.infinity,
       child: CupertinoSlidingSegmentedControl<T>(
         groupValue: value,
-        backgroundColor: p.isDark ? Colors.white.withValues(alpha: 0.08) : const Color(0x121D1D1F),
-        thumbColor: p.isDark ? const Color(0xFF2E3644) : Colors.white,
+        backgroundColor: p.isDark ? Colors.white.withValues(alpha: 0.08) : p.textPrimary.withValues(alpha: 0.07),
+        thumbColor: p.raised,
         padding: const EdgeInsets.all(3),
         onValueChanged: (v) {
           if (v != null) onChanged(v);
@@ -328,7 +383,7 @@ Future<T?> showGlassSheet<T>(BuildContext context, {required WidgetBuilder build
                   filter: frostFilter(30),
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: p.isDark ? const Color(0xE61A1E25) : const Color(0xF2F7F8FA),
+                      color: p.sheet,
                       border: Border.all(color: p.glassBorder),
                       borderRadius: BorderRadius.circular(Radii.xl),
                     ),
@@ -364,7 +419,7 @@ Future<T?> showGlassSheet<T>(BuildContext context, {required WidgetBuilder build
           filter: ui.ImageFilter.blur(sigmaX: 30, sigmaY: 30),
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: p.isDark ? const Color(0xE61A1E25) : const Color(0xF2F7F8FA),
+              color: p.sheet,
               border: Border(top: BorderSide(color: p.glassBorder)),
             ),
             child: SafeArea(

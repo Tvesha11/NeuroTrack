@@ -7,10 +7,14 @@ import 'package:neurotrack/data/models/domain.dart';
 import 'package:neurotrack/data/models/game_info.dart';
 import 'package:neurotrack/data/models/game_session.dart';
 import 'package:neurotrack/features/auth/sign_in_screen.dart';
+import 'package:neurotrack/features/calm/breathe_screen.dart';
+import 'package:neurotrack/features/calm/breathing.dart';
+import 'package:neurotrack/features/calm/grounding_screen.dart';
 import 'package:neurotrack/features/games/game_intro_screen.dart';
 import 'package:neurotrack/features/games/game_result_screen.dart';
 import 'package:neurotrack/features/insights/domain_detail_screen.dart';
 import 'package:neurotrack/features/insights/experiment_screen.dart';
+import 'package:neurotrack/features/mood/mood_check_in_sheet.dart';
 import 'package:neurotrack/features/profile/about_screen.dart';
 import 'package:neurotrack/features/sleep/sleep_log_sheet.dart';
 import 'package:neurotrack/state/providers.dart';
@@ -108,5 +112,57 @@ void main() {
     await settle(tester, 14);
     await shot(tester, '4_sleep_sheet');
     await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('pip features', (tester) async {
+    for (final dark in [false, true]) {
+      final mode = dark ? 'dark' : 'light';
+      final c = await pumpApp(tester, Env(signedIn: true, onboardingSeen: true, dark: dark));
+      final nav = rootNavigatorKey.currentState!;
+
+      showMoodCheckIn(rootNavigatorKey.currentContext!);
+      await settle(tester, 14);
+      await shot(tester, '5_mood_$mode');
+      await tester.tap(find.text('Rainy'));
+      await settle(tester, 10);
+      await tester.drag(find.text('Energy'), const Offset(0, -620));
+      await settle(tester, 10);
+      await shot(tester, '5_mood_heavy_$mode');
+      nav.pop();
+      await settle(tester, 8);
+
+      nav.push(CupertinoPageRoute(builder: (_) => const BreatheScreen(pattern: BreathPattern.sigh)));
+      await settle(tester, 12);
+      await shot(tester, '5_breathe_ready_$mode');
+      await tester.tap(find.text('Begin'));
+      await tester.pump();
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      await shot(tester, '5_breathe_in_$mode');
+      await tester.tap(find.text('Finish'));
+      await settle(tester, 8);
+      nav.pop();
+      await settle(tester, 8);
+
+      nav.push(CupertinoPageRoute(builder: (_) => const GroundingScreen()));
+      await settle(tester, 12);
+      await tester.tap(find.byType(AnimatedContainer).first);
+      await tester.tap(find.byType(AnimatedContainer).at(1));
+      await settle(tester, 6);
+      await shot(tester, '5_grounding_$mode');
+      nav.pop();
+      await settle(tester, 8);
+
+      c.read(navIndexProvider.notifier).go(3);
+      await settle(tester, 16);
+      await shot(tester, '5_insights_week_$mode');
+      c.read(navIndexProvider.notifier).go(1);
+      await settle(tester, 16);
+      await tester.drag(find.byType(CustomScrollView).at(1), const Offset(0, -900));
+      await settle(tester);
+      await shot(tester, '5_play_calm_$mode');
+      await tester.pumpWidget(const SizedBox());
+    }
   });
 }

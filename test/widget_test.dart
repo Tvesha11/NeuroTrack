@@ -25,7 +25,7 @@ Future<void> _pumpApp(WidgetTester tester, {required Size size, bool signedIn = 
   SharedPreferences.setMockInitialValues({'onboardingSeen': true, 'themeMode': 'light'});
   final prefs = await SharedPreferences.getInstance();
   final demo = DemoSeed.generate(DateTime.now());
-  final repo = LocalDataRepository(sessions: demo.sessions, sleep: demo.sleep);
+  final repo = LocalDataRepository(sessions: demo.sessions, sleep: demo.sleep, moods: demo.moods);
   await repo.saveProfile(const UserProfile(uid: 'u1', name: 'Asha Rao', consentScreening: true, complete: true));
   final container = ProviderContainer(overrides: [
     appConfigProvider.overrideWithValue(AppConfig(firebaseReady: false, web: web)),

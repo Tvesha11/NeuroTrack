@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 
 import '../models/game_session.dart';
+import '../models/mood_entry.dart';
 import '../models/sleep_entry.dart';
 import '../models/user_profile.dart';
 
@@ -13,6 +14,7 @@ import '../models/user_profile.dart';
 ///   users/{uid}                      profile + consent
 ///   users/{uid}/sessions/{id}        one document per completed task
 ///   users/{uid}/sleep/{yyyy-MM-dd}   one document per night (wake date)
+///   users/{uid}/moods/{yyyy-MM-dd}   one inner-weather check-in per day
 abstract class DataRepository {
   Stream<UserProfile?> watchProfile(String uid);
   Future<void> saveProfile(UserProfile profile);
@@ -21,6 +23,8 @@ abstract class DataRepository {
   Stream<List<SleepEntry>> watchSleep(String uid);
   Future<void> saveSleep(String uid, SleepEntry entry);
   Future<void> deleteSleep(String uid, String id);
+  Stream<List<MoodEntry>> watchMoods(String uid);
+  Future<void> saveMood(String uid, MoodEntry entry);
   Future<void> deleteAllData(String uid);
   String newId();
 }
@@ -98,8 +102,22 @@ class FirestoreDataRepository implements DataRepository {
   Future<void> deleteSleep(String uid, String id) => _write(_user(uid).collection('sleep').doc(id).delete());
 
   @override
+  Stream<List<MoodEntry>> watchMoods(String uid) => _user(uid)
+      .collection('moods')
+      .orderBy('at', descending: true)
+      .limit(400)
+      .snapshots()
+      .map((q) => [for (final d in q.docs) ?MoodEntry.fromMap(_doc(d.data()))]);
+
+  @override
+  Future<void> saveMood(String uid, MoodEntry entry) {
+    final data = entry.toMap()..removeWhere((_, v) => v == null);
+    return _write(_user(uid).collection('moods').doc(entry.id).set({...data, 'updatedAt': FieldValue.serverTimestamp()}));
+  }
+
+  @override
   Future<void> deleteAllData(String uid) async {
-    for (final name in ['sessions', 'sleep']) {
+    for (final name in ['sessions', 'sleep', 'moods']) {
       while (true) {
         final page = await _user(uid).collection(name).limit(400).get();
         if (page.docs.isEmpty) break;
@@ -119,12 +137,17 @@ class FirestoreDataRepository implements DataRepository {
 
 /// Memory-backed repository for Preview mode.
 class LocalDataRepository implements DataRepository {
-  LocalDataRepository({List<GameSession> sessions = const [], List<SleepEntry> sleep = const []})
-      : _sessions = [...sessions],
-        _sleep = {for (final s in sleep) s.id: s};
+  LocalDataRepository({
+    List<GameSession> sessions = const [],
+    List<SleepEntry> sleep = const [],
+    List<MoodEntry> moods = const [],
+  })  : _sessions = [...sessions],
+        _sleep = {for (final s in sleep) s.id: s},
+        _moods = {for (final m in moods) m.id: m};
 
   final List<GameSession> _sessions;
   final Map<String, SleepEntry> _sleep;
+  final Map<String, MoodEntry> _moods;
   UserProfile? _profile;
   final _changes = StreamController<void>.broadcast();
   var _counter = 0;
@@ -171,9 +194,20 @@ class LocalDataRepository implements DataRepository {
   }
 
   @override
+  Stream<List<MoodEntry>> watchMoods(String uid) =>
+      _watch(() => _moods.values.toList()..sort((a, b) => b.at.compareTo(a.at)));
+
+  @override
+  Future<void> saveMood(String uid, MoodEntry entry) async {
+    _moods[entry.id] = entry;
+    _changes.add(null);
+  }
+
+  @override
   Future<void> deleteAllData(String uid) async {
     _sessions.clear();
     _sleep.clear();
+    _moods.clear();
     _profile = null;
     _changes.add(null);
   }

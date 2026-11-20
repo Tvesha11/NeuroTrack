@@ -31,6 +31,7 @@ Future<void> loadFonts() async {
   const weights = ['Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold'];
   await family('Inter', [for (final w in weights) 'assets/fonts/Inter-$w.ttf']);
   await family('Outfit', [for (final w in weights) 'assets/fonts/Outfit-$w.ttf']);
+  await family('Nunito', [for (final w in ['SemiBold', 'Bold', 'ExtraBold', 'Black']) 'assets/fonts/Nunito-$w.ttf']);
   final icons = Directory('$_home/.pub-cache/hosted/pub.dev').listSync().whereType<Directory>().firstWhere((d) => d.path.contains('cupertino_icons-'));
   await family('packages/cupertino_icons/CupertinoIcons', ['${icons.path}/assets/CupertinoIcons.ttf']);
   // System fallback for Indic scripts on macOS.
@@ -88,7 +89,7 @@ Future<ProviderContainer> pumpApp(WidgetTester tester, Env env, {bool settleFirs
   final prefs = await SharedPreferences.getInstance();
   final now = DateTime.now();
   final demo = DemoSeed.generate(now);
-  final repo = LocalDataRepository(sessions: demo.sessions, sleep: demo.sleep);
+  final repo = LocalDataRepository(sessions: demo.sessions, sleep: demo.sleep, moods: demo.moods);
   const user = AppUser(uid: 'preview', email: 'tvesha@example.com', displayName: 'Tvesha Sharma', providers: ['google.com']);
   await repo.saveProfile(UserProfile(
     uid: 'preview',

@@ -13,6 +13,8 @@ void main() {
 
       // iOS / legacy Android / web icon: full-bleed square, the OS masks corners.
       await save('app_icon.png', await renderMarkPng(1024));
+      // Android adaptive background: the sky-to-meadow tile alone.
+      await save('app_icon_background.png', await renderMarkPng(1024, tileOnly: true));
       // Android adaptive foreground: mark only, inside the 66% safe zone.
       await save('app_icon_foreground.png', await renderMarkPng(1024, fullBleed: false, background: false, scale: 0.62));
       // Native splash: squircle tile.

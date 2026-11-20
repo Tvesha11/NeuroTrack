@@ -211,7 +211,7 @@ class _SymbolSprintGameState extends ConsumerState<SymbolSprintGame> {
                   ),
                 ),
                 const Spacer(),
-                Text('Tap anywhere', style: NTType.subhead.copyWith(color: p.textSecondary)),
+                Text('Tap anywhere', style: TaskType.subhead.copyWith(color: p.textSecondary)),
                 const SizedBox(height: Space.huge),
               ],
             ),

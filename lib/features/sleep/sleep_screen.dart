@@ -19,6 +19,7 @@ import '../../data/models/domain.dart';
 import '../../data/models/sleep_entry.dart';
 import '../../data/services/baseline_engine.dart';
 import '../../state/providers.dart';
+import '../calm/calm_corner.dart';
 import 'bedside_mode_screen.dart';
 import 'sleep_log_sheet.dart';
 
@@ -96,6 +97,10 @@ class SleepScreen extends ConsumerWidget {
         ],
       ),
     );
+    final windDown = SliverPadding(
+      padding: EdgeInsets.fromLTRB(Space.gutter, wide ? Space.xl : Space.md, Space.gutter, 0),
+      sliver: SliverToBoxAdapter(child: CalmRow(exercise: CalmExercise.byId('478'))),
+    );
     const weekTitle = ('This week', 'Bedtime to wake time, last 7 nights');
     final signalsTitle = ('Your sleep signals', domain.signal == Signal.learning ? 'Learning — about five nights each' : domain.signal.label);
 
@@ -129,6 +134,7 @@ class SleepScreen extends ConsumerWidget {
               ),
             ),
           ),
+          windDown,
           SliverPadding(
             padding: const EdgeInsets.symmetric(horizontal: Space.gutter),
             sliver: SliverToBoxAdapter(
@@ -187,6 +193,7 @@ class SleepScreen extends ConsumerWidget {
               ),
             ),
           ),
+          windDown,
           SliverToBoxAdapter(child: SectionHeader(weekTitle.$1, subtitle: weekTitle.$2)),
           SliverPadding(
             padding: const EdgeInsets.symmetric(horizontal: Space.gutter),

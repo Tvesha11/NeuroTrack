@@ -3,24 +3,25 @@
 <h1 align="center">NeuroTrack</h1>
 <p align="center"><b>Learns your normal. Notices when something changes.</b><br>
 A research screening app that tracks sleep, movement and cognition against each person's own baseline —
-an app on phones, a website in the browser, from one Flutter codebase.</p>
+with Pip, a little seedling companion, and a meadow that grows as you look after yourself.
+An app on phones, a website in the browser, from one Flutter codebase.</p>
 
 <p align="center">
-<img src="docs/screenshots/opening.jpg" width="190">
-<img src="docs/screenshots/today.jpg" width="190">
-<img src="docs/screenshots/play.jpg" width="190">
-<img src="docs/screenshots/task.jpg" width="190">
+<img src="docs/screenshots/welcome.jpg" width="190">
+<img src="docs/screenshots/today-light.jpg" width="190">
+<img src="docs/screenshots/checkin.jpg" width="190">
+<img src="docs/screenshots/breathe.jpg" width="190">
 </p>
 <p align="center">
 <img src="docs/screenshots/insights.jpg" width="190">
-<img src="docs/screenshots/sleep.jpg" width="190">
-<img src="docs/screenshots/experiment.jpg" width="190">
-<img src="docs/screenshots/today-light.jpg" width="190">
+<img src="docs/screenshots/today.jpg" width="190">
+<img src="docs/screenshots/calm.jpg" width="190">
+<img src="docs/screenshots/task.jpg" width="190">
 </p>
 <p align="center">
-<img src="docs/screenshots/web-landing.jpg" width="780"><br>
-<img src="docs/screenshots/web-today.jpg" width="386">
-<img src="docs/screenshots/web-today-dark.jpg" width="386">
+<img src="docs/screenshots/web-today.jpg" width="780"><br>
+<img src="docs/screenshots/web-landing.jpg" width="386">
+<img src="docs/screenshots/web-insights.jpg" width="386">
 </p>
 
 > NeuroTrack is a research screening tool. It never says "you have a disease". It learns a person's own
@@ -34,12 +35,13 @@ an app on phones, a website in the browser, from one Flutter codebase.</p>
 2. [Firebase](#firebase)
 3. [Two layouts, one codebase](#two-layouts-one-codebase)
 4. [What's in the app](#whats-in-the-app)
-5. [How the baseline works](#how-the-baseline-works)
-6. [Design system — Serene Glass](#design-system--serene-glass)
-7. [Project structure](#project-structure)
-8. [Tests and tooling](#tests-and-tooling)
-9. [Research data and privacy](#research-data-and-privacy)
-10. [Known limitations and next steps](#known-limitations-and-next-steps)
+5. [Pip and the meadow](#pip-and-the-meadow)
+6. [How the baseline works](#how-the-baseline-works)
+7. [Design system — Meadow Glass](#design-system--meadow-glass)
+8. [Project structure](#project-structure)
+9. [Tests and tooling](#tests-and-tooling)
+10. [Research data and privacy](#research-data-and-privacy)
+11. [Known limitations and next steps](#known-limitations-and-next-steps)
 
 ---
 
@@ -137,7 +139,8 @@ Authentication → Settings → Authorised domains.
 |---|---|---|
 | Navigation | Floating liquid-glass **capsule tab bar**; content scrolling behind it is blurred | Frosted **top bar**: logo, sections in a glass capsule, theme switch, *Check-in*, avatar |
 | Pages | iOS large titles that collapse into a blurred glass header | Website page headers, centred 1180 px column, multi-column bento layouts, footer |
-| Signed out | Animated opening → onboarding carousel → welcome | **Landing page**: hero, three signals, how it works, the tasks, the research, privacy |
+| Signed out | Animated opening → welcome: Pip on the meadow above the sign-in buttons | The meadow as a backdrop behind a centred glass sign-in card |
+| Today | The living meadow full-bleed under the status bar; Pip's status card rests on the grass | The meadow as a large card beside Today's three, then a bento of your normal and the calm corner |
 | Sign in / up | Full-screen forms | Two-pane: twilight brand panel + form at reading width |
 | Sheets | Glass bottom sheets | Centred glass dialogs |
 | Tasks | Full screen | A phone-sized stage centred on screen, so targets and stimuli keep their size |
@@ -150,18 +153,18 @@ browsers rotate and resize freely.
 
 | Screen | What it does |
 |---|---|
-| **Opening page** | The logo draws itself over a living aurora, then the wordmark and promise fade in (app only) |
-| **Landing page** | The public website: hero with a live preview card, three signals, steps, tasks, research, privacy |
-| **Onboarding** | Four illustrated pages: personal baseline, three signals, "never diagnoses", built for India |
-| **Welcome / Sign in / Sign up / Reset** | Google + email/password, password-strength meter, inline errors, autofill |
+| **Opening** | The logo draws itself over a slow aurora, then the wordmark and promise fade in (app only) |
+| **Welcome / Sign in / Sign up / Reset** | The only signed-out page: Pip on a sunny meadow, Google + email/password, password-strength meter, inline errors, autofill |
 | **Profile setup** | Age, dominant hand, education (LASI-style), Colour Clash language, explicit consent |
-| **Today** | Activity rings for the three domains, plain-language status, rotating 4-minute check-in, streaks |
-| **Play** | Daily check-in banner and a bento grid of the six tasks, filterable by domain |
+| **Today** | The living meadow and Pip, **Today's three** (check in · sleep log · today's tasks) with a sky-progress bar, your normal (activity rings), your three signals, the calm corner |
+| **Inner-weather check-in** | "How's your inner weather?" — five skies, energy, stress, optional context tags (tired, unwell, caffeine, …) and one good thing. On heavy days: a calm minute and where to find support |
+| **Calm corner** | Guided breathing — physiological sigh, box, 4-7-8, resonance — with a liquid-glass orb and haptics, plus 5-4-3-2-1 grounding. Not measured |
+| **Play** | Daily check-in banner, a bento grid of the six tasks filterable by domain, and the calm corner |
 | **Task intro → task → results** | How to play, what it measures, the science; results compared with *your* normal |
-| **Sleep** | Last-night hero, 7-night range chart, four sleep signals, history, manual log, **Bedside Mode** |
-| **Insights** | Combined trend with a shaded "your normal" band, per-domain trends, drill-down per measure |
+| **Sleep** | Last-night hero, 4-7-8 wind-down, 7-night range chart, four sleep signals, history, manual log, **Bedside Mode** |
+| **Insights** | **Your week** (days you showed up, your usual sky, your steadiest signal, the sky day by day, good things), then the combined trend with a shaded "your normal" band, per-domain trends and drill-downs |
 | **The experiment** | Single domain vs combined: day-to-day noise and change detectability on the user's own data |
-| **Profile** | Appearance (auto/light/dark), haptics, language, research-sharing toggle, CSV export, delete data/account |
+| **Profile** | Appearance (auto/light/dark), haptics, language, research-sharing toggle, CSV export (tasks, nights, check-ins), delete data/account |
 | **The science** | Problem, approach, task-to-signal map, data sources, validation plan, goal |
 
 ### The six tasks and what they measure
@@ -189,6 +192,31 @@ Implementation notes that matter for measurement quality:
 - Colour Clash runs in English, Hindi, Kannada, Tamil, Telugu, Bengali or Marathi; reading fluency drives the
   Stroop effect, so it should run in the language a person reads most.
 
+## Pip and the meadow
+
+The Today screen is a small living world rather than a dashboard (inspired by the warmth of self-care apps such
+as *Mellow: Self-Care & Calm*, drawn entirely in code — `lib/core/widgets/meadow_scene.dart` and
+`lib/core/widgets/companion.dart`).
+
+| What you see | What drives it |
+|---|---|
+| **The sky** — sunny, partly sunny, cloudy, rainy, stormy | Today's inner-weather check-in (self-report) |
+| **Clouds parting**, rain easing, the sun climbing the progress bar | **Today's three**: check in, log sleep, play today's tasks (partial credit per task) |
+| **A rainbow** and a proud Pip | All three done |
+| **The meadow** — flowers, trees, a pond, a pine, butterflies; fireflies at night | Days you showed up (any task, night or check-in). The next milestone is shown on the status card |
+| **Pip's sprout**, then a flower | The 14-day learning period; it blooms once your baseline is ready |
+| **Night meadow** — stars, moon, fireflies | Dark appearance |
+
+Ground rules:
+
+- **Pip reflects how you say you feel — never your results.** A "worth monitoring" signal must not make the
+  companion look upset; the clinical signal lives in the status pills and charts with careful wording.
+- **No streaks, no guilt.** Missing a day breaks nothing; the app counts days you showed up this week instead.
+- **Heavy days are met with kindness.** Rainy or stormy check-ins offer a calm minute and point to Tele-MANAS
+  (14416, free, 24×7, many Indian languages) and 112 in an emergency.
+- The check-in is also **research context**: tiredness, illness, pain, caffeine, alcohol and new medication
+  are classic explanations for a dip in reaction time or sleep, so they are stored as stable tags.
+
 ## How the baseline works
 
 All of it lives in [`lib/data/services/baseline_engine.dart`](lib/data/services/baseline_engine.dart).
@@ -208,74 +236,77 @@ All of it lives in [`lib/data/services/baseline_engine.dart`](lib/data/services/
    individual-level version of the study question: *does combining domains track change better than any
    single domain?*
 
-## Design system — Serene Glass
+## Design system — Meadow Glass
 
-Built with the project's `.claude/skills` (ui-ux-pro-max design-system search, plus its accessibility,
-navigation and motion rules): **Liquid Glass** for navigation and controls, a calm **biomimetic aurora** for
-backgrounds, and soft analogous colour pairs — iris→sky, sky→sea-glass, apricot→blush — for a soothing,
-glossy finish.
+Built with the project's `.claude/skills` (ui-ux-pro-max: nature-green + sunshine palette family, rounded
+"mascot app" type pairing, accessibility and motion rules): **Liquid Glass** for navigation and controls over a
+**sky-to-meadow** page, bold story blocks for the week, and rich gradient pills for calm tools.
 
 | Token | Value |
 |---|---|
-| Typography | **Outfit** (display, numbers) + **Inter** (text), bundled in `assets/fonts` — works offline |
-| Backgrounds | Light pearl `#F3F5FB` · Dark midnight `#0A1020`, each with a slow-breathing aurora |
-| Domains | Sleep `#7B83F6→#B39DFF` · Movement `#4DA9F0→#4FD3C2` · Cognition `#FBA873→#F28DB2` |
-| Status | Steady `#3FCB97` · Better `#58AEF2` · Shift `#F4BC52` · Monitor `#F2788E` · Learning `#AE9BFF` |
-| Banners | Twilight gradients whose first stop always holds white text at ≥ 4.5:1 |
+| Typography | **Nunito** (rounded — titles, headings, buttons, numbers) + **Inter** (reading text), bundled in `assets/fonts` (Nunito under the SIL OFL, `assets/fonts/Nunito-OFL.txt`) |
+| Backgrounds | Light: morning sky `#EAF4FB` fading to meadow `#EEF6E9` · Dark: night meadow `#0E1726` → `#070C17` |
+| Brand | Meadow green `#2FA36B` · sky `#4FA7EE` · sunshine `#F6B93B` · blossom `#F27BA0` · navy ink `#1E2A40` |
+| Domains | Sleep `#4A74DD→#8AB4F5` (night sky) · Movement `#2FA36B→#7BD49A` (meadow) · Cognition `#EE6F95→#F7A77E` (blossom) |
+| Status | Steady `#2FB57A` · Better `#3B9BEF` · Shift `#F2B13E` · Monitor `#EE6E86` · Learning `#8FA6C4` |
+| Primary button | Meadow `#219A5F→#146E44` (white label ≥ 4.5:1 without correction) |
+| Tabs | Each tab has its own tint: Today sunshine, Play meadow, Sleep night blue, Insights blossom, Profile sky |
 | Shape | iOS continuous corners via `RoundedSuperellipseBorder` / `ClipRSuperellipse` |
-| Contrast | Every text token, status ink and white-on-colour pair is ≥ 4.5:1 — enforced by `test/design_system_test.dart` |
+| Contrast | Every text token (on page, glass and sheets), status ink, white-on-colour pair, story block and calm pill is ≥ 4.5:1, and large text on every sky ≥ 3:1 — enforced by `test/design_system_test.dart` |
+
+**The measurement stage is frozen.** Tasks render with `NTPalette.task`, `TaskType` (Outfit) and each task's
+`stage` colours — the exact values the tasks were validated with — so the redesign changes tiles, intros and
+results but not a single stimulus. `test/design_system_test.dart` fails if any of them change.
 
 Signature components (`lib/core/widgets/`):
 
-- **`GlassSurface`** — translucent body, glossy top sheen, soft lower shade and a specular rim. With `blur`,
-  a **vibrancy** backdrop (`frostFilter`: blur + gentle saturation) so colours behind glass stay alive.
-- **`CapsuleNavBar`** — floating, nearly clear liquid-glass tab bar; the glossy lens stretches toward its
-  destination and swells mid-flight. Its `inline` variant is the website's centre navigation.
-- **`NTPage`** — iOS large titles on phones; website page headers, centred columns and the footer when wide.
-- **`WebChrome`** — supplies the website top bar and footer (`features/shell/web_chrome.dart`) to every page.
-- **`Pressable`** — press-and-spring on touch, hover lift, pointer cursor, focus ring and keyboard activation.
-- **`Reveal`** — sections fade up as they scroll into view; instant under reduced motion.
-- **`NTBanner`**, **`GameTile`**, **`ActivityRings`**, **`TrendChart`**, **`SleepRangeChart`**, **`Sparkline`**.
+- **`MeadowScene`** — sky by weather, clouds, rain, rainbow, layered hills, growth by days, night meadow; Pip on the grass.
+- **`Pip`** — the companion: glossy body, blush, six expressions, a sprout that grows and blooms; idle bob and blink.
+- **`GlassSurface`** — translucent body, glossy top sheen, soft lower shade and a specular rim; optional vibrancy blur.
+- **`CapsuleNavBar`** — floating liquid-glass tab bar whose lens stretches between tabs; `inline` on the website.
+- **`NTPage`** — iOS large titles or a full-bleed `hero` on phones; website headers, centred columns and the footer when wide.
+- **`CalmRow`**, **`StepScale`**, **`NTBanner`**, **`GameTile`**, **`ActivityRings`**, **`TrendChart`**, **`Sparkline`**.
 
 The **logo** is a single stroke that enters a baseline orbit, spikes into an "N" like a neural pulse, and
-leaves at a *different level than it entered* — learn the normal, notice the change. It is drawn by
-`NeuroMarkPainter` (`lib/core/widgets/logo.dart`), the same code that renders the app icons and the opening.
+leaves at a *different level than it entered* — learn the normal, notice the change — now on a sky-to-meadow
+tile with a sunshine node. It is drawn by `NeuroMarkPainter` (`lib/core/widgets/logo.dart`), the same code that
+renders the app icons and the opening.
 
 ## Project structure
 
 ```
 lib/
 ├── main.dart                     Firebase init → live mode, otherwise Preview
-├── app.dart                      MaterialApp + RootGate (app: splash → onboarding; web: landing) → setup → app
+├── app.dart                      MaterialApp + RootGate (app: splash → welcome; web: welcome) → setup → app
 ├── firebase_options.dart         generated by FlutterFire for neurotrack-79634
 ├── core/
 │   ├── theme/                    tokens (incl. Layout breakpoints), palette (light/dark), typography, ThemeData
 │   ├── utils/                    robust stats, dates, SVG path parser, haptics
-│   └── widgets/                  glass, buttons, fields, aurora, nav bar, page, reveal, banners, logo, charts/, art/
+│   └── widgets/                  glass, buttons, fields, aurora, meadow scene, Pip, nav bar, page, banners, logo, charts/, art/
 ├── data/
-│   ├── models/                   domains, features catalogue, tasks, sessions, sleep, profile
-│   └── services/                 baseline engine, auth (Firebase + Preview), repositories, demo data
-├── state/providers.dart          Riverpod: auth → profile/sessions/sleep streams → BaselineReport
+│   ├── models/                   domains, features catalogue, tasks, sessions, sleep, inner weather, profile
+│   └── services/                 baseline engine, Today's three + Your week, auth, repositories, demo data
+├── state/providers.dart          Riverpod: auth → profile/sessions/sleep/moods streams → BaselineReport, rituals, week
 └── features/
-    ├── landing/                  the public website
     ├── shell/                    tab host, website top bar + footer
-    ├── splash/ onboarding/ auth/ setup/
-    ├── home/ play/ games/ sleep/ insights/ profile/
+    ├── splash/ auth/ setup/
+    ├── home/ mood/ calm/ play/ games/ sleep/ insights/ profile/
     └── common/                   avatar, launch helpers, shared profile form, plain-language copy
 firestore.rules                   per-user access, immutable task records, validated sleep entries
-tool/                             brand-asset export and screenshot harnesses (phone + website)
-test/                             statistics, baseline engine, layouts and design-system contrast tests
+tool/                             brand-asset and Pip/meadow renders, screenshot harnesses (phone + website)
+test/                             statistics, baseline engine, wellbeing logic, flows, layouts, contrast + frozen stage
 ```
 
 ## Tests and tooling
 
 ```bash
 flutter analyze                                  # static analysis (clean)
-flutter test                                     # 22 tests: stats, baseline engine, flows, layouts, contrast
+flutter test                                     # 36 tests: stats, baseline engine, wellbeing, flows, layouts, contrast
 flutter test tool/screenshots_test.dart          # phone screens → build/screenshots/
 flutter test tool/screenshots_web_test.dart      # website (desktop + mobile browser) → build/screenshots/web_*
-flutter test tool/screenshots_games_test.dart    # onboarding pages + every task mid-play
+flutter test tool/screenshots_games_test.dart    # opening + every task ready and mid-play (frozen stage)
 flutter test tool/render_brand_test.dart         # re-exports logo/icon PNGs into assets/branding/
+flutter test tool/render_companion_test.dart     # Pip's moods and growth + meadow weathers → build/screenshots/
 dart run flutter_launcher_icons                  # regenerate app + web icons from assets/branding
 dart run flutter_native_splash:create            # regenerate native launch screens
 flutter build web                                # production website → build/web
@@ -289,12 +320,16 @@ Firestore layout:
 users/{uid}                       profile, consentScreening, consentResearch, consentAt
 users/{uid}/sessions/{id}         game, domain, startedAt, durationMs, features{…}, meta{…}
 users/{uid}/sleep/{yyyy-MM-dd}    bedtime, wakeTime, awakenings, restlessness, quality, source, movementIndex
+users/{uid}/moods/{yyyy-MM-dd}    at, weather, energy (1–5), stress (1–5), tags[], goodThing
 ```
 
 - Security rules allow each signed-in person to read and write **only their own** documents. Task sessions
   are immutable once written.
 - For the 30–50 volunteer study, export with the Firebase Admin SDK (which bypasses client rules) and include
-  only users where `consentResearch == true`. Strip `email`, `name` and `photoUrl` before analysis.
+  only users where `consentResearch == true`. Strip `email`, `name` and `photoUrl` before analysis, and drop
+  `moods/*.goodThing` — it is a private free-text note. Weather, energy, stress and tags are the research context.
+- Check-in rules accept only known skies, 1–5 scales, at most 12 tags and a note of at most 200 characters.
+- Calm-corner sessions are kept on the device only (self-care, not research data).
 - Participants can copy their own data as CSV, delete all data, or delete their account from Profile.
 
 ## Known limitations and next steps
@@ -308,7 +343,11 @@ users/{uid}/sleep/{yyyy-MM-dd}    bedtime, wakeTime, awakenings, restlessness, q
   (accelerometer step timing); the sensor plumbing used by Path Tilt is the starting point.
 - **Bedside Mode is experimental.** Its movement thresholds are not clinically validated, and phones pause
   sensors for background apps, so it only works with NeuroTrack open and the phone plugged in.
-- **Reminders** (daily check-in notifications) are not implemented yet — they would help adherence.
+- **Reminders** (daily check-in notifications) are not implemented yet — they would help adherence, and would
+  pair naturally with Today's three.
+- **Inner weather is self-report.** It adds context to the baseline but is not a validated mood instrument; a
+  study could add PHQ-2/GAD-2 alongside it if mood itself becomes an outcome.
+- **Support numbers are text**, not tap-to-call (no `url_launcher` yet), and are India-specific.
 - **Stroop words** in each Indian language should be confirmed by a native reader before the study.
 - **Validation is still to be done:** benchmarking Key Rhythm against PhysioNet neuroQWERTY, movement against
   published gait studies, and clinical review of tasks and "worth monitoring" language (ideally NIMHANS).

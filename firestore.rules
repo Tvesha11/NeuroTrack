@@ -42,6 +42,23 @@ service cloud.firestore {
           && request.resource.data.restlessness >= 1 && request.resource.data.restlessness <= 5
           && request.resource.data.quality >= 1 && request.resource.data.quality <= 5;
       }
+
+      // One "inner weather" check-in per day, keyed by date (yyyy-MM-dd).
+      // goodThing is a private note: exclude it from research exports.
+      match /moods/{dayId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['at', 'weather', 'energy', 'stress', 'tags', 'goodThing', 'updatedAt'])
+          && request.resource.data.at is timestamp
+          && request.resource.data.weather in ['sunny', 'partly', 'cloudy', 'rainy', 'stormy']
+          && request.resource.data.energy is int
+          && request.resource.data.energy >= 1 && request.resource.data.energy <= 5
+          && request.resource.data.stress is int
+          && request.resource.data.stress >= 1 && request.resource.data.stress <= 5
+          && request.resource.data.tags is list && request.resource.data.tags.size() <= 12
+          && (!('goodThing' in request.resource.data)
+              || (request.resource.data.goodThing is string && request.resource.data.goodThing.size() <= 200));
+      }
     }
   }
 }

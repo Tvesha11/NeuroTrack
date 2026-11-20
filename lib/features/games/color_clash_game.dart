@@ -197,14 +197,14 @@ class _ColorClashGameState extends ConsumerState<ColorClashGame> {
                           ? Text(
                               _words[_trials[_i].word],
                               style: TextStyle(
-                                fontFamily: NTType.displayFamily,
+                                fontFamily: TaskType.displayFamily,
                                 fontSize: 54,
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: -0.5,
                                 color: _inks[_trials[_i].ink],
                               ),
                             )
-                          : Text('+', style: NTType.display.copyWith(color: p.textTertiary)),
+                          : Text('+', style: TaskType.display.copyWith(color: p.textTertiary)),
                     ),
                   ),
                 ),
@@ -215,7 +215,7 @@ class _ColorClashGameState extends ConsumerState<ColorClashGame> {
                       ? null
                       : Text(
                           _lastCorrect! ? 'Correct' : 'Look at the ink',
-                          style: NTType.subhead.copyWith(color: _lastCorrect! ? NTColors.emerald : NTColors.coral),
+                          style: TaskType.subhead.copyWith(color: _lastCorrect! ? NTColors.emerald : NTColors.coral),
                         ),
                 ),
                 const Spacer(),
@@ -269,7 +269,7 @@ class _Swatch extends StatelessWidget {
             ),
             child: Text(
               label,
-              style: NTType.headline.copyWith(color: dark ? const Color(0xFF1F1F1F) : Colors.white, fontWeight: FontWeight.w700),
+              style: TaskType.headline.copyWith(color: dark ? const Color(0xFF1F1F1F) : Colors.white, fontWeight: FontWeight.w700),
             ),
           ),
         ),

@@ -13,6 +13,7 @@ import '../../data/models/domain.dart';
 import '../../data/models/game_info.dart';
 import '../../data/services/baseline_engine.dart';
 import '../../state/providers.dart';
+import '../calm/calm_corner.dart';
 import '../common/launch.dart';
 
 class PlayScreen extends ConsumerStatefulWidget {
@@ -138,6 +139,28 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
               onTap: () => openGame(context, games[i].id),
             ),
           ),
+        ),
+        const SliverToBoxAdapter(
+          child: SectionHeader('Calm corner', subtitle: 'Breathe or ground yourself with Pip. Not measured — just for you.'),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: Space.gutter),
+          sliver: wide
+              ? SliverGrid.builder(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: Space.md,
+                    crossAxisSpacing: Space.xl,
+                    mainAxisExtent: 74,
+                  ),
+                  itemCount: CalmExercise.all.length,
+                  itemBuilder: (context, i) => CalmRow(exercise: CalmExercise.all[i]),
+                )
+              : SliverList.separated(
+                  itemCount: CalmExercise.all.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: Space.sm),
+                  itemBuilder: (context, i) => CalmRow(exercise: CalmExercise.all[i]),
+                ),
         ),
         if (!wide)
           SliverPadding(

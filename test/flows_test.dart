@@ -4,11 +4,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:neurotrack/core/theme/app_theme.dart';
 import 'package:neurotrack/core/theme/palette.dart';
 import 'package:neurotrack/core/utils/dates.dart';
+import 'package:neurotrack/data/models/mood_entry.dart';
 import 'package:neurotrack/data/models/sleep_entry.dart';
 import 'package:neurotrack/data/models/user_profile.dart';
 import 'package:neurotrack/data/services/auth_service.dart';
 import 'package:neurotrack/data/services/data_repository.dart';
 import 'package:neurotrack/features/games/key_rhythm_game.dart';
+import 'package:neurotrack/features/mood/mood_check_in_sheet.dart';
 import 'package:neurotrack/features/sleep/sleep_log_sheet.dart';
 import 'package:neurotrack/state/providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -104,5 +106,41 @@ void main() {
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
     await _frames(tester, 20);
+  });
+
+  testWidgets('checking in saves today’s inner weather', (tester) async {
+    final repo = await _pump(tester, Builder(builder: (context) {
+      return Center(child: TextButton(onPressed: () => showMoodCheckIn(context), child: const Text('open')));
+    }));
+    List<MoodEntry> saved = const [];
+    final sub = repo.watchMoods('u1').listen((v) => saved = v);
+    addTearDown(sub.cancel);
+
+    await tester.tap(find.text('open'));
+    await _frames(tester);
+    expect(find.text('How’s your inner weather?'), findsOneWidget);
+
+    await tester.tap(find.text('Sunny'));
+    await _frames(tester, 4);
+    expect(find.text('Bright and light'), findsOneWidget, reason: 'the feeling follows the chosen sky');
+
+    await tester.ensureVisible(find.text('Caffeine'));
+    await tester.tap(find.text('Caffeine'));
+    await tester.ensureVisible(find.byType(TextField));
+    await tester.enterText(find.byType(TextField), 'Chai on the balcony');
+    await tester.ensureVisible(find.text('Check in'));
+    await _frames(tester, 4);
+    await tester.tap(find.text('Check in'));
+    await _frames(tester, 30);
+
+    expect(find.text('Check in'), findsNothing, reason: 'the sheet closes after saving');
+    expect(saved, hasLength(1));
+    final entry = saved.single;
+    expect(entry.id, Dates.key(DateTime.now()));
+    expect(entry.weather, Weather.sunny);
+    expect(entry.tags, [DayTag.caffeine.key]);
+    expect(entry.goodThing, 'Chai on the balcony');
+    await tester.pumpWidget(const SizedBox());
+    await _frames(tester, 10);
   });
 }

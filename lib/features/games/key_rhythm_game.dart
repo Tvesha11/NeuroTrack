@@ -195,7 +195,7 @@ class _KeyRhythmGameState extends ConsumerState<KeyRhythmGame> {
                 pressed: {for (final d in _down.values) d.$1},
                 onDown: _keyDown,
                 onUp: _keyUp,
-                accent: _game.gradient,
+                accent: _game.stage,
               ),
             ],
           ),
@@ -213,7 +213,7 @@ class _PhraseView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.nt;
-    final base = NTType.title3.copyWith(fontSize: 23, height: 1.55, letterSpacing: 0.2, fontWeight: FontWeight.w500);
+    final base = TaskType.title3.copyWith(fontSize: 23, height: 1.55, letterSpacing: 0.2, fontWeight: FontWeight.w500);
     final spans = <TextSpan>[];
     for (var i = 0; i < phrase.length; i++) {
       final ch = phrase[i];
@@ -346,7 +346,7 @@ class _Key extends StatelessWidget {
               ? Icon(icon, size: 20, color: p.textPrimary)
               : Text(
                   value == 'space' ? 'space' : value,
-                  style: (value == 'space' ? NTType.subhead : NTType.title3).copyWith(color: p.textPrimary, fontWeight: FontWeight.w500),
+                  style: (value == 'space' ? TaskType.subhead : TaskType.title3).copyWith(color: p.textPrimary, fontWeight: FontWeight.w500),
                 ),
         ),
       ),

@@ -186,7 +186,7 @@ class _PathTiltGameState extends ConsumerState<PathTiltGame> with SingleTickerPr
                         worldY: _elapsed * _speed,
                         ballX: _ballX,
                         trail: _trail,
-                        colors: _game.gradient,
+                        colors: _game.stage,
                         halfWidth: _halfWidth,
                         ballY: _ballY,
                       ),
@@ -203,7 +203,7 @@ class _PathTiltGameState extends ConsumerState<PathTiltGame> with SingleTickerPr
                         padding: const EdgeInsets.symmetric(horizontal: Space.md, vertical: 6),
                         child: Text(
                           'On the path ${_frames == 0 ? 100 : (_inside / _frames * 100).round()}%',
-                          style: NTType.caption.copyWith(color: context.nt.textPrimary, fontFeatures: NTType.tabular),
+                          style: TaskType.caption.copyWith(color: context.nt.textPrimary, fontFeatures: TaskType.tabular),
                         ),
                       ),
                     ),

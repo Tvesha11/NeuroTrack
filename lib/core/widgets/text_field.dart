@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../theme/palette.dart';
 import '../theme/tokens.dart';
@@ -25,6 +26,7 @@ class NTTextField extends StatefulWidget {
     this.enabled = true,
     this.textCapitalization = TextCapitalization.none,
     this.helper,
+    this.maxLength,
   });
 
   final TextEditingController controller;
@@ -42,6 +44,9 @@ class NTTextField extends StatefulWidget {
   final bool enabled;
   final TextCapitalization textCapitalization;
   final Widget? helper;
+
+  /// Hard limit on characters (no counter is shown).
+  final int? maxLength;
 
   @override
   State<NTTextField> createState() => _NTTextFieldState();
@@ -111,6 +116,7 @@ class _NTTextFieldState extends State<NTTextField> {
                         textInputAction: widget.textInputAction,
                         autofillHints: widget.autofillHints,
                         textCapitalization: widget.textCapitalization,
+                        inputFormatters: widget.maxLength == null ? null : [LengthLimitingTextInputFormatter(widget.maxLength)],
                         autocorrect: !widget.obscure,
                         enableSuggestions: !widget.obscure,
                         style: NTType.body.copyWith(color: p.textPrimary),

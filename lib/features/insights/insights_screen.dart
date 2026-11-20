@@ -18,6 +18,7 @@ import '../../state/providers.dart';
 import '../common/copy.dart';
 import '../common/launch.dart';
 import 'experiment_screen.dart';
+import 'week_story_section.dart';
 
 List<Observation> _window(List<Observation> points, int? days, DateTime now) =>
     days == null ? points : points.where((o) => Dates.daysBetween(o.time, now) < days).toList();
@@ -136,6 +137,13 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
       subtitle: 'You, compared with your own normal',
       trailing: wide ? SizedBox(width: 360, child: range) : null,
       slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: Space.gutter),
+          sliver: SliverToBoxAdapter(child: WeekStorySection(wide: wide)),
+        ),
+        SliverToBoxAdapter(
+          child: SectionHeader('Your signals', subtitle: wide ? 'The combined signal and each domain, against your normal' : 'Against your normal'),
+        ),
         if (!wide)
           SliverPadding(
             padding: const EdgeInsets.symmetric(horizontal: Space.gutter),

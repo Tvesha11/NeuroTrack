@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/palette.dart';
 
-enum AuroraScheme { brand, home, play, sleep, insights, profile }
+enum AuroraScheme { brand, home, play, sleep, insights, profile, calm }
 
 class _Blob {
   const _Blob(this.color, this.x, this.y, this.radius, this.opacity, {this.phase = 0});
@@ -16,41 +16,48 @@ class _Blob {
   final double phase;
 }
 
-// Soft, analogous light pools — sky blue, ocean, sea-glass and a faint
-// warm glow. Light themes lift each pool toward pastel (see painter).
+// Meadow light pools: clear sky at the top, a warm wash of sunshine and
+// the green of the meadow below. Light themes lift each pool toward pastel
+// (see painter); the page itself fades from sky to meadow.
 const _schemes = <AuroraScheme, List<_Blob>>{
   AuroraScheme.brand: [
-    _Blob(Color(0xFF3A86D8), -0.9, -0.85, 1.0, 0.46),
-    _Blob(Color(0xFF4FA9E6), 1.0, -0.35, 0.9, 0.32, phase: 1.7),
-    _Blob(Color(0xFF2A9C96), -0.75, 0.6, 0.85, 0.3, phase: 3.1),
-    _Blob(Color(0xFFD9A07A), 0.95, 1.0, 0.75, 0.14, phase: 4.4),
+    _Blob(Color(0xFF3F9BE8), -0.9, -0.85, 1.0, 0.44),
+    _Blob(Color(0xFFF6B93B), 1.0, -0.55, 0.75, 0.2, phase: 1.7),
+    _Blob(Color(0xFF2FA36B), -0.75, 0.7, 0.9, 0.32, phase: 3.1),
+    _Blob(Color(0xFF5CC48A), 0.95, 1.0, 0.75, 0.22, phase: 4.4),
   ],
   AuroraScheme.home: [
-    _Blob(Color(0xFF3A80D6), -0.95, -1.0, 0.95, 0.42),
-    _Blob(Color(0xFF4AA6DE), 1.05, -0.7, 0.8, 0.3, phase: 2),
-    _Blob(Color(0xFF239A92), -1.0, 0.4, 0.7, 0.2, phase: 3.4),
-    _Blob(Color(0xFFE0A07A), 1.1, 0.95, 0.6, 0.1, phase: 5),
+    _Blob(Color(0xFF3F9BE8), -0.95, -1.0, 0.95, 0.4),
+    _Blob(Color(0xFFF6B93B), 1.05, -0.8, 0.7, 0.16, phase: 2),
+    _Blob(Color(0xFF2FA36B), -1.0, 0.55, 0.8, 0.24, phase: 3.4),
+    _Blob(Color(0xFF5CC48A), 1.1, 0.95, 0.65, 0.18, phase: 5),
   ],
   AuroraScheme.play: [
-    _Blob(Color(0xFF3E94E0), 1.0, -0.95, 0.95, 0.38),
-    _Blob(Color(0xFF2BA5A8), -1.0, -0.6, 0.8, 0.28, phase: 1.3),
-    _Blob(Color(0xFFE3A06E), -0.9, 0.85, 0.75, 0.14, phase: 2.6),
-    _Blob(Color(0xFF5AB8F5), 1.0, 0.8, 0.6, 0.12, phase: 4),
+    _Blob(Color(0xFF2FA36B), 1.0, -0.95, 0.95, 0.32),
+    _Blob(Color(0xFF4FA7EE), -1.0, -0.6, 0.8, 0.3, phase: 1.3),
+    _Blob(Color(0xFFF27BA0), -0.9, 0.85, 0.75, 0.14, phase: 2.6),
+    _Blob(Color(0xFFF6B93B), 1.0, 0.8, 0.6, 0.15, phase: 4),
   ],
   AuroraScheme.sleep: [
     _Blob(Color(0xFF2C4C94), 0.2, -1.1, 1.05, 0.5),
     _Blob(Color(0xFF3A6FB8), 1.1, -0.2, 0.8, 0.3, phase: 2.2),
     _Blob(Color(0xFF1C3A6A), -1.0, 0.7, 0.9, 0.36, phase: 3.6),
+    _Blob(Color(0xFF1F6B55), 0.9, 1.05, 0.7, 0.18, phase: 4.8),
   ],
   AuroraScheme.insights: [
-    _Blob(Color(0xFF1C948C), -1.0, -0.95, 0.9, 0.32),
+    _Blob(Color(0xFF2FA36B), -1.0, -0.95, 0.9, 0.3),
     _Blob(Color(0xFF2F82C4), 1.0, -0.8, 0.85, 0.32, phase: 1.1),
-    _Blob(Color(0xFF3A86D8), 0.2, 0.95, 0.85, 0.24, phase: 2.9),
+    _Blob(Color(0xFFF6B93B), 0.2, 0.95, 0.85, 0.14, phase: 2.9),
   ],
   AuroraScheme.profile: [
-    _Blob(Color(0xFF3A80D6), 0.0, -1.1, 1.0, 0.4),
-    _Blob(Color(0xFFD99A86), 1.1, -0.5, 0.65, 0.14, phase: 1.9),
-    _Blob(Color(0xFF2A9C96), -1.0, 0.7, 0.85, 0.26, phase: 3.3),
+    _Blob(Color(0xFF3A86D8), 0.0, -1.1, 1.0, 0.38),
+    _Blob(Color(0xFFF27BA0), 1.1, -0.5, 0.65, 0.14, phase: 1.9),
+    _Blob(Color(0xFF2FA36B), -1.0, 0.7, 0.85, 0.26, phase: 3.3),
+  ],
+  AuroraScheme.calm: [
+    _Blob(Color(0xFF2A9C96), -0.9, -0.9, 1.0, 0.42),
+    _Blob(Color(0xFF3A86D8), 1.0, -0.3, 0.85, 0.3, phase: 1.5),
+    _Blob(Color(0xFF2FA36B), -0.6, 0.95, 0.85, 0.26, phase: 3.2),
   ],
 };
 

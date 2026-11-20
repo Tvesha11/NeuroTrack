@@ -13,6 +13,7 @@ import '../../core/widgets/glass.dart';
 import '../../core/widgets/logo.dart';
 import '../../core/widgets/page.dart';
 import '../../data/models/game_session.dart';
+import '../../data/models/mood_entry.dart';
 import '../../data/models/sleep_entry.dart';
 import '../../data/models/user_profile.dart';
 import '../../data/services/auth_service.dart';
@@ -46,6 +47,8 @@ class ProfileScreen extends ConsumerWidget {
     final preview = ref.watch(appConfigProvider).preview;
     final sessions = ref.watch(sessionsProvider).value ?? const <GameSession>[];
     final nights = ref.watch(sleepProvider).value ?? const <SleepEntry>[];
+    final moods = ref.watch(moodsProvider).value ?? const <MoodEntry>[];
+    final story = ref.watch(weekStoryProvider);
     final auth = ref.read(authServiceProvider);
     final actions = ref.read(actionsProvider);
 
@@ -92,9 +95,9 @@ class ProfileScreen extends ConsumerWidget {
           const SizedBox(height: Space.xl),
           Row(
             children: [
-              _Count(value: '${report.streak}', label: 'Day streak'),
+              _Count(value: '${story.daysThisWeek}/7', label: 'This week'),
               _Count(value: '${report.totalSessions}', label: 'Tasks'),
-              _Count(value: '${report.activeDays}', label: 'Active days'),
+              _Count(value: '${moods.length}', label: 'Check-ins'),
               _Count(value: '${(report.progress * 100).round()}%', label: 'Baseline'),
             ],
           ),
@@ -164,7 +167,7 @@ class ProfileScreen extends ConsumerWidget {
           subtitle: wide ? 'On phones, a light tap confirms each touch' : null,
           trailing: CupertinoSwitch(
             value: settings.haptics,
-            activeTrackColor: NTColors.blue,
+            activeTrackColor: NTColors.meadow,
             onChanged: ref.read(settingsProvider.notifier).setHaptics,
           ),
         ),
@@ -190,7 +193,7 @@ class ProfileScreen extends ConsumerWidget {
           subtitle: 'De-identified data only',
           trailing: CupertinoSwitch(
             value: profile?.consentResearch ?? false,
-            activeTrackColor: NTColors.blue,
+            activeTrackColor: NTColors.meadow,
             onChanged: (v) => saveProfile((pr) => pr.copyWith(consentResearch: v)),
           ),
         ),
@@ -218,9 +221,9 @@ class ProfileScreen extends ConsumerWidget {
           icon: CupertinoIcons.doc_on_clipboard_fill,
           gradient: NTColors.tileOcean,
           title: 'Copy my data as CSV',
-          subtitle: '${sessions.length} tasks · ${nights.length} nights',
+          subtitle: '${sessions.length} tasks · ${nights.length} nights · ${moods.length} check-ins',
           onTap: () async {
-            await Clipboard.setData(ClipboardData(text: _csv(sessions, nights)));
+            await Clipboard.setData(ClipboardData(text: _csv(sessions, nights, moods)));
             if (context.mounted) showToast(context, 'Copied — paste into a spreadsheet');
           },
         ),
@@ -232,7 +235,7 @@ class ProfileScreen extends ConsumerWidget {
             final ok = await confirmDialog(
               context,
               title: 'Delete all data?',
-              message: 'Every task, sleep night and your profile will be permanently removed. Your account stays.',
+              message: 'Every task, sleep night, check-in and your profile will be permanently removed. Your account stays.',
               confirmLabel: 'Delete everything',
               destructive: true,
             );
@@ -396,7 +399,10 @@ class ProfileScreen extends ConsumerWidget {
     );
   }
 
-  static String _csv(List<GameSession> sessions, List<SleepEntry> nights) {
+  /// Quotes a CSV field when it contains a comma, quote or line break.
+  static String _field(String v) => v.contains(RegExp(r'[,"\n\r]')) ? '"${v.replaceAll('"', '""')}"' : v;
+
+  static String _csv(List<GameSession> sessions, List<SleepEntry> nights, List<MoodEntry> moods) {
     final b = StringBuffer('kind,id,task_or_source,started_or_bedtime,ended_or_wake,feature,value\n');
     for (final s in sessions) {
       for (final e in s.features.entries) {
@@ -412,6 +418,18 @@ class ProfileScreen extends ConsumerWidget {
         if (n.movementIndex != null) ('movement_index', n.movementIndex!.toStringAsFixed(1)),
       ]) {
         b.writeln('sleep,${n.id},${n.source.name},${n.bedtime.toIso8601String()},${n.wakeTime.toIso8601String()},$k,$v');
+      }
+    }
+    for (final m in moods) {
+      for (final (k, v) in [
+        ('weather', m.weather.name),
+        ('weather_score', '${m.weather.score}'),
+        ('energy', '${m.energy}'),
+        ('stress', '${m.stress}'),
+        if (m.tags.isNotEmpty) ('tags', m.tags.join('|')),
+        if (m.goodThing != null) ('good_thing', m.goodThing!),
+      ]) {
+        b.writeln('mood,${m.id},check_in,${m.at.toIso8601String()},,$k,${_field(v)}');
       }
     }
     return b.toString();

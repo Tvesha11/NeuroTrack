@@ -174,7 +174,7 @@ class _SequenceRecallGameState extends ConsumerState<SequenceRecallGame> {
                   child: Text(
                     headline,
                     key: ValueKey(headline),
-                    style: NTType.title1.copyWith(
+                    style: TaskType.title1.copyWith(
                       color: _phase == _Phase.feedback
                           ? (_trialOk == true ? NTColors.emerald : NTColors.coral)
                           : p.textPrimary,
@@ -184,7 +184,7 @@ class _SequenceRecallGameState extends ConsumerState<SequenceRecallGame> {
                 const SizedBox(height: Space.sm),
                 Text(
                   _phase == _Phase.recall ? '${_input.length} of $_span' : 'Sequence of $_span',
-                  style: NTType.subhead.copyWith(color: p.textSecondary, fontFeatures: NTType.tabular),
+                  style: TaskType.subhead.copyWith(color: p.textSecondary, fontFeatures: TaskType.tabular),
                 ),
                 const SizedBox(height: Space.xxl),
                 _Shake(
@@ -203,7 +203,7 @@ class _SequenceRecallGameState extends ConsumerState<SequenceRecallGame> {
                             lit: _lit == i,
                             flash: _flash == i ? _flashOk : null,
                             success: _phase == _Phase.feedback && _trialOk == true && _seq.contains(i),
-                            gradient: _game.gradient,
+                            gradient: _game.stage,
                             enabled: _phase == _Phase.recall,
                             onTap: () => _onTile(i),
                           ),

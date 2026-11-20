@@ -3,17 +3,33 @@ import 'dart:math' as math;
 import '../../core/utils/dates.dart';
 import '../models/game_info.dart';
 import '../models/game_session.dart';
+import '../models/mood_entry.dart';
 import '../models/sleep_entry.dart';
 import 'baseline_engine.dart';
 
 /// Synthetic history for Preview mode: 24 days of check-ins following the
 /// daily plan. Movement drifts in the final ten days so every state of the
-/// interface (learning, steady, shift, monitor) can be seen. Never written
-/// to Firestore.
+/// interface (learning, steady, shift, monitor) can be seen. Inner-weather
+/// check-ins follow most days (none yet today, so the prompt shows), from a
+/// separate random stream so task and sleep data stay unchanged. Never
+/// written to Firestore.
 abstract final class DemoSeed {
   static const days = 24;
 
-  static ({List<GameSession> sessions, List<SleepEntry> sleep}) generate(DateTime now) {
+  static const _goodThings = [
+    'Chai with Amma on the balcony',
+    'A long walk after dinner',
+    'Finished a chapter of my book',
+    'Called an old friend',
+    'The smell of rain',
+    'Cooked something new',
+    'A quiet morning',
+    'Laughed at a silly video',
+    'Mangoes!',
+    'Fixed the leaky tap',
+  ];
+
+  static ({List<GameSession> sessions, List<SleepEntry> sleep, List<MoodEntry> moods}) generate(DateTime now) {
     final rnd = math.Random(42);
     double noise(double sd) {
       // Box–Muller for roughly normal noise.
@@ -94,6 +110,38 @@ abstract final class DemoSeed {
         ));
       }
     }
-    return (sessions: sessions, sleep: sleep);
+    return (sessions: sessions, sleep: sleep, moods: _moods(start));
+  }
+
+  static List<MoodEntry> _moods(DateTime start) {
+    final rnd = math.Random(7);
+    double noise(double sd) {
+      final u = 1 - rnd.nextDouble();
+      final v = rnd.nextDouble();
+      return math.sqrt(-2 * math.log(u)) * math.cos(2 * math.pi * v) * sd;
+    }
+
+    final moods = <MoodEntry>[];
+    for (var d = 0; d < days - 1; d++) {
+      // Some days are skipped — that's fine, nothing breaks.
+      if (rnd.nextDouble() < 0.14) continue;
+      final day = DateTime(start.year, start.month, start.day + d);
+      final drift = ((d - (days - 10)) / 9).clamp(0.0, 1.0);
+      final tags = [
+        if (rnd.nextDouble() < 0.4) DayTag.caffeine.key,
+        if (rnd.nextDouble() < 0.3) DayTag.exercise.key,
+        if (rnd.nextDouble() < 0.22) DayTag.busy.key,
+        if (rnd.nextDouble() < 0.12 + drift * 0.3) DayTag.tired.key,
+      ];
+      moods.add(MoodEntry(
+        at: DateTime(day.year, day.month, day.day, 8, 40 + rnd.nextInt(15)),
+        weather: Weather.fromScore((4.1 - drift * 0.9 + noise(0.8)).clamp(1.0, 5.0)),
+        energy: (3.6 - drift * 0.6 + noise(0.7)).round().clamp(1, 5),
+        stress: (2.2 + drift * 0.5 + noise(0.8)).round().clamp(1, 5),
+        tags: tags,
+        goodThing: rnd.nextDouble() < 0.55 ? _goodThings[rnd.nextInt(_goodThings.length)] : null,
+      ));
+    }
+    return moods;
   }
 }

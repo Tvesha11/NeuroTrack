@@ -12,6 +12,7 @@ class GameInfo {
     required this.tagline,
     required this.domain,
     required this.gradient,
+    required this.stage,
     required this.icon,
     required this.duration,
     required this.summary,
@@ -23,7 +24,12 @@ class GameInfo {
   final String title;
   final String tagline;
   final Domain domain;
+  /// Tile, intro and results colours (the app palette).
   final List<Color> gradient;
+
+  /// Colours used *inside* the task. Frozen at the values the task was
+  /// validated with, so stimuli never change with the app's palette.
+  final List<Color> stage;
   final IconData icon;
   final String duration;
   final String summary;
@@ -37,7 +43,8 @@ abstract final class Games {
     title: 'Tap Tempo',
     tagline: 'Finger-tapping rhythm',
     domain: Domain.movement,
-    gradient: [Color(0xFF62C6F5), Color(0xFF2F6FD6)],
+    gradient: [Color(0xFF7CC8F7), Color(0xFF2464B8)],
+    stage: [Color(0xFF62C6F5), Color(0xFF2F6FD6)],
     icon: CupertinoIcons.metronome,
     duration: '40 sec',
     summary: 'Tap two targets alternately with your index and middle finger — left hand first, then right.',
@@ -56,7 +63,8 @@ abstract final class Games {
     title: 'Path Tilt',
     tagline: 'Steady-hand steering',
     domain: Domain.movement,
-    gradient: [Color(0xFF64DDC4), Color(0xFF1B7A80)],
+    gradient: [Color(0xFF79DCC6), Color(0xFF157368)],
+    stage: [Color(0xFF64DDC4), Color(0xFF1B7A80)],
     icon: CupertinoIcons.scribble,
     duration: '40 sec',
     summary: 'Tilt your phone to keep a glowing ball on a winding path.',
@@ -74,7 +82,8 @@ abstract final class Games {
     title: 'Key Rhythm',
     tagline: 'Typing timing',
     domain: Domain.movement,
-    gradient: [Color(0xFF8CC0F7), Color(0xFF2F62C4)],
+    gradient: [Color(0xFFA5DB7E), Color(0xFF237A45)],
+    stage: [Color(0xFF8CC0F7), Color(0xFF2F62C4)],
     icon: CupertinoIcons.keyboard,
     duration: '60 sec',
     summary: 'Type two short phrases on NeuroTrack’s keyboard. We time each key press — never what you type elsewhere.',
@@ -92,7 +101,8 @@ abstract final class Games {
     title: 'Sequence Recall',
     tagline: 'Spatial working memory',
     domain: Domain.cognition,
-    gradient: [Color(0xFFFFC48A), Color(0xFFC2553A)],
+    gradient: [Color(0xFFFFD27A), Color(0xFFB5531C)],
+    stage: [Color(0xFFFFC48A), Color(0xFFC2553A)],
     icon: CupertinoIcons.circle_grid_3x3_fill,
     duration: '1–2 min',
     summary: 'Watch tiles light up, then tap them back in the same order. Sequences grow as you succeed.',
@@ -110,7 +120,8 @@ abstract final class Games {
     title: 'Symbol Sprint',
     tagline: 'Go / no-go attention',
     domain: Domain.cognition,
-    gradient: [Color(0xFFFFA3BC), Color(0xFFB9436A)],
+    gradient: [Color(0xFFFFA9C2), Color(0xFFB83A66)],
+    stage: [Color(0xFFFFA3BC), Color(0xFFB9436A)],
     icon: CupertinoIcons.bolt_fill,
     duration: '60 sec',
     summary: 'Tap as fast as you can whenever a shape appears — but hold back when you see the cross.',
@@ -128,7 +139,8 @@ abstract final class Games {
     title: 'Colour Clash',
     tagline: 'Stroop interference',
     domain: Domain.cognition,
-    gradient: [Color(0xFFFFB592), Color(0xFFB0506A)],
+    gradient: [Color(0xFFFFBC92), Color(0xFFB04A5E)],
+    stage: [Color(0xFFFFB592), Color(0xFFB0506A)],
     icon: CupertinoIcons.paintbrush_fill,
     duration: '60 sec',
     summary: 'Pick the colour of the ink, not the word. If “BLUE” is written in red, tap red.',

@@ -1,14 +1,19 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/utils/dates.dart';
 import '../data/models/game_session.dart';
+import '../data/models/mood_entry.dart';
 import '../data/models/sleep_entry.dart';
 import '../data/models/user_profile.dart';
 import '../data/services/auth_service.dart';
 import '../data/services/baseline_engine.dart';
 import '../data/services/data_repository.dart';
+import '../data/services/rituals.dart';
 
 class AppConfig {
   const AppConfig({required this.firebaseReady, this.firebaseError, this.web = kIsWeb});
@@ -56,6 +61,18 @@ final sleepProvider = StreamProvider<List<SleepEntry>>((ref) {
   return ref.watch(repositoryProvider).watchSleep(uid);
 });
 
+final moodsProvider = StreamProvider<List<MoodEntry>>((ref) {
+  final uid = ref.watch(uidProvider);
+  if (uid == null) return Stream.value(const []);
+  return ref.watch(repositoryProvider).watchMoods(uid);
+});
+
+/// Today's inner-weather check-in, if there is one.
+final todayMoodProvider = Provider<MoodEntry?>((ref) {
+  final now = DateTime.now();
+  return (ref.watch(moodsProvider).value ?? const <MoodEntry>[]).where((m) => Dates.sameDay(m.at, now)).firstOrNull;
+});
+
 final dataReadyProvider = Provider<bool>(
   (ref) => ref.watch(sessionsProvider).hasValue && ref.watch(sleepProvider).hasValue,
 );
@@ -66,6 +83,70 @@ final reportProvider = Provider<BaselineReport>((ref) {
   final sleep = ref.watch(sleepProvider).value ?? const <SleepEntry>[];
   return BaselineEngine.compute(sessions: sessions, sleep: sleep, now: DateTime.now());
 });
+
+/// Today's three: check in, tasks, sleep.
+final ritualsProvider = Provider<DailyRituals>(
+  (ref) => DailyRituals.of(ref.watch(reportProvider), ref.watch(todayMoodProvider)),
+);
+
+/// The week in bold numbers (Insights → Your week).
+final weekStoryProvider = Provider<WeekStory>((ref) => WeekStory.compute(
+      sessions: ref.watch(sessionsProvider).value ?? const [],
+      sleep: ref.watch(sleepProvider).value ?? const [],
+      moods: ref.watch(moodsProvider).value ?? const [],
+      report: ref.watch(reportProvider),
+      now: DateTime.now(),
+    ));
+
+/// A finished breathing or grounding exercise. Kept on this device only —
+/// it is self-care, not research data.
+class CalmSession {
+  const CalmSession({required this.at, required this.exercise, required this.seconds});
+
+  final DateTime at;
+  final String exercise;
+  final int seconds;
+
+  Map<String, Object> toJson() => {'at': at.toIso8601String(), 'exercise': exercise, 'seconds': seconds};
+
+  static CalmSession? fromJson(Object? j) {
+    if (j is! Map) return null;
+    final at = DateTime.tryParse('${j['at']}');
+    final seconds = j['seconds'];
+    if (at == null || seconds is! int) return null;
+    return CalmSession(at: at, exercise: '${j['exercise']}', seconds: seconds);
+  }
+}
+
+class CalmLog extends Notifier<List<CalmSession>> {
+  static const _key = 'calmLog';
+  static const _keep = 200;
+
+  @override
+  List<CalmSession> build() {
+    final raw = ref.watch(prefsProvider).getString(_key);
+    if (raw == null) return const [];
+    try {
+      return [for (final j in jsonDecode(raw) as List) ?CalmSession.fromJson(j)];
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  void add(CalmSession session) {
+    final next = [...state, session];
+    state = next.length > _keep ? next.sublist(next.length - _keep) : next;
+    ref.read(prefsProvider).setString(_key, jsonEncode([for (final s in state) s.toJson()]));
+  }
+
+  /// Calm minutes in the last seven days.
+  int minutesThisWeek(DateTime now) {
+    final secs = state.where((s) => Dates.daysBetween(s.at, now) < 7).fold<int>(0, (n, s) => n + s.seconds);
+    return (secs / 60).round();
+  }
+}
+
+final calmLogProvider = NotifierProvider<CalmLog, List<CalmSession>>(CalmLog.new);
 
 // Settings (persisted on device)
 class AppSettings {
@@ -150,6 +231,7 @@ class NeuroActions {
   Future<void> saveSession(GameSession session) => _repo.addSession(_uid, session);
   Future<void> saveSleep(SleepEntry entry) => _repo.saveSleep(_uid, entry);
   Future<void> deleteSleep(String id) => _repo.deleteSleep(_uid, id);
+  Future<void> saveMood(MoodEntry entry) => _repo.saveMood(_uid, entry);
   Future<void> saveProfile(UserProfile profile) => _repo.saveProfile(profile);
   Future<void> deleteAllData() => _repo.deleteAllData(_uid);
 }

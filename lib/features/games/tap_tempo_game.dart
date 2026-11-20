@@ -162,27 +162,27 @@ class _TapTempoGameState extends ConsumerState<TapTempoGame> {
         const Spacer(),
         ProgressRing(
           value: _remaining / _seconds,
-          gradient: _game.gradient,
+          gradient: _game.stage,
           size: 150,
           stroke: 11,
           animate: false,
           center: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('${_taps[_hand].length}', style: NTType.metric.copyWith(color: p.textPrimary, fontFeatures: NTType.tabular)),
-              Text('taps', style: NTType.caption.copyWith(color: p.textSecondary)),
+              Text('${_taps[_hand].length}', style: TaskType.metric.copyWith(color: p.textPrimary, fontFeatures: TaskType.tabular)),
+              Text('taps', style: TaskType.caption.copyWith(color: p.textSecondary)),
             ],
           ),
         ),
         const Spacer(),
-        Text('Alternate between the two circles', style: NTType.subhead.copyWith(color: p.textSecondary)),
+        Text('Alternate between the two circles', style: TaskType.subhead.copyWith(color: p.textSecondary)),
         const SizedBox(height: Space.xxl),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            _Pad(label: 'Left target', pulses: _pulses[0], gradient: _game.gradient, onDown: () => _onPad(0)),
+            _Pad(label: 'Left target', pulses: _pulses[0], gradient: _game.stage, onDown: () => _onPad(0)),
             const SizedBox(width: Space.xxl + 4),
-            _Pad(label: 'Right target', pulses: _pulses[1], gradient: _game.gradient, onDown: () => _onPad(1)),
+            _Pad(label: 'Right target', pulses: _pulses[1], gradient: _game.stage, onDown: () => _onPad(1)),
           ],
         ),
         const SizedBox(height: Space.huge + 12),

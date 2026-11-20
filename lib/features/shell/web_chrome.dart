@@ -21,11 +21,11 @@ import '../profile/about_screen.dart';
 /// capsule; the website shows the first four in its top bar and reaches
 /// Profile from the avatar.
 const appDestinations = [
-  NavDestination(icon: CupertinoIcons.house, activeIcon: CupertinoIcons.house_fill, label: 'Today', tint: [Color(0xFF7DBBF5), Color(0xFF3A8DDE)]),
-  NavDestination(icon: CupertinoIcons.gamecontroller, activeIcon: CupertinoIcons.gamecontroller_fill, label: 'Play', tint: [Color(0xFF5FC6E8), Color(0xFF4DA9F0)]),
-  NavDestination(icon: CupertinoIcons.moon_stars, activeIcon: CupertinoIcons.moon_stars_fill, label: 'Sleep', tint: [Color(0xFF6E9BEA), Color(0xFFA9CBF5)]),
-  NavDestination(icon: CupertinoIcons.chart_bar, activeIcon: CupertinoIcons.chart_bar_fill, label: 'Insights', tint: [Color(0xFF5ED8B0), Color(0xFF4FC6E0)]),
-  NavDestination(icon: CupertinoIcons.person_crop_circle, activeIcon: CupertinoIcons.person_crop_circle_fill, label: 'Profile', tint: [Color(0xFFF5B79A), Color(0xFF7DBBF5)]),
+  NavDestination(icon: CupertinoIcons.house, activeIcon: CupertinoIcons.house_fill, label: 'Today', tint: [Color(0xFFF7A93B), Color(0xFFFFD27A)]),
+  NavDestination(icon: CupertinoIcons.gamecontroller, activeIcon: CupertinoIcons.gamecontroller_fill, label: 'Play', tint: [Color(0xFF2FA36B), Color(0xFF7BD49A)]),
+  NavDestination(icon: CupertinoIcons.moon_stars, activeIcon: CupertinoIcons.moon_stars_fill, label: 'Sleep', tint: [Color(0xFF4A74DD), Color(0xFF8AB4F5)]),
+  NavDestination(icon: CupertinoIcons.chart_bar, activeIcon: CupertinoIcons.chart_bar_fill, label: 'Insights', tint: [Color(0xFFEE6F95), Color(0xFFF7A6BF)]),
+  NavDestination(icon: CupertinoIcons.person_crop_circle, activeIcon: CupertinoIcons.person_crop_circle_fill, label: 'Profile', tint: [Color(0xFF3A8DDE), Color(0xFF7CC4F7)]),
 ];
 
 const profileTab = 4;
@@ -125,7 +125,7 @@ class WebTopBar extends ConsumerWidget {
                             decoration: ShapeDecoration(
                               shape: const CircleBorder(),
                               gradient: index == profileTab
-                                  ? const LinearGradient(colors: [Color(0xFFF5B79A), Color(0xFF7DBBF5)])
+                                  ? const LinearGradient(colors: [Color(0xFF7CC4F7), Color(0xFF5CC48A)])
                                   : solidGradient(Colors.transparent),
                             ),
                             child: Avatar(

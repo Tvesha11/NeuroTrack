@@ -58,6 +58,8 @@ class NTPage extends StatefulWidget {
     this.titleGap = Space.xl,
     this.footer = true,
     this.maxContentWidth,
+    this.hero,
+    this.heroHeight = 0,
   });
 
   final String title;
@@ -76,6 +78,12 @@ class NTPage extends StatefulWidget {
   /// the title) instead of the full site column — for forms and long text.
   final double? maxContentWidth;
 
+  /// Phones only: a full-bleed header that replaces the large title and
+  /// starts beneath the status bar (e.g. Today's meadow scene). The compact
+  /// bar fades in once the first [heroHeight] pixels have scrolled away.
+  final Widget? hero;
+  final double heroHeight;
+
   @override
   State<NTPage> createState() => _NTPageState();
 }
@@ -84,11 +92,14 @@ class _NTPageState extends State<NTPage> {
   final _scroll = ScrollController();
   final _progress = ValueNotifier<double>(0);
 
+  /// Scroll offset at which the compact bar starts to appear.
+  double _collapseAt = 26;
+
   @override
   void initState() {
     super.initState();
     _scroll.addListener(() {
-      final v = ((_scroll.offset - 26) / 34).clamp(0.0, 1.0);
+      final v = ((_scroll.offset - _collapseAt) / 34).clamp(0.0, 1.0);
       if (v != _progress.value) _progress.value = v;
     });
   }
@@ -107,44 +118,49 @@ class _NTPageState extends State<NTPage> {
     final p = context.nt;
     final top = MediaQuery.paddingOf(context).top;
     final barHeight = top + Chrome.headerHeight;
+    _collapseAt = widget.hero == null ? 26 : widget.heroHeight - barHeight - 30;
     return Stack(
       children: [
         CustomScrollView(
           controller: _scroll,
           slivers: [
-            SliverToBoxAdapter(child: SizedBox(height: barHeight + (widget.showBack ? Space.md : -4))),
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, widget.titleGap),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Expanded(
-                      child: Semantics(
-                        header: true,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            if (widget.eyebrow != null)
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: Space.xs),
-                                child: Text(widget.eyebrow!.toUpperCase(), style: NTType.overline.copyWith(color: p.accent)),
-                              ),
-                            Text(widget.title, style: NTType.largeTitle.copyWith(color: p.textPrimary)),
-                            if (widget.subtitle != null)
-                              Padding(
-                                padding: const EdgeInsets.only(top: Space.xs),
-                                child: Text(widget.subtitle!, style: NTType.callout.copyWith(color: p.textSecondary)),
-                              ),
-                          ],
+            if (widget.hero != null)
+              SliverToBoxAdapter(child: widget.hero)
+            else ...[
+              SliverToBoxAdapter(child: SizedBox(height: barHeight + (widget.showBack ? Space.md : -4))),
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, widget.titleGap),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Expanded(
+                        child: Semantics(
+                          header: true,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              if (widget.eyebrow != null)
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: Space.xs),
+                                  child: Text(widget.eyebrow!.toUpperCase(), style: NTType.overline.copyWith(color: p.accent)),
+                                ),
+                              Text(widget.title, style: NTType.largeTitle.copyWith(color: p.textPrimary)),
+                              if (widget.subtitle != null)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: Space.xs),
+                                  child: Text(widget.subtitle!, style: NTType.callout.copyWith(color: p.textSecondary)),
+                                ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    if (widget.trailing != null) ...[const SizedBox(width: Space.md), widget.trailing!],
-                  ],
+                      if (widget.trailing != null) ...[const SizedBox(width: Space.md), widget.trailing!],
+                    ],
+                  ),
                 ),
               ),
-            ),
+            ],
             ...widget.slivers,
             SliverToBoxAdapter(child: SizedBox(height: widget.bottomPadding ?? Chrome.bottomInset(context))),
           ],
