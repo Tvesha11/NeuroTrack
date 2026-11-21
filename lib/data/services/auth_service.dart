@@ -43,6 +43,10 @@ class FirebaseAuthService implements AuthService {
 
   final fb.FirebaseAuth _auth;
 
+  /// Re-emits the user after [reload], so a newly verified email is seen
+  /// even where userChanges() stays quiet.
+  final _refreshed = StreamController<AppUser?>.broadcast();
+
   /// OAuth client for iOS (from GoogleService-Info.plist via firebase_options).
   /// Android resolves its client from google-services.json automatically.
   final String? iosClientId;
@@ -72,7 +76,14 @@ class FirebaseAuthService implements AuthService {
   }
 
   @override
-  Stream<AppUser?> authStateChanges() => _auth.userChanges().map(_map);
+  Stream<AppUser?> authStateChanges() => Stream.multi((c) {
+        final a = _auth.userChanges().map(_map).listen(c.add, onError: c.addError);
+        final b = _refreshed.stream.listen(c.add);
+        c.onCancel = () {
+          a.cancel();
+          b.cancel();
+        };
+      });
 
   Future<T> _guard<T>(Future<T> Function() run) async {
     try {
@@ -155,8 +166,15 @@ class FirebaseAuthService implements AuthService {
 
   @override
   Future<AppUser?> reload() => _guard(() async {
-        await _auth.currentUser?.reload();
-        return _map(_auth.currentUser);
+        final user = _auth.currentUser;
+        if (user == null) return null;
+        await user.reload();
+        final fresh = _auth.currentUser;
+        // Refresh the ID token too, so its email_verified claim is current.
+        if (fresh != null && fresh.emailVerified) await fresh.getIdToken(true);
+        final mapped = _map(fresh);
+        _refreshed.add(mapped);
+        return mapped;
       });
 
   @override
@@ -218,7 +236,7 @@ class PreviewAuthService implements AuthService {
 
   @override
   Future<void> signUpWithEmail({required String name, required String email, required String password}) =>
-      _set(AppUser(uid: 'preview', email: email.trim(), displayName: name.trim(), providers: const ['password']));
+      _set(AppUser(uid: 'preview', email: email.trim(), displayName: name.trim(), emailVerified: false, providers: const ['password']));
 
   @override
   Future<void> signInWithGoogle() => _set(const AppUser(
@@ -235,13 +253,22 @@ class PreviewAuthService implements AuthService {
   Future<void> sendEmailVerification() async {}
 
   @override
-  Future<AppUser?> reload() async => _user;
+  Future<AppUser?> reload() async {
+    // Preview has no inbox: checking stands in for opening the link.
+    final u = _user;
+    if (u != null && !u.emailVerified) {
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      _user = AppUser(uid: u.uid, email: u.email, displayName: u.displayName, photoUrl: u.photoUrl, providers: u.providers);
+      _controller.add(_user);
+    }
+    return _user;
+  }
 
   @override
   Future<void> updateDisplayName(String name) async {
     final u = _user;
     if (u == null) return;
-    _user = AppUser(uid: u.uid, email: u.email, displayName: name, providers: u.providers);
+    _user = AppUser(uid: u.uid, email: u.email, displayName: name, emailVerified: u.emailVerified, providers: u.providers);
     _controller.add(_user);
   }
 

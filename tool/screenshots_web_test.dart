@@ -15,7 +15,8 @@ import 'shots.dart';
 void main() {
   setUpAll(loadFonts);
 
-  for (final dark in [false, true]) {
+  // Light only for now; add true back along with dark mode.
+  for (final dark in [false]) {
     final mode = dark ? 'dark' : 'light';
 
     testWidgets('website tabs $mode', (tester) async {
@@ -63,6 +64,13 @@ void main() {
     rootNavigatorKey.currentState!.push(CupertinoPageRoute(builder: (_) => const SignUpScreen()));
     await settle(tester, 14);
     await shot(tester, 'web_sign_up', pixelRatio: 1);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('website verify email', (tester) async {
+    await pumpApp(tester, Env(signedIn: true, onboardingSeen: true, size: desktop, web: true, emailVerified: false));
+    await settle(tester, 10);
+    await shot(tester, 'web_verify_email', pixelRatio: 1);
     await tester.pumpWidget(const SizedBox());
   });
 

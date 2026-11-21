@@ -6,6 +6,7 @@ import '../../core/theme/palette.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/theme/typography.dart';
 import '../../core/widgets/art/banner_art.dart';
+import '../../core/widgets/companion.dart';
 import '../../core/widgets/banner.dart';
 import '../../core/widgets/common.dart';
 import '../../core/widgets/page.dart';
@@ -44,7 +45,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
           ? 'Come back tomorrow — consistency is what makes a baseline.'
           : '$done of ${plan.length} done. Up next: ${Games.of(next).title}.',
       cta: next == null ? null : (done == 0 ? 'Start' : 'Continue'),
-      art: OrbitArt(t: 0.15),
+      art: MeadowTrailArt(),
       textWidth: wide ? 0.58 : 0.64,
       onTap: next == null ? null : () => openGame(context, next),
       footer: Row(
@@ -141,7 +142,7 @@ class _PlayScreenState extends ConsumerState<PlayScreen> {
           ),
         ),
         const SliverToBoxAdapter(
-          child: SectionHeader('Calm corner', subtitle: 'Breathe or ground yourself with Pip. Not measured — just for you.'),
+          child: SectionHeader('Calm corner', subtitle: 'Breathe or ground yourself with $companionName. Not measured — just for you.'),
         ),
         SliverPadding(
           padding: const EdgeInsets.symmetric(horizontal: Space.gutter),

@@ -174,7 +174,7 @@ class AboutScreen extends StatelessWidget {
           title: 'Earlier intervention, better trials',
           body: 'Identify change before irreversible damage — so therapies that alter disease progression can be '
               'tested and used while they can still help.',
-          art: OrbitArt(t: 0.3),
+          art: MeadowTrailArt(),
           minHeight: 200,
         )),
         const SliverToBoxAdapter(child: SizedBox(height: Space.lg)),

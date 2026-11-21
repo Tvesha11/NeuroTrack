@@ -3,7 +3,7 @@
 <h1 align="center">NeuroTrack</h1>
 <p align="center"><b>Learns your normal. Notices when something changes.</b><br>
 A research screening app that tracks sleep, movement and cognition against each person's own baseline —
-with Pip, a little seedling companion, and a meadow that grows as you look after yourself.
+with Jugnu, a little firefly companion, and a meadow that grows as you look after yourself.
 An app on phones, a website in the browser, from one Flutter codebase.</p>
 
 <p align="center">
@@ -14,7 +14,7 @@ An app on phones, a website in the browser, from one Flutter codebase.</p>
 </p>
 <p align="center">
 <img src="docs/screenshots/insights.jpg" width="190">
-<img src="docs/screenshots/today.jpg" width="190">
+<img src="docs/screenshots/play.jpg" width="190">
 <img src="docs/screenshots/calm.jpg" width="190">
 <img src="docs/screenshots/task.jpg" width="190">
 </p>
@@ -35,7 +35,7 @@ An app on phones, a website in the browser, from one Flutter codebase.</p>
 2. [Firebase](#firebase)
 3. [Two layouts, one codebase](#two-layouts-one-codebase)
 4. [What's in the app](#whats-in-the-app)
-5. [Pip and the meadow](#pip-and-the-meadow)
+5. [Jugnu and the meadow](#jugnu-and-the-meadow)
 6. [How the baseline works](#how-the-baseline-works)
 7. [Design system — Meadow Glass](#design-system--meadow-glass)
 8. [Project structure](#project-structure)
@@ -71,7 +71,7 @@ The app is connected to the Firebase project **Neurotrack** (`neurotrack-79634`)
 | Cloud Firestore API | ✅ enabled |
 | Firestore database | ⬜ **to do** — see 1 below |
 | Security rules (`firestore.rules`) | ⬜ **to do** — see 1 below |
-| Email/Password and Google sign-in | ⬜ **to do** — see 2 below |
+| Email/Password sign-in (Google sign-in is hidden in the app for now) | ⬜ **to do** — see 2 below |
 
 ### 1. Create the database and deploy the rules
 
@@ -137,10 +137,10 @@ Authentication → Settings → Authorised domains.
 
 | | Phone (app) | Browser, tablet, desktop (≥ 840 px — website) |
 |---|---|---|
-| Navigation | Floating liquid-glass **capsule tab bar**; content scrolling behind it is blurred | Frosted **top bar**: logo, sections in a glass capsule, theme switch, *Check-in*, avatar |
+| Navigation | Floating liquid-glass **capsule tab bar**; content scrolling behind it is blurred | Frosted **top bar**: logo, sections in a glass capsule, *Check-in*, avatar |
 | Pages | iOS large titles that collapse into a blurred glass header | Website page headers, centred 1180 px column, multi-column bento layouts, footer |
-| Signed out | Animated opening → welcome: Pip on the meadow above the sign-in buttons | The meadow as a backdrop behind a centred glass sign-in card |
-| Today | The living meadow full-bleed under the status bar; Pip's status card rests on the grass | The meadow as a large card beside Today's three, then a bento of your normal and the calm corner |
+| Signed out | Animated opening → welcome: Jugnu over the meadow above the sign-in buttons | The meadow as a backdrop behind a centred glass sign-in card |
+| Today | The living meadow full-bleed under the status bar; Jugnu's status card rests on the grass | The meadow as a large card beside Today's three, then a bento of your normal and the calm corner |
 | Sign in / up | Full-screen forms | Two-pane: twilight brand panel + form at reading width |
 | Sheets | Glass bottom sheets | Centred glass dialogs |
 | Tasks | Full screen | A phone-sized stage centred on screen, so targets and stimuli keep their size |
@@ -153,10 +153,11 @@ browsers rotate and resize freely.
 
 | Screen | What it does |
 |---|---|
-| **Opening** | The logo draws itself over a slow aurora, then the wordmark and promise fade in (app only) |
-| **Welcome / Sign in / Sign up / Reset** | The only signed-out page: Pip on a sunny meadow, Google + email/password, password-strength meter, inline errors, autofill |
+| **Opening** | The logo draws itself on a light aurora — the meadow rises, Jugnu's trail draws and the firefly lights up — then the wordmark and promise fade in (app only) |
+| **Welcome / Sign in / Sign up / Reset** | The only signed-out page: Jugnu over a sunny meadow, email/password (Google sign-in hidden for now: `googleSignInEnabled` in `auth_widgets.dart`), password-strength meter, inline errors, autofill |
+| **Verify email** | Email accounts must open their verification link before anything else (profile, tasks, data). Checks again every 5 s and on returning to the app; resend with a 30 s cooldown; “Use a different account” signs out |
 | **Profile setup** | Age, dominant hand, education (LASI-style), Colour Clash language, explicit consent |
-| **Today** | The living meadow and Pip, **Today's three** (check in · sleep log · today's tasks) with a sky-progress bar, your normal (activity rings), your three signals, the calm corner |
+| **Today** | The living meadow and Jugnu, **Today's three** (check in · sleep log · today's tasks) with a sky-progress bar, your normal (activity rings), your three signals, the calm corner |
 | **Inner-weather check-in** | "How's your inner weather?" — five skies, energy, stress, optional context tags (tired, unwell, caffeine, …) and one good thing. On heavy days: a calm minute and where to find support |
 | **Calm corner** | Guided breathing — physiological sigh, box, 4-7-8, resonance — with a liquid-glass orb and haptics, plus 5-4-3-2-1 grounding. Not measured |
 | **Play** | Daily check-in banner, a bento grid of the six tasks filterable by domain, and the calm corner |
@@ -164,7 +165,7 @@ browsers rotate and resize freely.
 | **Sleep** | Last-night hero, 4-7-8 wind-down, 7-night range chart, four sleep signals, history, manual log, **Bedside Mode** |
 | **Insights** | **Your week** (days you showed up, your usual sky, your steadiest signal, the sky day by day, good things), then the combined trend with a shaded "your normal" band, per-domain trends and drill-downs |
 | **The experiment** | Single domain vs combined: day-to-day noise and change detectability on the user's own data |
-| **Profile** | Appearance (auto/light/dark), haptics, language, research-sharing toggle, CSV export (tasks, nights, check-ins), delete data/account |
+| **Profile** | Haptics, language, research-sharing toggle, CSV export (tasks, nights, check-ins), delete data/account |
 | **The science** | Problem, approach, task-to-signal map, data sources, validation plan, goal |
 
 ### The six tasks and what they measure
@@ -192,24 +193,24 @@ Implementation notes that matter for measurement quality:
 - Colour Clash runs in English, Hindi, Kannada, Tamil, Telugu, Bengali or Marathi; reading fluency drives the
   Stroop effect, so it should run in the language a person reads most.
 
-## Pip and the meadow
+## Jugnu and the meadow
 
-The Today screen is a small living world rather than a dashboard (inspired by the warmth of self-care apps such
-as *Mellow: Self-Care & Calm*, drawn entirely in code — `lib/core/widgets/meadow_scene.dart` and
-`lib/core/widgets/companion.dart`).
+The Today screen is a small living world rather than a dashboard, drawn entirely in code —
+`lib/core/widgets/meadow_scene.dart` and `lib/core/widgets/companion.dart`. Its companion, **Jugnu** (Hindi for
+firefly), carries the logo's spark as its lantern: the little light NeuroTrack watches over.
 
 | What you see | What drives it |
 |---|---|
 | **The sky** — sunny, partly sunny, cloudy, rainy, stormy | Today's inner-weather check-in (self-report) |
 | **Clouds parting**, rain easing, the sun climbing the progress bar | **Today's three**: check in, log sleep, play today's tasks (partial credit per task) |
-| **A rainbow** and a proud Pip | All three done |
+| **A rainbow** and a proud Jugnu | All three done |
 | **The meadow** — flowers, trees, a pond, a pine, butterflies; fireflies at night | Days you showed up (any task, night or check-in). The next milestone is shown on the status card |
-| **Pip's sprout**, then a flower | The 14-day learning period; it blooms once your baseline is ready |
-| **Night meadow** — stars, moon, fireflies | Dark appearance |
+| **Jugnu's lantern** glowing brighter, then lit antennae | The 14-day learning period; its antennae light up once your baseline is ready |
+| **Night meadow** — stars, moon, fireflies | Dark appearance (off for now: the app is light only) |
 
 Ground rules:
 
-- **Pip reflects how you say you feel — never your results.** A "worth monitoring" signal must not make the
+- **Jugnu reflects how you say you feel — never your results.** A "worth monitoring" signal must not make the
   companion look upset; the clinical signal lives in the status pills and charts with careful wording.
 - **No streaks, no guilt.** Missing a day breaks nothing; the app counts days you showed up this week instead.
 - **Heavy days are met with kindness.** Rainy or stormy check-ins offer a calm minute and point to Tele-MANAS
@@ -245,7 +246,7 @@ Built with the project's `.claude/skills` (ui-ux-pro-max: nature-green + sunshin
 | Token | Value |
 |---|---|
 | Typography | **Nunito** (rounded — titles, headings, buttons, numbers) + **Inter** (reading text), bundled in `assets/fonts` (Nunito under the SIL OFL, `assets/fonts/Nunito-OFL.txt`) |
-| Backgrounds | Light: morning sky `#EAF4FB` fading to meadow `#EEF6E9` · Dark: night meadow `#0E1726` → `#070C17` |
+| Backgrounds | Morning sky `#EAF4FB` fading to meadow `#EEF6E9`. **Light only for now** — the dark palette (night meadow `#0E1726` → `#070C17`) stays in `palette.dart`; `themeMode` in `lib/app.dart` turns it back on |
 | Brand | Meadow green `#2FA36B` · sky `#4FA7EE` · sunshine `#F6B93B` · blossom `#F27BA0` · navy ink `#1E2A40` |
 | Domains | Sleep `#4A74DD→#8AB4F5` (night sky) · Movement `#2FA36B→#7BD49A` (meadow) · Cognition `#EE6F95→#F7A77E` (blossom) |
 | Status | Steady `#2FB57A` · Better `#3B9BEF` · Shift `#F2B13E` · Monitor `#EE6E86` · Learning `#8FA6C4` |
@@ -260,17 +261,18 @@ results but not a single stimulus. `test/design_system_test.dart` fails if any o
 
 Signature components (`lib/core/widgets/`):
 
-- **`MeadowScene`** — sky by weather, clouds, rain, rainbow, layered hills, growth by days, night meadow; Pip on the grass.
-- **`Pip`** — the companion: glossy body, blush, six expressions, a sprout that grows and blooms; idle bob and blink.
+- **`MeadowScene`** — sky by weather, clouds, rain, rainbow, layered hills, growth by days, night meadow; Jugnu hovering over the grass.
+- **`Companion`** — Jugnu, a firefly in a hood the colours of the logo, whose lantern is the logo's spark: six expressions (antennae perk up or droop), a glow that grows through the learning period, lit antennae once the baseline is ready; hovers, flutters, glows and blinks; hugs its lantern, which lights its hood from below and sends up drifting motes of light. The name lives in one constant, `companionName`.
 - **`GlassSurface`** — translucent body, glossy top sheen, soft lower shade and a specular rim; optional vibrancy blur.
 - **`CapsuleNavBar`** — floating liquid-glass tab bar whose lens stretches between tabs; `inline` on the website.
 - **`NTPage`** — iOS large titles or a full-bleed `hero` on phones; website headers, centred columns and the footer when wide.
 - **`CalmRow`**, **`StepScale`**, **`NTBanner`**, **`GameTile`**, **`ActivityRings`**, **`TrendChart`**, **`Sparkline`**.
 
-The **logo** is a single stroke that enters a baseline orbit, spikes into an "N" like a neural pulse, and
-leaves at a *different level than it entered* — learn the normal, notice the change — now on a sky-to-meadow
-tile with a sunshine node. It is drawn by `NeuroMarkPainter` (`lib/core/widgets/logo.dart`), the same code that
-renders the app icons and the opening.
+The **logo** is Jugnu's light over the meadow: a firefly rises from two rolling hills leaving a trail of dots —
+one for each day noticed — and glows at the top of its flight. The hill line is your normal, the trail is what
+NeuroTrack tracks, the light is you. No lettering. It is drawn by `NeuroMarkPainter` (`lib/core/widgets/logo.dart`),
+the same code that renders the app icons, splash screens and the opening; the Play and About banners carry the
+same hills-and-trail motif (`MeadowTrailArt`).
 
 ## Project structure
 
@@ -282,7 +284,7 @@ lib/
 ├── core/
 │   ├── theme/                    tokens (incl. Layout breakpoints), palette (light/dark), typography, ThemeData
 │   ├── utils/                    robust stats, dates, SVG path parser, haptics
-│   └── widgets/                  glass, buttons, fields, aurora, meadow scene, Pip, nav bar, page, banners, logo, charts/, art/
+│   └── widgets/                  glass, buttons, fields, aurora, meadow scene, companion (Jugnu), nav bar, page, banners, logo, charts/, art/
 ├── data/
 │   ├── models/                   domains, features catalogue, tasks, sessions, sleep, inner weather, profile
 │   └── services/                 baseline engine, Today's three + Your week, auth, repositories, demo data
@@ -293,7 +295,7 @@ lib/
     ├── home/ mood/ calm/ play/ games/ sleep/ insights/ profile/
     └── common/                   avatar, launch helpers, shared profile form, plain-language copy
 firestore.rules                   per-user access, immutable task records, validated sleep entries
-tool/                             brand-asset and Pip/meadow renders, screenshot harnesses (phone + website)
+tool/                             brand-asset and companion/meadow renders, screenshot harnesses (phone + website)
 test/                             statistics, baseline engine, wellbeing logic, flows, layouts, contrast + frozen stage
 ```
 
@@ -301,12 +303,13 @@ test/                             statistics, baseline engine, wellbeing logic, 
 
 ```bash
 flutter analyze                                  # static analysis (clean)
-flutter test                                     # 36 tests: stats, baseline engine, wellbeing, flows, layouts, contrast
+flutter test                                     # 38 tests: stats, baseline engine, wellbeing, flows, layouts, contrast
 flutter test tool/screenshots_test.dart          # phone screens → build/screenshots/
 flutter test tool/screenshots_web_test.dart      # website (desktop + mobile browser) → build/screenshots/web_*
 flutter test tool/screenshots_games_test.dart    # opening + every task ready and mid-play (frozen stage)
 flutter test tool/render_brand_test.dart         # re-exports logo/icon PNGs into assets/branding/
-flutter test tool/render_companion_test.dart     # Pip's moods and growth + meadow weathers → build/screenshots/
+flutter test tool/render_logo_sheet_test.dart    # logo at icon sizes, adaptive layers, opening stages → build/screenshots/
+flutter test tool/render_companion_test.dart     # Jugnu's moods and glow + meadow weathers → build/screenshots/
 dart run flutter_launcher_icons                  # regenerate app + web icons from assets/branding
 dart run flutter_native_splash:create            # regenerate native launch screens
 flutter build web                                # production website → build/web

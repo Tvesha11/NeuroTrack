@@ -64,18 +64,23 @@ class Env {
     required this.signedIn,
     required this.onboardingSeen,
     this.profileComplete = true,
-    this.dark = true,
+    this.dark = false,
     this.splash = false,
     this.size = phone,
     this.web = false,
+    this.emailVerified = true,
   });
   final bool signedIn;
   final bool onboardingSeen;
   final bool profileComplete;
+  /// Only the saved preference: the app is light only for now (app.dart).
   final bool dark;
   final bool splash;
   final Size size;
   final bool web;
+
+  /// false: a new email-and-password account that hasn't opened its link.
+  final bool emailVerified;
 }
 
 Future<ProviderContainer> pumpApp(WidgetTester tester, Env env, {bool settleFirst = true}) async {
@@ -90,7 +95,9 @@ Future<ProviderContainer> pumpApp(WidgetTester tester, Env env, {bool settleFirs
   final now = DateTime.now();
   final demo = DemoSeed.generate(now);
   final repo = LocalDataRepository(sessions: demo.sessions, sleep: demo.sleep, moods: demo.moods);
-  const user = AppUser(uid: 'preview', email: 'tvesha@example.com', displayName: 'Tvesha Sharma', providers: ['google.com']);
+  final user = env.emailVerified
+      ? const AppUser(uid: 'preview', email: 'tvesha@example.com', displayName: 'Tvesha Sharma', providers: ['google.com'])
+      : const AppUser(uid: 'preview', email: 'tvesha@example.com', displayName: 'Tvesha Sharma', emailVerified: false, providers: ['password']);
   await repo.saveProfile(UserProfile(
     uid: 'preview',
     name: 'Tvesha Sharma',

@@ -22,7 +22,7 @@ import 'breathing.dart';
 enum _Stage { ready, running, paused, done }
 
 /// Guided breathing: a liquid-glass orb fills and empties with the breath,
-/// Pip rests inside with eyes closed, and a ring traces each phase. A light
+/// Jugnu rests inside with eyes closed, and a ring traces each phase. A light
 /// haptic marks every change of phase. Under reduced motion the orb stays
 /// still and the ring, words and countdown carry the rhythm.
 class BreatheScreen extends ConsumerStatefulWidget {
@@ -271,7 +271,7 @@ class _Caption extends StatelessWidget {
         body = 'Sit comfortably. Follow the orb — it fills as you breathe in and empties as you breathe out.';
       case _Stage.done:
         title = 'Nicely done';
-        body = '${Dates.clock(Duration(seconds: seconds.round()))} of slow breathing. Pip feels calmer too.';
+        body = '${Dates.clock(Duration(seconds: seconds.round()))} of slow breathing. $companionName feels calmer too.';
       case _Stage.running || _Stage.paused:
         final m = pattern.at(seconds);
         title = stage == _Stage.paused ? 'Paused' : m.phase.kind.label;
@@ -307,7 +307,7 @@ class _Caption extends StatelessWidget {
   }
 }
 
-/// The breathing orb: a glossy sky-to-meadow sphere with Pip resting inside
+/// The breathing orb: a glossy sky-to-meadow sphere with Jugnu resting inside
 /// and a ring that traces the current phase.
 class _Orb extends StatelessWidget {
   const _Orb({required this.diameter, required this.scale, required this.ring, this.semantics});
@@ -331,7 +331,7 @@ class _Orb extends StatelessWidget {
               size: Size.square(diameter + 40),
               painter: _OrbPainter(scale: scale, ring: ring, dark: p.isDark, track: p.textPrimary.withValues(alpha: 0.12), progress: p.accent),
             ),
-            Pip(size: diameter * 0.34, mood: PipMood.calm, growth: 1, bloom: true, animate: false),
+            Companion(size: diameter * 0.34, mood: CompanionMood.calm, growth: 1, lit: true, animate: false),
           ],
         ),
       ),

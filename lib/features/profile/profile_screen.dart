@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -140,26 +139,7 @@ class ProfileScreen extends ConsumerWidget {
       header: 'Preferences',
       inset: inset,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(Space.lg, Space.md, Space.lg, Space.md),
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  const GradientIcon(CupertinoIcons.circle_lefthalf_fill, gradient: NTColors.tileSlate, size: 32),
-                  const SizedBox(width: Space.lg),
-                  Text('Appearance', style: NTType.body.copyWith(color: p.textPrimary, fontWeight: FontWeight.w500)),
-                ],
-              ),
-              const SizedBox(height: Space.md),
-              NTSegmented<ThemeMode>(
-                segments: const {ThemeMode.system: 'Automatic', ThemeMode.light: 'Light', ThemeMode.dark: 'Dark'},
-                value: settings.themeMode,
-                onChanged: ref.read(settingsProvider.notifier).setThemeMode,
-              ),
-            ],
-          ),
-        ),
+        // No Appearance setting while the app is light only (see app.dart).
         GroupedTile(
           icon: CupertinoIcons.waveform,
           gradient: NTColors.tileBlush,

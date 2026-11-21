@@ -3,7 +3,7 @@
     "short_name": "NeuroTrack",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0E1726",
+    "background_color": "#EAF4FB",
     "theme_color": "#2FA36B",
     "description": "Learns your normal from one-minute games and a sleep log, then gently notices when something changes.",
     "orientation": "any",

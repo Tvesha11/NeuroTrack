@@ -212,7 +212,7 @@ class _GroundingScreenState extends ConsumerState<GroundingScreen> {
       key: const ValueKey('done'),
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const Pip(size: 140, mood: PipMood.bright, bloom: true),
+        const Companion(size: 140, mood: CompanionMood.bright, lit: true),
         const SizedBox(height: Space.xl),
         Text('You’re here, right now', textAlign: TextAlign.center, style: NTType.title1.copyWith(color: p.textPrimary)),
         const SizedBox(height: Space.sm),

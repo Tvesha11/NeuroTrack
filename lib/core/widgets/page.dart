@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../theme/palette.dart';
 import '../theme/tokens.dart';
@@ -79,7 +80,7 @@ class NTPage extends StatefulWidget {
   final double? maxContentWidth;
 
   /// Phones only: a full-bleed header that replaces the large title and
-  /// starts beneath the status bar (e.g. Today's meadow scene). The compact
+  /// starts beneath the status bar (e.g. Today's sky and orbit). The compact
   /// bar fades in once the first [heroHeight] pixels have scrolled away.
   final Widget? hero;
   final double heroHeight;
@@ -172,7 +173,17 @@ class _NTPageState extends State<NTPage> {
           height: barHeight,
           child: ValueListenableBuilder<double>(
             valueListenable: _progress,
-            builder: (context, t, _) => _CompactBar(t: t, title: widget.title, top: top, showBack: widget.showBack),
+            builder: (context, t, _) {
+              final bar = _CompactBar(t: t, title: widget.title, top: top, showBack: widget.showBack);
+              // Once the frosted bar covers a hero (e.g. a night sky), its
+              // own background decides the status-bar icons.
+              if (widget.hero == null || t < 0.5) return bar;
+              final style = p.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark;
+              return AnnotatedRegion<SystemUiOverlayStyle>(
+                value: style.copyWith(statusBarColor: Colors.transparent, systemNavigationBarColor: Colors.transparent),
+                child: bar,
+              );
+            },
           ),
         ),
       ],

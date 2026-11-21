@@ -118,16 +118,16 @@ flutter_launcher_icons:
   web:
     generate: true
     image_path: "assets/branding/app_icon.png"
-    background_color: "#0E1726"
+    background_color: "#EAF4FB"
     theme_color: "#2FA36B"
 
-# Native launch screen: the night-meadow colour so the animated opening page in
+# Native launch screen: the morning-sky colour so the animated opening page in
 # Flutter takes over seamlessly. Regenerate with: dart run flutter_native_splash:create
-# (web is excluded: web/index.html carries its own light/dark loader.)
+# (web is excluded: web/index.html carries its own loader.)
 flutter_native_splash:
-  color: "#070C17"
+  color: "#EAF4FB"
   android_12:
-    color: "#070C17"
+    color: "#EAF4FB"
     image: assets/branding/splash_android12.png
-    icon_background_color: "#070C17"
+    icon_background_color: "#EAF4FB"
   web: false

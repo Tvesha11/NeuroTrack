@@ -12,6 +12,7 @@ import 'core/widgets/aurora.dart';
 import 'core/widgets/buttons.dart';
 import 'core/widgets/logo.dart';
 import 'core/widgets/page.dart';
+import 'features/auth/verify_email_screen.dart';
 import 'features/auth/welcome_screen.dart';
 import 'features/setup/profile_setup_screen.dart';
 import 'features/shell/main_shell.dart';
@@ -34,7 +35,9 @@ class NeuroTrackApp extends ConsumerWidget {
       navigatorKey: rootNavigatorKey,
       theme: buildNeuroTheme(NTPalette.light),
       darkTheme: buildNeuroTheme(NTPalette.dark),
-      themeMode: settings.themeMode,
+      // Light only for now. The dark palette and the saved setting stay in
+      // code so dark mode can come back by restoring settings.themeMode.
+      themeMode: ThemeMode.light,
       scrollBehavior: const NeuroScrollBehavior(),
       builder: (context, child) {
         final dark = Theme.of(context).brightness == Brightness.dark;
@@ -59,7 +62,7 @@ Widget _webTopBar(BuildContext context) => const WebTopBar();
 Widget _siteFooter(BuildContext context) => const SiteFooter();
 
 /// Decides what the person sees. App: opening animation → welcome (sign in
-/// / sign up) → profile setup → the app. Website: the same, without the
+/// / sign up) → verify email → profile setup → the app. Website: the same, without the
 /// opening animation. Any change of signed-in user clears pushed routes.
 class RootGate extends ConsumerWidget {
   const RootGate({super.key});
@@ -81,6 +84,9 @@ class RootGate extends ConsumerWidget {
         child = const _Loading();
       } else if (user == null) {
         child = const WelcomeScreen();
+      } else if (user.usesPassword && !user.emailVerified) {
+        // Email accounts must confirm their address before going further.
+        child = const VerifyEmailScreen();
       } else {
         final profile = ref.watch(profileProvider);
         if (profile.hasError && !profile.hasValue) {

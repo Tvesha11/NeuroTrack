@@ -22,7 +22,6 @@ import '../../core/widgets/pressable.dart';
 import '../../data/models/domain.dart';
 import '../../data/models/game_info.dart';
 import '../../data/models/mood_entry.dart';
-import '../../data/services/auth_service.dart';
 import '../../data/services/baseline_engine.dart';
 import '../../data/services/rituals.dart';
 import '../../state/providers.dart';
@@ -49,24 +48,24 @@ class _Sky {
   double get growth => report.isEmpty ? 0 : (report.learningDay / BaselineEngine.learningDays).clamp(0.0, 1.0);
   bool get bloom => report.ready;
 
-  /// Pip mirrors the person's inner weather — and is proud of them once
+  /// Jugnu mirrors the person's inner weather — and is proud of them once
   /// the day's three small things are done.
-  PipMood get pipMood {
-    final mood = PipMood.fromWeather(weather);
+  CompanionMood get companionMood {
+    final mood = CompanionMood.fromWeather(weather);
     if (!rituals.allDone) return mood;
-    return mood == PipMood.bright ? mood : PipMood.happy;
+    return mood == CompanionMood.bright ? mood : CompanionMood.happy;
   }
 
-  MeadowScene scene({double pipX = 0.62, double pipScale = 0.3}) => MeadowScene(
+  MeadowScene scene({double companionX = 0.62, double companionScale = 0.3}) => MeadowScene(
         weather: weather,
         clearing: rituals.progress,
         rainbow: rituals.allDone,
         daysCared: days,
-        pipMood: pipMood,
-        pipGrowth: growth,
-        pipBloom: bloom,
-        pipX: pipX,
-        pipScale: pipScale,
+        companionMood: companionMood,
+        companionGrowth: growth,
+        companionLit: bloom,
+        companionX: companionX,
+        companionScale: companionScale,
       );
 }
 
@@ -115,7 +114,6 @@ class HomeScreen extends ConsumerWidget {
     );
     final notices = [
       if (preview) const _PreviewChip(),
-      if (user != null && user.usesPassword && !user.emailVerified) const _VerifyEmailCard(),
     ];
 
     if (wide) {
@@ -247,7 +245,7 @@ class _Disclaimer extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(Space.gutter + Space.xs, Space.xl, Space.gutter, 0),
           child: Text(
             'NeuroTrack is a research screening tool. It does not diagnose, treat or predict any disease. '
-            'Pip reflects how you say you feel — never your results.',
+            '$companionName reflects how you say you feel — never your results.',
             style: NTType.footnote.copyWith(color: context.nt.textTertiary),
           ),
         ),
@@ -271,10 +269,10 @@ class _SceneHero extends ConsumerWidget {
     final now = DateTime.now();
     final ink = MeadowScene.inkOn(sky.weather, sky.rituals.progress, night: p.isDark);
     final height = top + HomeScreen._heroBody;
-    // One box: the meadow behind, Pip's status card resting on its grass.
+    // One box: the meadow behind, Jugnu's status card resting on its grass.
     return Stack(
       children: [
-        Positioned(left: 0, right: 0, top: 0, height: height, child: sky.scene(pipX: 0.65)),
+        Positioned(left: 0, right: 0, top: 0, height: height, child: sky.scene(companionX: 0.65)),
         Column(
           children: [
             SizedBox(height: height - HomeScreen._overlap),
@@ -335,7 +333,7 @@ class _SceneCard extends StatelessWidget {
         borderRadius: br,
         child: Stack(
           children: [
-            Positioned.fill(child: sky.scene(pipX: 0.6, pipScale: 0.32)),
+            Positioned.fill(child: sky.scene(companionX: 0.6, companionScale: 0.32)),
             Positioned(left: Space.xl, top: Space.xl, child: _WeatherButton(weather: sky.weather)),
             Positioned.fill(
               child: IgnorePointer(
@@ -372,7 +370,7 @@ class _WeatherButton extends StatelessWidget {
 
   final Weather? weather;
 
-  /// Short label, for the phone sky where Pip needs the room.
+  /// Short label, for the phone sky where Jugnu needs the room.
   final bool compact;
 
   @override
@@ -415,7 +413,7 @@ class _WeatherButton extends StatelessWidget {
   }
 }
 
-/// Pip's line for the day and a sky-progress bar: the sun climbs as the
+/// Jugnu's line for the day and a sky-progress bar: the sun climbs as the
 /// day's three small things get done.
 class _StatusCard extends StatelessWidget {
   const _StatusCard({required this.sky});
@@ -442,7 +440,7 @@ class _StatusCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('${pipFeeling(sky.weather)}${r.allDone ? ' — and proud of you' : ''}', style: NTType.title3.copyWith(color: p.textPrimary)),
+                    Text('${companionFeeling(sky.weather)}${r.allDone ? ' — and proud of you' : ''}', style: NTType.title3.copyWith(color: p.textPrimary)),
                     const SizedBox(height: 2),
                     Text(r.encouragement, style: NTType.footnote.copyWith(color: p.textSecondary)),
                   ],
@@ -575,7 +573,7 @@ class _TodaysThree extends ConsumerWidget {
     final lastNight = nights == null || nights.isEmpty ? null : (nights.toList()..sort((a, b) => b.wakeTime.compareTo(a.wakeTime))).first;
 
     final (String? cta, IconData? ctaIcon, VoidCallback? onCta) = !r.checkedIn
-        ? ('Check in with Pip', CupertinoIcons.cloud_sun_fill, () => showMoodCheckIn(context))
+        ? ('Check in with $companionName', CupertinoIcons.cloud_sun_fill, () => showMoodCheckIn(context))
         : !r.sleepLogged
             ? ('Log last night’s sleep', CupertinoIcons.moon_zzz_fill, () => showSleepLogSheet(context))
             : next != null
@@ -739,14 +737,14 @@ class _CalmCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Pip(size: 48, mood: PipMood.calm, animate: false),
+              const Companion(size: 48, mood: CompanionMood.calm, animate: false),
               const SizedBox(width: Space.md),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('Need a moment?', style: NTType.title3.copyWith(color: p.textPrimary)),
-                    Text('Breathe or ground yourself with Pip. Not measured — just for you.', style: NTType.footnote.copyWith(color: p.textSecondary)),
+                    Text('Breathe or ground yourself with $companionName. Not measured — just for you.', style: NTType.footnote.copyWith(color: p.textSecondary)),
                   ],
                 ),
               ),
@@ -791,77 +789,6 @@ class _PreviewChip extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _VerifyEmailCard extends ConsumerStatefulWidget {
-  const _VerifyEmailCard();
-
-  @override
-  ConsumerState<_VerifyEmailCard> createState() => _VerifyEmailCardState();
-}
-
-class _VerifyEmailCardState extends ConsumerState<_VerifyEmailCard> {
-  bool _busy = false;
-
-  Future<void> _run(Future<void> Function() action, String done) async {
-    setState(() => _busy = true);
-    try {
-      await action();
-      if (mounted) showToast(context, done);
-    } on AuthFailure catch (e) {
-      if (mounted) showToast(context, e.message, icon: CupertinoIcons.exclamationmark_triangle_fill);
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.nt;
-    final auth = ref.read(authServiceProvider);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: Space.md),
-      child: GlassCard(
-        tint: NTColors.amber,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(CupertinoIcons.envelope_badge_fill, color: p.ink(NTColors.amber)),
-                const SizedBox(width: Space.sm),
-                Text('Verify your email', style: NTType.headline.copyWith(color: p.textPrimary)),
-              ],
-            ),
-            const SizedBox(height: Space.xs),
-            Text('We sent a link to ${ref.watch(currentUserProvider)?.email ?? 'your inbox'}. It keeps your research data tied to you.',
-                style: NTType.footnote.copyWith(color: p.textSecondary)),
-            const SizedBox(height: Space.md),
-            Row(
-              children: [
-                Expanded(
-                  child: NTButton.glass(
-                    label: 'Resend',
-                    height: 44,
-                    loading: _busy,
-                    onPressed: () => _run(auth.sendEmailVerification, 'Verification email sent'),
-                  ),
-                ),
-                const SizedBox(width: Space.sm),
-                Expanded(
-                  child: NTButton(
-                    label: 'I’ve verified',
-                    height: 44,
-                    onPressed: _busy ? null : () => _run(() async => auth.reload(), 'Checked your status'),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
       ),
     );
   }

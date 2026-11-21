@@ -1,4 +1,5 @@
 import '../../core/utils/dates.dart';
+import '../../core/widgets/companion.dart' show companionName;
 import '../models/domain.dart';
 import '../models/game_info.dart';
 import '../models/game_session.dart';
@@ -48,14 +49,14 @@ class DailyRituals {
       };
 }
 
-/// How Pip, the companion, describes the day's inner weather.
-String pipFeeling(Weather? w) => switch (w) {
-      null => 'Pip is waiting to hear about your day',
-      Weather.sunny => 'Pip is feeling bright today',
-      Weather.partly => 'Pip is feeling cheerful today',
-      Weather.cloudy => 'Pip is feeling a little grey today',
-      Weather.rainy => 'Pip is feeling drizzly today',
-      Weather.stormy => 'Pip is weathering a storm today',
+/// How Jugnu, the companion, describes the day's inner weather.
+String companionFeeling(Weather? w) => switch (w) {
+      null => '$companionName is waiting to hear about your day',
+      Weather.sunny => '$companionName is feeling bright today',
+      Weather.partly => '$companionName is feeling cheerful today',
+      Weather.cloudy => '$companionName is feeling a little grey today',
+      Weather.rainy => '$companionName is feeling drizzly today',
+      Weather.stormy => '$companionName is weathering a storm today',
     };
 
 /// The week in a few bold numbers, for Insights → Your week.

@@ -43,11 +43,17 @@ abstract final class Validators {
 /// On wide screens (the website) a two-pane page: a brand panel on the left
 /// and the form at a comfortable reading width on the right.
 class AuthScaffold extends StatelessWidget {
-  const AuthScaffold({super.key, required this.title, required this.subtitle, required this.children});
+  const AuthScaffold({super.key, required this.title, required this.subtitle, required this.children, this.onBack, this.art});
 
   final String title;
   final String subtitle;
   final List<Widget> children;
+
+  /// Back action; defaults to popping the page.
+  final VoidCallback? onBack;
+
+  /// Phone header art in place of the logo.
+  final Widget? art;
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +84,8 @@ class AuthScaffold extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            BackPill(onTap: () => Navigator.of(context).maybePop()),
+                            BackPill(onTap: onBack ?? () => Navigator.of(context).maybePop()),
+                            if (art != null) ...[const SizedBox(height: Space.xl), art!],
                             const SizedBox(height: Space.xxxl),
                             Semantics(header: true, child: Text(title, style: NTType.largeTitle.copyWith(color: p.textPrimary, fontSize: 38))),
                             const SizedBox(height: Space.sm),
@@ -111,10 +118,10 @@ class AuthScaffold extends StatelessWidget {
                   GlassIconButton(
                     icon: CupertinoIcons.chevron_back,
                     semanticLabel: 'Back',
-                    onPressed: () => Navigator.of(context).maybePop(),
+                    onPressed: onBack ?? () => Navigator.of(context).maybePop(),
                   ),
                   const SizedBox(height: Space.xxl),
-                  const NeuroMark(size: 52),
+                  art ?? const NeuroMark(size: 52),
                   const SizedBox(height: Space.xl),
                   Semantics(header: true, child: Text(title, style: NTType.largeTitle.copyWith(color: p.textPrimary))),
                   const SizedBox(height: Space.sm),
@@ -297,6 +304,10 @@ class PreviewNotice extends StatelessWidget {
     );
   }
 }
+
+/// Google sign-in is hidden for now; flip to true to bring the button back
+/// on the welcome, sign-in and sign-up pages.
+const googleSignInEnabled = false;
 
 /// "Continue with Google" — white capsule with the official G.
 class GoogleButton extends ConsumerStatefulWidget {

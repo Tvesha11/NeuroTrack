@@ -24,7 +24,7 @@ import 'shots.dart';
 void main() {
   setUpAll(loadFonts);
 
-  testWidgets('tabs dark', (tester) async {
+  testWidgets('tabs', (tester) async {
     final c = await pumpApp(tester, Env(signedIn: true, onboardingSeen: true));
     for (final (i, name) in [(0, 'home'), (1, 'play'), (2, 'sleep'), (3, 'insights'), (4, 'profile')]) {
       c.read(navIndexProvider.notifier).go(i);
@@ -51,7 +51,8 @@ void main() {
   });
 
   testWidgets('capsule over content', (tester) async {
-    for (final dark in [true, false]) {
+    // Light only for now; add true back along with dark mode.
+    for (final dark in [false]) {
       final c = await pumpApp(tester, Env(signedIn: true, onboardingSeen: true, dark: dark));
       c.read(navIndexProvider.notifier).go(1);
       await settle(tester, 16);
@@ -74,6 +75,10 @@ void main() {
     rootNavigatorKey.currentState!.push(CupertinoPageRoute(builder: (_) => const SignInScreen()));
     await settle(tester);
     await shot(tester, '3_sign_in');
+    await tester.pumpWidget(const SizedBox());
+
+    await pumpApp(tester, Env(signedIn: true, onboardingSeen: true, emailVerified: false));
+    await shot(tester, '3_verify_email');
     await tester.pumpWidget(const SizedBox());
 
     await pumpApp(tester, Env(signedIn: true, onboardingSeen: true, profileComplete: false));
@@ -114,8 +119,9 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('pip features', (tester) async {
-    for (final dark in [false, true]) {
+  testWidgets('companion features', (tester) async {
+    // Light only for now; add true back along with dark mode.
+    for (final dark in [false]) {
       final mode = dark ? 'dark' : 'light';
       final c = await pumpApp(tester, Env(signedIn: true, onboardingSeen: true, dark: dark));
       final nav = rootNavigatorKey.currentState!;

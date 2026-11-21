@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -8,12 +7,12 @@ import '../theme/tokens.dart';
 import '../theme/typography.dart';
 import '../utils/svg_path.dart';
 
-/// The NeuroTrack mark.
+/// The NeuroTrack mark: Jugnu's light over the meadow.
 ///
-/// A single stroke enters on a baseline orbit, spikes into an "N" like a
-/// neural pulse, and leaves at a different level than it entered — the
-/// whole idea of the app (learn the normal, notice the change) drawn as one
-/// line. It ends in a glowing, tracked node.
+/// A firefly rises from the hills leaving a trail of dots — one for each day
+/// noticed — and glows at the top of its flight. The hill line is the
+/// person's normal; the trail is what NeuroTrack tracks; the light is them.
+/// Drawn in the colours of the app's meadow, no lettering.
 class NeuroMarkPainter extends CustomPainter {
   NeuroMarkPainter({
     this.ring = 1,
@@ -22,39 +21,37 @@ class NeuroMarkPainter extends CustomPainter {
     this.glow = 1,
     this.background = false,
     this.fullBleed = false,
+    this.bleed = false,
   });
 
-  /// Draw progress of the orbit, the pulse stroke and the end node (0–1).
+  /// Draw progress (0–1) of the hills rising, the trail, and the firefly.
   final double ring;
   final double signal;
   final double node;
   final double glow;
 
-  /// Paint the squircle tile behind the mark (app icon look).
+  /// Paint the sky-and-meadow tile behind the firefly (app icon look).
   final bool background;
 
   /// Fill the whole square (iOS/Android icon source; the OS masks corners).
   final bool fullBleed;
 
-  static const _r = 0.335;
-  static const _startDeg = 160.0;
-  static const _endDeg = -20.0;
+  /// Let the sky and hills run on past the square, so a scaled-down mark
+  /// still fills a larger canvas without a seam (adaptive icons, splash).
+  final bool bleed;
 
-  static Offset _onRing(double deg) =>
-      Offset(0.5 + _r * math.cos(deg * math.pi / 180), 0.5 + _r * math.sin(deg * math.pi / 180));
+  /// Where the firefly glows, in unit coordinates.
+  static const spark = Offset(0.68, 0.34);
 
-  /// The pulse, in unit coordinates. Point-symmetric about the centre.
-  static Path signalPath(double s) {
-    final start = _onRing(_startDeg);
-    final end = _onRing(_endDeg);
-    return Path()
-      ..moveTo(start.dx * s, start.dy * s)
-      ..lineTo(0.33 * s, start.dy * s)
-      ..lineTo(0.40 * s, 0.30 * s)
-      ..lineTo(0.60 * s, 0.70 * s)
-      ..lineTo(0.67 * s, end.dy * s)
-      ..lineTo(end.dx * s, end.dy * s);
+  /// The flight, in unit coordinates: a dip, then a rise to the light.
+  static Offset _flight(double t) {
+    const p0 = Offset(0.14, 0.6), c1 = Offset(0.32, 0.76), c2 = Offset(0.46, 0.3), p3 = spark;
+    final u = 1 - t;
+    return p0 * (u * u * u) + c1 * (3 * u * u * t) + c2 * (3 * u * t * t) + p3 * (t * t * t);
   }
+
+  static const _sparkCore = Color(0xFFF4FFB0);
+  static const _sparkGlow = Color(0xFFE6FF7A);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -64,136 +61,174 @@ class NeuroMarkPainter extends CustomPainter {
     final rect = Rect.fromLTWH(0, 0, s, s);
 
     if (background || fullBleed) _paintTile(canvas, rect, s);
-
-    // Orbit — two arcs leaving gaps where the pulse meets it.
-    if (ring > 0) {
-      const gap = 15.0;
-      final arcRect = Rect.fromCircle(center: Offset(s / 2, s / 2), radius: _r * s);
-      final paint = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = s * 0.027
-        ..strokeCap = StrokeCap.round
-        ..shader = SweepGradient(
-          colors: const [Color(0xFF8BE3B0), Color(0xFFBFE4FB), Color(0xFFFFFFFF), Color(0xFFFFE3A3), Color(0xFF8BE3B0)],
-          stops: const [0, 0.3, 0.55, 0.8, 1],
-        ).createShader(arcRect);
-      const sweep = (180 - 2 * gap) * math.pi / 180;
-      double rad(double d) => d * math.pi / 180;
-      canvas.drawArc(arcRect, rad(_startDeg + gap), sweep * ring, false, paint);
-      canvas.drawArc(arcRect, rad(_endDeg + gap), sweep * ring, false, paint..color = paint.color.withValues(alpha: 0.7));
-    }
-
-    // Pulse stroke with a soft neon underglow.
-    if (signal > 0) {
-      final full = signalPath(s);
-      final path = signal >= 1 ? full : _trim(full, signal);
-      if (glow > 0) {
-        canvas.drawPath(
-          path,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = s * 0.11
-            ..strokeCap = StrokeCap.round
-            ..strokeJoin = StrokeJoin.round
-            ..maskFilter = MaskFilter.blur(BlurStyle.normal, s * 0.035)
-            ..shader = const LinearGradient(colors: [Color(0xCC9FD8FF), Color(0xCC8BE3B0)]).createShader(rect)
-            ..color = Colors.white.withValues(alpha: glow),
-        );
-      }
-      canvas.drawPath(
-        path,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = s * 0.058
-          ..strokeCap = StrokeCap.round
-          ..strokeJoin = StrokeJoin.round
-          ..shader = const LinearGradient(colors: [Color(0xFFFFFFFF), Color(0xFFF2FAFF), Color(0xFFE2F8EA)])
-              .createShader(rect),
-      );
-      // Start node.
-      final start = _onRing(_startDeg) * s;
-      canvas.drawCircle(start, s * 0.034, Paint()..color = Colors.white);
-    }
-
-    // End node: the tracked point, with a reticle halo.
-    if (node > 0) {
-      final end = _onRing(_endDeg) * s;
-      final k = node;
-      canvas.drawCircle(
-        end,
-        s * 0.085 * k,
-        Paint()
-          ..color = const Color(0xFFFFD27A).withValues(alpha: 0.6 * glow)
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, s * 0.03),
-      );
-      canvas.drawCircle(
-        end,
-        s * 0.064 * k,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = s * 0.014
-          ..color = const Color(0xFFFFF1CC),
-      );
-      canvas.drawCircle(end, s * 0.04 * k, Paint()..color = Colors.white);
-    }
+    if (signal > 0) _paintTrail(canvas, s);
+    if (node > 0) _paintFirefly(canvas, s);
     canvas.restore();
   }
 
   void _paintTile(Canvas canvas, Rect rect, double s) {
-    final shape = fullBleed
-        ? (Path()..addRect(rect))
-        : (Path()..addRSuperellipse(RSuperellipse.fromRectAndRadius(rect, Radius.circular(s * 0.235))));
+    final shape = bleed
+        ? (Path()..addRect(rect.inflate(s)))
+        : fullBleed
+            ? (Path()..addRect(rect))
+            : (Path()..addRSuperellipse(RSuperellipse.fromRectAndRadius(rect, Radius.circular(s * 0.235))));
+    // With bleed, the left and right ends of each hill run on flat.
+    final edge = bleed ? s : 0.0;
     canvas.save();
     canvas.clipPath(shape);
+    // Sky: deep at the top, pale at the horizon.
     canvas.drawRect(
-      rect,
+      rect.inflate(edge),
       Paint()
         ..shader = const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF3E9BE6), Color(0xFF2C86C4), Color(0xFF1F8A57)],
-          stops: [0, 0.55, 1],
-        ).createShader(rect),
-    );
-    void glowAt(Offset c, double r, Color color) => canvas.drawCircle(
-          c,
-          r,
-          Paint()
-            ..shader = RadialGradient(colors: [color, color.withValues(alpha: 0)])
-                .createShader(Rect.fromCircle(center: c, radius: r)),
-        );
-    glowAt(Offset(s * 0.18, s * 0.12), s * 0.75, const Color(0x8077C4F7));
-    glowAt(Offset(s * 0.98, s * 0.95), s * 0.62, const Color(0x7748C483));
-    glowAt(Offset(s * 0.85, s * 0.1), s * 0.35, const Color(0x55FFD27A));
-    // Glass sheen across the top.
-    canvas.drawRect(
-      Rect.fromLTWH(0, 0, s, s * 0.5),
-      Paint()
-        ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Colors.white.withValues(alpha: 0.22), Colors.white.withValues(alpha: 0)],
-        ).createShader(Rect.fromLTWH(0, 0, s, s * 0.5)),
+          colors: [Color(0xFF2F7FD6), Color(0xFF58AEEB), Color(0xFFB9E4F6)],
+          stops: [0, 0.5, 0.74],
+        ).createShader(rect),
     );
+    // Warm light around where the firefly glows.
+    final c = spark * s;
+    canvas.drawCircle(
+      c,
+      s * 0.5,
+      Paint()..shader = RadialGradient(colors: [const Color(0xFFFFF3C4).withValues(alpha: 0.42 * glow), const Color(0x00FFF3C4)]).createShader(Rect.fromCircle(center: c, radius: s * 0.5)),
+    );
+
+    // Two rolling hills rise into place.
+    final lift = (1 - ring) * s * 0.4;
+    canvas.save();
+    canvas.translate(0, lift);
+    final back = Path()
+      ..moveTo(-edge, s * 0.7)
+      ..lineTo(0, s * 0.7)
+      ..cubicTo(s * 0.18, s * 0.6, s * 0.38, s * 0.62, s * 0.56, s * 0.7)
+      ..cubicTo(s * 0.72, s * 0.77, s * 0.86, s * 0.66, s, s * 0.63)
+      ..lineTo(s + edge, s * 0.63)
+      ..lineTo(s + edge, s + edge)
+      ..lineTo(-edge, s + edge)
+      ..close();
+    canvas.drawPath(
+      back,
+      Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF9BDB84), Color(0xFF6CBF62)]).createShader(Rect.fromLTWH(0, s * 0.6, s, s * 0.4)),
+    );
+    final front = Path()
+      ..moveTo(-edge, s * 0.83)
+      ..lineTo(0, s * 0.83)
+      ..cubicTo(s * 0.24, s * 0.72, s * 0.58, s * 0.73, s, s * 0.86)
+      ..lineTo(s + edge, s * 0.86)
+      ..lineTo(s + edge, s + edge)
+      ..lineTo(-edge, s + edge)
+      ..close();
+    canvas.drawPath(
+      front,
+      Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF4DB15C), Color(0xFF2B8648)]).createShader(Rect.fromLTWH(0, s * 0.72, s, s * 0.28)),
+    );
+    // A soft highlight along the front crest.
+    canvas.drawPath(
+      Path()
+        ..moveTo(s * 0.06, s * 0.805)
+        ..cubicTo(s * 0.26, s * 0.735, s * 0.5, s * 0.735, s * 0.72, s * 0.78),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = s * 0.012
+        ..strokeCap = StrokeCap.round
+        ..color = Colors.white.withValues(alpha: 0.28),
+    );
+    canvas.restore();
+
+    // Glass sheen across the top.
+    if (!bleed) {
+      canvas.drawRect(
+        Rect.fromLTWH(0, 0, s, s * 0.5),
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Colors.white.withValues(alpha: 0.2), Colors.white.withValues(alpha: 0)],
+          ).createShader(Rect.fromLTWH(0, 0, s, s * 0.5)),
+      );
+    }
     canvas.restore();
   }
 
-  static Path _trim(Path path, double t) {
-    final out = Path();
-    final metrics = path.computeMetrics().toList();
-    final total = metrics.fold<double>(0, (a, m) => a + m.length);
-    var remaining = total * t;
-    for (final m in metrics) {
-      if (remaining <= 0) break;
-      out.addPath(m.extractPath(0, math.min(remaining, m.length)), Offset.zero);
-      remaining -= m.length;
+  /// The flight path: a faint line with dots that grow and brighten
+  /// towards the light.
+  void _paintTrail(Canvas canvas, double s) {
+    const steps = 48;
+    final shown = signal.clamp(0.0, 1.0);
+    final line = Path()..moveTo(_flight(0).dx * s, _flight(0).dy * s);
+    for (var i = 1; i <= steps * shown; i++) {
+      final p = _flight(i / steps * 0.9) * s;
+      line.lineTo(p.dx, p.dy);
     }
-    return out;
+    canvas.drawPath(
+      line,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = s * 0.012
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
+        ..shader = LinearGradient(colors: [Colors.white.withValues(alpha: 0.05), Colors.white.withValues(alpha: 0.5)]).createShader(Rect.fromLTWH(0, 0, s, s)),
+    );
+    const dots = 6;
+    for (var i = 0; i < dots; i++) {
+      final t = i / dots * 0.86;
+      if (t > shown * 0.9) break;
+      final k = i / (dots - 1);
+      final c = _flight(t) * s;
+      canvas.drawCircle(c, s * (0.014 + 0.012 * k), Paint()..color = Color.lerp(Colors.white, _sparkCore, k)!.withValues(alpha: 0.55 + 0.45 * k));
+    }
+  }
+
+  /// Jugnu at the top of its flight: the glowing lantern trails behind a
+  /// small hooded head, wings swept back.
+  void _paintFirefly(Canvas canvas, double s) {
+    final c = spark * s;
+    final k = node;
+    canvas.drawCircle(
+      c,
+      s * 0.2 * k,
+      Paint()..shader = RadialGradient(colors: [_sparkGlow.withValues(alpha: 0.75 * glow), _sparkGlow.withValues(alpha: 0.22 * glow), _sparkGlow.withValues(alpha: 0)], stops: const [0, 0.45, 1]).createShader(Rect.fromCircle(center: c, radius: s * 0.2 * k)),
+    );
+    // Flying up and to the right, along the end of the trail.
+    final head = c + Offset(s * 0.052, -s * 0.04) * k;
+    // Wings from the shoulders, swept back over the lantern.
+    for (final (angle, length) in const [(-2.0, 0.1), (-2.75, 0.085)]) {
+      canvas.save();
+      canvas.translate(head.dx - s * 0.012 * k, head.dy - s * 0.012 * k);
+      canvas.rotate(angle);
+      final wing = Rect.fromLTWH(0, -s * 0.022 * k, s * length * k, s * 0.044 * k);
+      canvas.drawOval(wing, Paint()..color = Colors.white.withValues(alpha: 0.8));
+      canvas.drawOval(
+        wing,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = s * 0.004
+          ..color = const Color(0xFF9CCBEE),
+      );
+      canvas.restore();
+    }
+    // The lantern.
+    final r = s * 0.06 * k;
+    canvas.drawCircle(
+      c,
+      r,
+      Paint()..shader = const RadialGradient(center: Alignment(-0.25, -0.3), colors: [Colors.white, _sparkCore, Color(0xFFD3F25C)], stops: [0, 0.5, 1]).createShader(Rect.fromCircle(center: c, radius: r)),
+    );
+    // The head, in Jugnu's hood blue, with a glint.
+    final hr = s * 0.034 * k;
+    canvas.drawCircle(
+      head,
+      hr,
+      Paint()..shader = const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF6CB4F6), Color(0xFF2A6CAD)]).createShader(Rect.fromCircle(center: head, radius: hr)),
+    );
+    canvas.drawCircle(head + Offset(-hr * 0.35, -hr * 0.35), hr * 0.3, Paint()..color = Colors.white.withValues(alpha: 0.7));
   }
 
   @override
   bool shouldRepaint(NeuroMarkPainter old) =>
-      old.ring != ring || old.signal != signal || old.node != node || old.glow != glow || old.background != background;
+      old.ring != ring || old.signal != signal || old.node != node || old.glow != glow || old.background != background || old.fullBleed != fullBleed || old.bleed != bleed;
 }
 
 /// Static logo mark.
@@ -211,8 +246,8 @@ class NeuroMark extends StatelessWidget {
       );
 }
 
-/// Opening animation: orbit sweeps in, the pulse draws itself, the tracked
-/// node pops with a glow.
+/// Opening animation: the meadow rises, the firefly's trail draws itself,
+/// then the firefly lights up.
 class AnimatedNeuroMark extends StatefulWidget {
   const AnimatedNeuroMark({super.key, this.size = 148, this.background = true, this.onComplete});
 
@@ -375,20 +410,25 @@ class _GooglePainter extends CustomPainter {
   bool shouldRepaint(_GooglePainter old) => false;
 }
 
-/// Renders the mark to PNG bytes (used to export app icons). [tileOnly]
-/// draws just the sky-to-meadow tile (Android adaptive-icon background).
-Future<List<int>> renderMarkPng(int size, {bool fullBleed = true, bool background = true, double scale = 1, bool tileOnly = false}) async {
+/// Renders the mark to PNG bytes (used to export app icons and splashes).
+///
+/// The mark is drawn at [scale] about the centre. [backdrop] lets its sky and
+/// hills run on to the edges, so a scaled-down mark fills the square without
+/// a seam (Android adaptive-icon background, Android 12 splash).
+/// [transparent] renders an empty image (adaptive-icon foreground).
+Future<List<int>> renderMarkPng(int size, {bool fullBleed = true, bool background = true, double scale = 1, bool backdrop = false, bool transparent = false}) async {
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder);
   final s = size.toDouble();
-  if (scale != 1) {
-    canvas.translate(s * (1 - scale) / 2, s * (1 - scale) / 2);
-    canvas.scale(scale);
+  if (!transparent) {
+    canvas.save();
+    if (scale != 1) {
+      canvas.translate(s * (1 - scale) / 2, s * (1 - scale) / 2);
+      canvas.scale(scale);
+    }
+    NeuroMarkPainter(background: background, fullBleed: fullBleed || backdrop, bleed: backdrop).paint(canvas, Size.square(s));
+    canvas.restore();
   }
-  final painter = tileOnly
-      ? NeuroMarkPainter(background: background, fullBleed: fullBleed, ring: 0, signal: 0, node: 0, glow: 0)
-      : NeuroMarkPainter(background: background, fullBleed: fullBleed);
-  painter.paint(canvas, Size.square(s));
   final image = await recorder.endRecording().toImage(size, size);
   final data = await image.toByteData(format: ui.ImageByteFormat.png);
   return data!.buffer.asUint8List();

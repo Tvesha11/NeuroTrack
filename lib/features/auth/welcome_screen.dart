@@ -16,7 +16,7 @@ import 'auth_widgets.dart';
 import 'sign_in_screen.dart';
 import 'sign_up_screen.dart';
 
-/// The first page on every platform: Pip on a little meadow, one line about
+/// The first page on every platform: Jugnu on a little meadow, one line about
 /// NeuroTrack and the ways in — nothing else. Phones get the meadow above a
 /// glass panel; wide screens (the website) get the meadow as a backdrop
 /// behind a centred glass card.
@@ -51,7 +51,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
         ),
         const SizedBox(height: Space.sm),
         Text(
-          'Your brain’s personal baseline — a few calm minutes a day, with Pip for company.',
+          'Your brain’s personal baseline — a few calm minutes a day, with $companionName for company.',
           textAlign: TextAlign.center,
           style: NTType.body.copyWith(color: p.textSecondary),
         ),
@@ -63,8 +63,10 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
       children: [
         if (_error != null) ...[ErrorBanner(_error!), const SizedBox(height: Space.md)],
         if (preview) ...[const PreviewNotice(), const SizedBox(height: Space.md)],
-        GoogleButton(onError: (m) => setState(() => _error = m)),
-        const SizedBox(height: Space.md),
+        if (googleSignInEnabled) ...[
+          GoogleButton(onError: (m) => setState(() => _error = m)),
+          const SizedBox(height: Space.md),
+        ],
         NTButton(
           label: 'Create an account',
           icon: CupertinoIcons.mail_solid,
@@ -87,10 +89,10 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     final scene = MeadowScene(
       weather: Weather.sunny,
       daysCared: 9,
-      pipMood: PipMood.bright,
-      pipGrowth: 0.75,
-      pipX: wide ? 0.82 : 0.5,
-      pipScale: wide ? 0.2 : 0.42,
+      companionMood: CompanionMood.bright,
+      companionGrowth: 0.75,
+      companionX: wide ? 0.82 : 0.5,
+      companionScale: wide ? 0.2 : 0.42,
     );
 
     if (wide) {

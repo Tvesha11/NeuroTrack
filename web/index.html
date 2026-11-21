@@ -21,8 +21,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>NeuroTrack — learns your normal, notices change</title>
   <meta name="description" content="A few minutes of games and a sleep log each day, compared with your own baseline — so meaningful change can be noticed early. A research screening tool, never a diagnosis.">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#EAF4FB">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1726">
+  <meta name="theme-color" content="#EAF4FB">
 
   <!-- Link previews -->
   <meta property="og:title" content="NeuroTrack — your brain’s personal baseline">
@@ -32,7 +31,7 @@
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="NeuroTrack">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
@@ -42,10 +41,8 @@
 
   <!-- A calm loader in the site's own colours while Flutter starts. -->
   <style>
-    :root { color-scheme: light dark; --bg: #EAF4FB; --ink: #465270; --glow-a: rgba(79, 167, 238, .3); --glow-b: rgba(47, 163, 107, .24); --shadow: rgba(30, 58, 90, .45); }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #0E1726; --ink: #B4BFD0; --glow-a: rgba(63, 155, 232, .38); --glow-b: rgba(47, 163, 107, .3); --shadow: rgba(0, 0, 0, .6); }
-    }
+    /* Light only for now, like the app. */
+    :root { color-scheme: light; --bg: #EAF4FB; --ink: #465270; --glow-a: rgba(79, 167, 238, .3); --glow-b: rgba(47, 163, 107, .24); --shadow: rgba(30, 58, 90, .45); }
     html, body { height: 100%; margin: 0; }
     body { background: var(--bg); }
     #nt-loader {

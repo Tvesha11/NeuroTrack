@@ -9,6 +9,9 @@ Paint _glow(Color c, double sigma) => Paint()
   ..color = c
   ..maskFilter = MaskFilter.blur(BlurStyle.normal, sigma);
 
+/// Jugnu's glow, shared by the banner art.
+const _firefly = Color(0xFFE6FF7A);
+
 /// A constellation of neurons with a few "firing".
 class NeuralNetArt extends CustomPainter {
   NeuralNetArt({this.t = 0, this.seed = 3, this.density = 18});
@@ -37,8 +40,9 @@ class NeuralNetArt extends CustomPainter {
       final firing = i % 5 == 0;
       final pulse = firing ? 0.5 + 0.5 * math.sin(t * 2 * math.pi + i) : 0.0;
       final rad = 2.0 + (i % 3) * 1.1;
-      if (firing) canvas.drawCircle(nodes[i], rad * (3 + pulse * 2), _glow(Colors.white.withValues(alpha: 0.35 + pulse * 0.3), 6));
-      canvas.drawCircle(nodes[i], rad, Paint()..color = Colors.white.withValues(alpha: firing ? 0.95 : 0.6));
+      // Firing neurons glow like fireflies.
+      if (firing) canvas.drawCircle(nodes[i], rad * (3 + pulse * 2), _glow(_firefly.withValues(alpha: 0.45 + pulse * 0.3), 6));
+      canvas.drawCircle(nodes[i], rad, Paint()..color = firing ? const Color(0xFFF7FFC9) : Colors.white.withValues(alpha: 0.6));
     }
   }
 
@@ -261,6 +265,99 @@ class LotusArt extends CustomPainter {
 
   @override
   bool shouldRepaint(LotusArt old) => old.t != t;
+}
+
+/// The NeuroTrack mark as banner art: soft hills along the bottom, a trail of
+/// tracked days rising off them, and Jugnu's light at the top of its flight.
+/// [anchor] is where the firefly glows.
+class MeadowTrailArt extends CustomPainter {
+  MeadowTrailArt({this.t = 0, this.anchor = const Alignment(0.78, -0.5)});
+
+  final double t;
+  final Alignment anchor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final unit = math.min(w * 0.5, h);
+
+    // Two translucent hills, highest on the right, away from the text.
+    canvas.drawPath(
+      Path()
+        ..moveTo(w * 0.32, h)
+        ..cubicTo(w * 0.48, h * 0.74, w * 0.7, h * 0.62, w * 0.86, h * 0.7)
+        ..cubicTo(w * 0.94, h * 0.74, w * 0.98, h * 0.7, w, h * 0.66)
+        ..lineTo(w, h)
+        ..close(),
+      Paint()..color = Colors.white.withValues(alpha: 0.12),
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(w * 0.48, h)
+        ..cubicTo(w * 0.64, h * 0.82, w * 0.84, h * 0.78, w, h * 0.86)
+        ..lineTo(w, h)
+        ..close(),
+      Paint()..color = Colors.white.withValues(alpha: 0.16),
+    );
+
+    // The flight: a dip, then a rise to the light.
+    final end = anchor.alongSize(size);
+    final p0 = Offset(w * 0.5, h * 0.9);
+    final c1 = Offset(w * 0.62, h * 1.02);
+    final c2 = Offset(end.dx - w * 0.24, end.dy + h * 0.16);
+    Offset at(double t) {
+      final u = 1 - t;
+      return p0 * (u * u * u) + c1 * (3 * u * u * t) + c2 * (3 * u * t * t) + end * (t * t * t);
+    }
+
+    final line = Path()..moveTo(p0.dx, p0.dy);
+    for (var i = 1; i <= 40; i++) {
+      final p = at(i / 40 * 0.9);
+      line.lineTo(p.dx, p.dy);
+    }
+    canvas.drawPath(
+      line,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.4
+        ..strokeCap = StrokeCap.round
+        ..color = Colors.white.withValues(alpha: 0.28),
+    );
+    const dots = 6;
+    for (var i = 0; i < dots; i++) {
+      final k = i / (dots - 1);
+      canvas.drawCircle(at(k * 0.84), 2.4 + 2.4 * k, Paint()..color = Color.lerp(Colors.white, const Color(0xFFF7FFC9), k)!.withValues(alpha: 0.45 + 0.5 * k));
+    }
+
+    // Distant fireflies.
+    final pulse = 0.5 + 0.5 * math.sin(t * 2 * math.pi);
+    for (final (x, y, r) in const [(0.9, 0.18, 2.6), (0.56, 0.3, 2.0), (0.95, 0.5, 2.2)]) {
+      final c = Offset(w * x, h * y);
+      canvas.drawCircle(c, r * 4, _glow(_firefly.withValues(alpha: 0.35 + 0.2 * pulse), 5));
+      canvas.drawCircle(c, r, Paint()..color = const Color(0xFFF7FFC9));
+    }
+
+    // Jugnu: glow, wings, lantern, hooded head leading the way.
+    final k = unit / 190;
+    canvas.drawCircle(end, 34 * k, _glow(_firefly.withValues(alpha: 0.6), 16 * k));
+    final head = end + Offset(9, -7) * k;
+    for (final (angle, length) in const [(-2.0, 19.0), (-2.75, 16.0)]) {
+      canvas.save();
+      canvas.translate(head.dx - 2 * k, head.dy - 2 * k);
+      canvas.rotate(angle);
+      canvas.drawOval(Rect.fromLTWH(0, -4 * k, length * k, 8 * k), Paint()..color = Colors.white.withValues(alpha: 0.85));
+      canvas.restore();
+    }
+    final lantern = Rect.fromCircle(center: end, radius: 10.5 * k);
+    canvas.drawCircle(end, 10.5 * k, Paint()..shader = const RadialGradient(center: Alignment(-0.25, -0.3), colors: [Colors.white, Color(0xFFF4FFB0), Color(0xFFD3F25C)], stops: [0, 0.5, 1]).createShader(lantern));
+    final hood = Rect.fromCircle(center: head, radius: 6 * k);
+    canvas.drawCircle(head, 6 * k, Paint()..shader = const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF6CB4F6), Color(0xFF2A6CAD)]).createShader(hood));
+    canvas.drawCircle(head + Offset(-2, -2) * k, 1.8 * k, Paint()..color = Colors.white.withValues(alpha: 0.75));
+  }
+
+  @override
+  bool shouldRepaint(MeadowTrailArt old) => old.t != t || old.anchor != anchor;
 }
 
 /// Concentric orbits with travelling dots.

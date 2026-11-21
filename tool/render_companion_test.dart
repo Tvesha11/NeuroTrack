@@ -1,7 +1,7 @@
-// Renders Pip (every mood and growth stage) and the Today meadow scene
+// Renders Jugnu (every mood and growth stage) and the Today meadow scene
 // (weathers, progress, night, growth) to PNGs for design review.
 // Run: flutter test tool/render_companion_test.dart
-//   → build/screenshots/pip_sheet.png, build/screenshots/meadow_sheet.png
+//   → build/screenshots/companion_sheet.png, build/screenshots/meadow_sheet.png
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -12,17 +12,17 @@ import 'package:neurotrack/core/widgets/meadow_scene.dart';
 import 'package:neurotrack/data/models/mood_entry.dart';
 
 void main() {
-  test('Pip sheet', () async {
+  test('Companion sheet', () async {
     const cell = 220.0;
     const cols = 6;
     final rows = [
-      for (final m in PipMood.values) (m, 1.0, false),
-      (PipMood.happy, 0.0, false),
-      (PipMood.happy, 0.35, false),
-      (PipMood.happy, 0.7, false),
-      (PipMood.happy, 1.0, true),
-      (PipMood.bright, 1.0, true),
-      (PipMood.calm, 1.0, true),
+      for (final m in CompanionMood.values) (m, 1.0, false),
+      (CompanionMood.happy, 0.0, false),
+      (CompanionMood.happy, 0.35, false),
+      (CompanionMood.happy, 0.7, false),
+      (CompanionMood.happy, 1.0, true),
+      (CompanionMood.bright, 1.0, true),
+      (CompanionMood.calm, 1.0, true),
     ];
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder);
@@ -32,16 +32,16 @@ void main() {
       Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF9ED3F7), Color(0xFF8CCB6E)]).createShader(Rect.fromLTWH(0, 0, cell * cols, 2 * cell)),
     );
     for (var i = 0; i < rows.length; i++) {
-      final (mood, growth, bloom) = rows[i];
+      final (mood, growth, lit) = rows[i];
       canvas.save();
       canvas.translate((i % cols) * cell + 20, (i ~/ cols) * cell + 20);
-      PipPainter(mood: mood, growth: growth, bloom: bloom).paint(canvas, const Size.square(cell - 40));
+      CompanionPainter(mood: mood, growth: growth, lit: lit).paint(canvas, const Size.square(cell - 40));
       canvas.restore();
     }
     final image = await recorder.endRecording().toImage((cell * cols).round(), height.round());
     final data = await image.toByteData(format: ui.ImageByteFormat.png);
     final dir = Directory('build/screenshots')..createSync(recursive: true);
-    File('${dir.path}/pip_sheet.png').writeAsBytesSync(data!.buffer.asUint8List());
+    File('${dir.path}/companion_sheet.png').writeAsBytesSync(data!.buffer.asUint8List());
   });
 
   test('Meadow sheet', () async {
@@ -71,12 +71,12 @@ void main() {
         rainbow: rainbow,
         days: days,
         night: night,
-        pipX: 0.5,
+        companionX: 0.5,
         animation: const AlwaysStoppedAnimation(0.3),
       ).paint(canvas, const Size(w, h));
-      final pip = h * 0.32;
-      canvas.translate(w * 0.5 - pip / 2, MeadowPainter.frontTop(0.5) * h - pip * 0.93);
-      PipPainter(mood: PipMood.fromWeather(weather), growth: (days / 14).clamp(0, 1), bloom: days >= 15).paint(canvas, Size.square(pip));
+      final size = h * 0.32;
+      canvas.translate(w * 0.5 - size / 2, MeadowPainter.frontTop(0.5) * h - size * 0.93);
+      CompanionPainter(mood: CompanionMood.fromWeather(weather), growth: (days / 14).clamp(0, 1), lit: days >= 15).paint(canvas, Size.square(size));
       canvas.restore();
     }
     final rows = (cases.length / cols).ceil();

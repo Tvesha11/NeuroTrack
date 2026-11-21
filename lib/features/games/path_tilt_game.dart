@@ -33,7 +33,9 @@ class _PathTiltGameState extends ConsumerState<PathTiltGame> with SingleTickerPr
   static const _ballY = 0.72; // ball position, fraction of height
 
   final _game = Games.pathTilt;
-  late final Ticker _ticker = createTicker(_tick);
+  // Created in initState: a lazily created ticker would first be touched in
+  // dispose() when the task is quit before it starts.
+  late final Ticker _ticker;
   late final DateTime _startedAt = DateTime.now();
   StreamSubscription<AccelerometerEvent>? _sub;
   Timer? _probe;
@@ -60,6 +62,7 @@ class _PathTiltGameState extends ConsumerState<PathTiltGame> with SingleTickerPr
   @override
   void initState() {
     super.initState();
+    _ticker = createTicker(_tick);
     try {
       _sub = accelerometerEventStream(samplingPeriod: SensorInterval.gameInterval).listen(_onAccel, onError: (_) => _fallback());
     } catch (_) {

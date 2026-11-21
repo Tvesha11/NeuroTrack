@@ -100,10 +100,12 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         ),
         const SizedBox(height: Space.sm),
         NTButton(label: 'Sign in', loading: _loading, onPressed: _submit),
-        const SizedBox(height: Space.xl),
-        const OrDivider(),
-        const SizedBox(height: Space.xl),
-        GoogleButton(onError: (m) => setState(() => _error = m)),
+        if (googleSignInEnabled) ...[
+          const SizedBox(height: Space.xl),
+          const OrDivider(),
+          const SizedBox(height: Space.xl),
+          GoogleButton(onError: (m) => setState(() => _error = m)),
+        ],
         const SizedBox(height: Space.xxl),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,

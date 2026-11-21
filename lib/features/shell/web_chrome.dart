@@ -112,8 +112,6 @@ class WebTopBar extends ConsumerWidget {
                           ),
                           const SizedBox(width: Space.md),
                         ],
-                        const ThemeToggle(),
-                        const SizedBox(width: Space.md),
                         Pressable(
                           onTap: () => goToTab(context, ref, profileTab),
                           semanticLabel: 'Profile',

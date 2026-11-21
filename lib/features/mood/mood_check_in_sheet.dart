@@ -24,7 +24,7 @@ Future<void> showMoodCheckIn(BuildContext context) => showGlassSheet(context, bu
 
 /// "How's your inner weather?" — pick a sky, then optionally energy,
 /// stress, a little context and one good thing. About 20 seconds. The sky
-/// and Pip at the top change as you choose.
+/// and Jugnu at the top change as you choose.
 class MoodCheckInSheet extends ConsumerStatefulWidget {
   const MoodCheckInSheet({super.key});
 
@@ -96,11 +96,11 @@ class _MoodCheckInSheetState extends ConsumerState<MoodCheckInSheet> {
               child: MeadowScene(
                 weather: w,
                 daysCared: report.activeDays,
-                pipMood: PipMood.fromWeather(w),
-                pipGrowth: report.learningDay / BaselineEngine.learningDays,
-                pipBloom: report.ready,
-                pipScale: 0.6,
-                pipX: 0.5,
+                companionMood: CompanionMood.fromWeather(w),
+                companionGrowth: report.learningDay / BaselineEngine.learningDays,
+                companionLit: report.ready,
+                companionScale: 0.6,
+                companionX: 0.5,
               ),
             ),
           ),
@@ -111,7 +111,7 @@ class _MoodCheckInSheetState extends ConsumerState<MoodCheckInSheet> {
           ),
           const SizedBox(height: Space.xs),
           Text(
-            'No right answers. It helps Pip — and your baseline — make sense of today.',
+            'No right answers. It helps $companionName — and your baseline — make sense of today.',
             style: NTType.footnote.copyWith(color: p.textSecondary),
           ),
           const SizedBox(height: Space.lg),
@@ -351,7 +351,7 @@ class _HeavyDayCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Pip(size: 52, mood: PipMood.calm, animate: false),
+              const Companion(size: 52, mood: CompanionMood.calm, animate: false),
               const SizedBox(width: Space.md),
               Expanded(
                 child: Text('Heavy days happen. Be gentle with yourself today.', style: NTType.headline.copyWith(color: p.textPrimary)),
@@ -361,7 +361,7 @@ class _HeavyDayCard extends StatelessWidget {
           const SizedBox(height: Space.md),
           Pressable(
             onTap: () => onBreathe(!breathe),
-            semanticLabel: 'Take a calm minute with Pip after saving',
+            semanticLabel: 'Take a calm minute with $companionName after saving',
             excludeSemantics: true,
             child: Semantics(
               checked: breathe,
@@ -379,7 +379,7 @@ class _HeavyDayCard extends StatelessWidget {
                   ),
                   const SizedBox(width: Space.md),
                   Expanded(
-                    child: Text('Take a calm minute with Pip after saving', style: NTType.callout.copyWith(color: p.textPrimary)),
+                    child: Text('Take a calm minute with $companionName after saving', style: NTType.callout.copyWith(color: p.textPrimary)),
                   ),
                 ],
               ),

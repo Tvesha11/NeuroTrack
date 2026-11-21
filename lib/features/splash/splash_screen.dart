@@ -11,8 +11,9 @@ import '../../core/widgets/aurora.dart';
 import '../../core/widgets/logo.dart';
 import '../../state/providers.dart';
 
-/// Opening page: the mark draws itself over a living aurora, then the
-/// wordmark and promise fade up. Always dark, to continue the native splash.
+/// Opening page: the meadow rises, Jugnu's trail draws itself and the
+/// firefly lights up over a living aurora, then the wordmark and promise
+/// fade up. Light, to continue the native splash.
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
 
@@ -51,7 +52,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   Widget build(BuildContext context) {
     final preview = ref.watch(appConfigProvider).preview;
     return Theme(
-      data: buildNeuroTheme(NTPalette.dark),
+      data: buildNeuroTheme(NTPalette.light),
       child: Builder(builder: (context) {
         final p = context.nt;
         return Scaffold(

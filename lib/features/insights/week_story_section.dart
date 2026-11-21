@@ -9,6 +9,7 @@ import '../../core/theme/tokens.dart';
 import '../../core/theme/typography.dart';
 import '../../core/utils/dates.dart';
 import '../../core/widgets/common.dart';
+import '../../core/widgets/companion.dart';
 import '../../core/widgets/glass.dart';
 import '../../data/models/domain.dart';
 import '../../data/models/game_info.dart';
@@ -258,7 +259,7 @@ class _SkyBlock extends StatelessWidget {
         ),
         const SizedBox(height: 2),
         Text(
-          story.checkIns == 0 ? 'Tell Pip how today feels.' : '${story.checkIns} check-in${story.checkIns == 1 ? '' : 's'} this week',
+          story.checkIns == 0 ? 'Tell $companionName how today feels.' : '${story.checkIns} check-in${story.checkIns == 1 ? '' : 's'} this week',
           style: NTType.footnote.copyWith(color: ink.withValues(alpha: 0.9)),
         ),
       ],

@@ -127,10 +127,12 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
           'We’ll send a verification email. NeuroTrack is a research screening tool, not a medical device.',
           style: NTType.footnote.copyWith(color: p.textTertiary),
         ),
-        const SizedBox(height: Space.xl),
-        const OrDivider(),
-        const SizedBox(height: Space.xl),
-        GoogleButton(onError: (m) => setState(() => _error = m)),
+        if (googleSignInEnabled) ...[
+          const SizedBox(height: Space.xl),
+          const OrDivider(),
+          const SizedBox(height: Space.xl),
+          GoogleButton(onError: (m) => setState(() => _error = m)),
+        ],
         const SizedBox(height: Space.xxl),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,

@@ -7,7 +7,7 @@ import '../theme/palette.dart';
 import 'companion.dart';
 
 /// The living scene at the top of Today: a sky that shows the person's inner
-/// weather, a meadow that grows with every day they show up, and Pip.
+/// weather, a meadow that grows with every day they show up, and Jugnu.
 ///
 /// * [weather] sets the sky (null: a fair, partly sunny day).
 /// * [clearing] (0…1) is today's progress — the clouds part and the rain
@@ -25,12 +25,12 @@ class MeadowScene extends StatefulWidget {
     this.clearing = 0,
     this.rainbow = false,
     this.daysCared = 0,
-    this.pipMood = PipMood.happy,
-    this.pipGrowth = 1,
-    this.pipBloom = false,
-    this.showPip = true,
-    this.pipX = 0.5,
-    this.pipScale = 0.32,
+    this.companionMood = CompanionMood.happy,
+    this.companionGrowth = 1,
+    this.companionLit = false,
+    this.showCompanion = true,
+    this.companionX = 0.5,
+    this.companionScale = 0.32,
     this.animate = true,
     this.night,
   });
@@ -39,14 +39,14 @@ class MeadowScene extends StatefulWidget {
   final double clearing;
   final bool rainbow;
   final int daysCared;
-  final PipMood pipMood;
-  final double pipGrowth;
-  final bool pipBloom;
-  final bool showPip;
+  final CompanionMood companionMood;
+  final double companionGrowth;
+  final bool companionLit;
+  final bool showCompanion;
 
-  /// Pip's horizontal position (0…1) and size as a share of scene height.
-  final double pipX;
-  final double pipScale;
+  /// Jugnu's horizontal position (0…1) and size as a share of scene height.
+  final double companionX;
+  final double companionScale;
   final bool animate;
 
   /// Night meadow; defaults to the current theme.
@@ -118,8 +118,8 @@ class _MeadowSceneState extends State<MeadowScene> with SingleTickerProviderStat
       builder: (context, box) {
         final w = box.maxWidth;
         final h = box.maxHeight;
-        final pipSize = h * widget.pipScale;
-        final ground = MeadowPainter.frontTop(widget.pipX) * h;
+        final companionSize = h * widget.companionScale;
+        final ground = MeadowPainter.frontTop(widget.companionX) * h;
         return Stack(
           clipBehavior: Clip.none,
           children: [
@@ -134,21 +134,21 @@ class _MeadowSceneState extends State<MeadowScene> with SingleTickerProviderStat
                     rainbow: widget.rainbow,
                     days: widget.daysCared,
                     night: night,
-                    pipX: widget.showPip ? widget.pipX : -1,
+                    companionX: widget.showCompanion ? widget.companionX : -1,
                     animation: _c,
                   ),
                 ),
               ),
             ),
-            if (widget.showPip && w > 0)
+            if (widget.showCompanion && w > 0)
               Positioned(
-                left: widget.pipX * w - pipSize / 2,
-                top: ground - pipSize * 0.93,
-                child: Pip(
-                  size: pipSize,
-                  mood: widget.pipMood,
-                  growth: widget.pipGrowth,
-                  bloom: widget.pipBloom,
+                left: widget.companionX * w - companionSize / 2,
+                top: ground - companionSize * 0.93,
+                child: Companion(
+                  size: companionSize,
+                  mood: widget.companionMood,
+                  growth: widget.companionGrowth,
+                  lit: widget.companionLit,
                   animate: widget.animate,
                 ),
               ),
@@ -172,7 +172,7 @@ class MeadowPainter extends CustomPainter {
     required this.rainbow,
     required this.days,
     required this.night,
-    required this.pipX,
+    required this.companionX,
     required this.animation,
   }) : super(repaint: animation);
 
@@ -181,14 +181,14 @@ class MeadowPainter extends CustomPainter {
   final bool rainbow;
   final int days;
   final bool night;
-  final double pipX;
+  final double companionX;
   final Animation<double> animation;
 
   /// Size unit for sun, clouds, trees and flowers. Capped, so a full-screen
   /// desktop meadow shows more meadow rather than giant flowers.
   static double _unit(double w, double h) => math.min(math.min(w, h * 1.6), 760);
 
-  // Hill tops as a share of height, for x in 0…1. Pip stands on the front.
+  // Hill tops as a share of height, for x in 0…1. Jugnu hovers over the front.
   static double farTop(double x) => 0.6 - 0.045 * math.sin(math.pi * (x * 1.3 + 0.1)) + 0.02 * math.sin(2 * math.pi * (x * 1.7 + 0.3));
   static double midTop(double x) => 0.7 - 0.05 * math.sin(math.pi * (x * 1.1 + 0.05)) + 0.015 * math.sin(2 * math.pi * (x * 2.1 + 0.6));
   static double frontTop(double x) => 0.8 - 0.05 * math.sin(math.pi * x) + 0.012 * math.sin(2 * math.pi * (x * 1.5 + 0.2));
@@ -480,7 +480,7 @@ class MeadowPainter extends CustomPainter {
     var drawn = 0;
     for (final (x, depth, kind) in _flowerField) {
       if (drawn >= count) break;
-      if (pipX >= 0 && (x - pipX).abs() < 0.11) continue;
+      if (companionX >= 0 && (x - companionX).abs() < 0.11) continue;
       drawn++;
       final base = Offset(x * w, (frontTop(x) + depth) * h);
       if (base.dy > h) continue;
@@ -537,5 +537,5 @@ class MeadowPainter extends CustomPainter {
       old.rainbow != rainbow ||
       old.days != days ||
       old.night != night ||
-      old.pipX != pipX;
+      old.companionX != companionX;
 }
