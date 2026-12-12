@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Delete your account · NeuroTrack</title>
+  <meta name="description" content="Delete your NeuroTrack account and all its data — on the web or in the app. What is deleted, what is kept, and for how long.">
+  <meta name="theme-color" content="#A9D8F8">
+  <meta property="og:title" content="Delete your NeuroTrack account">
+  <meta property="og:description" content="Close your NeuroTrack account and erase everything in it.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../icons/Icon-192.png">
+  <link rel="preload" href="../site/fonts/Nunito-Black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../site/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../site/site.css">
+  <script type="module" src="../site/delete-account.js"></script>
+</head>
+<body>
+  <!-- Icon sprite: one stroke family (Lucide-style, ISC) used across the page. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-user-x" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5"/><path d="m22 8-5 5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.73 5.08A10.74 10.74 0 0 1 21.94 11.65a1 1 0 0 1 0 .7 10.75 10.75 0 0 1-1.44 2.49"/><path d="M14.08 14.16a3 3 0 0 1-4.24-4.24"/><path d="M17.48 17.5A10.75 10.75 0 0 1 2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 4.45-5.14"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-life" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to account deletion</a>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="NeuroTrack — open the app">
+        <img src="../icons/Icon-192.png" alt="" width="36" height="36">
+        <span class="wordmark">Neuro<span>Track</span></span>
+      </a>
+      <nav class="nav" aria-label="Legal pages">
+        <a href="../privacy-policy/"><svg class="i i-sm" aria-hidden="true"><use href="#i-shield"/></svg>Privacy</a>
+        <a href="./" aria-current="page"><svg class="i i-sm" aria-hidden="true"><use href="#i-user-x"/></svg>Delete account</a>
+      </nav>
+      <a class="btn btn-primary btn-sm open-app" href="../">Open NeuroTrack</a>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="tile t-danger" aria-hidden="true"><svg class="i"><use href="#i-user-x"/></svg></span>Your data</p>
+        <h1 id="title">Delete your account</h1>
+        <p class="lede">Close your NeuroTrack account and erase everything in it — right here, or from inside the app.</p>
+        <ul class="meta">
+          <li><svg class="i i-sm" aria-hidden="true"><use href="#i-timer"/></svg>Takes about a minute</li>
+          <li><svg class="i i-sm" aria-hidden="true"><use href="#i-globe"/></svg>Android, iOS and the web</li>
+        </ul>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg class="trail" viewBox="0 0 320 250">
+          <path d="M6 244 C 60 236, 96 214, 128 186 S 190 136, 222 126"/>
+          <circle cx="14" cy="242" r="3.5" opacity=".55"/>
+          <circle cx="50" cy="233" r="4.2" opacity=".65"/>
+          <circle cx="86" cy="216" r="5" opacity=".75"/>
+          <circle cx="118" cy="194" r="5.6" opacity=".85"/>
+          <circle cx="152" cy="166" r="6.2" opacity=".92"/>
+          <circle cx="186" cy="143" r="6.8"/>
+        </svg>
+        <img src="../site/img/jugnu-calm.png" alt="" width="168" height="168">
+      </div>
+    </div>
+    <svg class="hills" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 64 C 220 18, 430 26, 650 58 S 1090 108, 1440 34 V140 H0Z" fill="#C6E7B4" opacity=".75"/>
+      <path d="M0 98 C 280 52, 540 70, 780 94 S 1190 118, 1440 76 V140 H0Z" fill="#D3EDC5"/>
+      <path d="M0 124 C 320 98, 700 104, 1010 120 S 1330 128, 1440 114 V140 H0Z" fill="#E2F2D9"/>
+    </svg>
+  </section>
+
+  <main id="main" class="page">
+    <div class="wrap delete-layout">
+      <section class="glass glass-strong panel" aria-labelledby="flow-heading">
+        <h2 id="flow-heading" class="visually-hidden">Delete on the web</h2>
+
+        <div class="alert" id="alert" role="alert" hidden>
+          <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+          <p id="alert-text"></p>
+        </div>
+
+        <noscript>
+          <div class="alert"><p>This page needs JavaScript to sign you in. You can also delete your account in the app, or email us — see “Can’t sign in?”.</p></div>
+        </noscript>
+
+        <!-- 1 · Sign in -->
+        <div id="step-signin" data-step>
+          <h2 tabindex="-1">Sign in to continue</h2>
+          <p class="sub">Use the email and password you use in NeuroTrack, so we know it’s really you.</p>
+          <form id="signin-form" novalidate>
+            <div class="field">
+              <label for="email">Email</label>
+              <div class="input-wrap">
+                <svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>
+                <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="you@example.com" aria-describedby="email-error" required>
+              </div>
+              <p class="field-error" id="email-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="input-wrap">
+                <svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>
+                <input class="input has-toggle" id="password" name="password" type="password" autocomplete="current-password" aria-describedby="password-error" required>
+                <button type="button" class="toggle-visibility" id="toggle-password" aria-label="Show password" aria-pressed="false" aria-controls="password">
+                  <svg class="i" aria-hidden="true"><use href="#i-eye"/></svg>
+                </button>
+              </div>
+              <p class="field-error" id="password-error" hidden></p>
+            </div>
+            <div class="row-between" style="margin: -6px 0 12px">
+              <button type="button" class="btn btn-plain" id="forgot">Forgot password?</button>
+            </div>
+            <div class="actions">
+              <button type="submit" class="btn btn-primary btn-block" id="signin-btn"><span class="label">Continue</span></button>
+              <button type="button" class="btn btn-glass btn-block" id="google-btn" hidden><span class="label">Continue with Google</span></button>
+            </div>
+            <p class="fineprint">You stay signed in on this page only, and nothing is deleted until you confirm on the next step.</p>
+          </form>
+        </div>
+
+        <!-- 2 · Choose and confirm -->
+        <div id="step-confirm" data-step hidden>
+          <h2 tabindex="-1">Choose what to delete</h2>
+          <p class="sub">Check this is the right account, then choose.</p>
+          <div class="account-chip">
+            <span class="avatar" id="avatar" aria-hidden="true">N</span>
+            <div class="who"><strong id="who-email"></strong><span>Signed in on this page</span></div>
+            <button type="button" class="btn btn-plain" id="switch-account">Not you?</button>
+          </div>
+          <div class="counts" id="counts" aria-live="polite" aria-busy="true">
+            <div class="count"><b id="n-sessions" class="loading"></b><span>Tasks</span></div>
+            <div class="count"><b id="n-sleep" class="loading"></b><span>Sleep nights</span></div>
+            <div class="count"><b id="n-moods" class="loading"></b><span>Check-ins</span></div>
+          </div>
+          <form id="confirm-form">
+            <fieldset>
+              <legend>What would you like to delete?</legend>
+              <div class="choice">
+                <label>
+                  <input type="radio" name="mode" value="account" checked>
+                  <strong>My account and all my data</strong>
+                  <span>Your sign-in, profile, tasks, sleep log and check-ins. You won’t be able to sign in with this account again.</span>
+                </label>
+                <label>
+                  <input type="radio" name="mode" value="data">
+                  <strong>Only my data — keep my account</strong>
+                  <span>Clears your profile and history so you can start a fresh baseline. You can still sign in.</span>
+                </label>
+              </div>
+            </fieldset>
+            <label class="confirm"><input type="checkbox" id="understand"><span>I understand this is permanent and can’t be undone.</span></label>
+            <div class="actions">
+              <button type="submit" class="btn btn-danger btn-block" id="delete-btn" disabled>
+                <svg class="i" aria-hidden="true"><use href="#i-trash"/></svg><span class="label">Delete my account and data</span>
+              </button>
+              <button type="button" class="btn btn-glass btn-block" id="cancel">Cancel and sign out</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 3 · Working -->
+        <div id="step-working" data-step hidden>
+          <h2 tabindex="-1">Deleting…</h2>
+          <p class="sub">Please keep this page open — it only takes a moment.</p>
+          <ol class="progress" id="progress">
+            <li data-key="sessions"><span class="state" aria-hidden="true"></span>Tasks<span class="n"></span></li>
+            <li data-key="sleep"><span class="state" aria-hidden="true"></span>Sleep nights<span class="n"></span></li>
+            <li data-key="moods"><span class="state" aria-hidden="true"></span>Check-ins<span class="n"></span></li>
+            <li data-key="profile"><span class="state" aria-hidden="true"></span>Profile and consent<span class="n"></span></li>
+            <li data-key="account"><span class="state" aria-hidden="true"></span>Sign-in account<span class="n"></span></li>
+          </ol>
+          <p class="visually-hidden" id="progress-status" role="status"></p>
+        </div>
+
+        <!-- 4 · Done -->
+        <div id="step-done" data-step class="done" hidden>
+          <img src="../site/img/jugnu-calm.png" alt="" width="150" height="150">
+          <h2 tabindex="-1" id="done-title">Your account has been deleted</h2>
+          <p id="done-text">Your NeuroTrack sign-in and everything stored with it are gone. If you have the app installed, uninstall it to remove the settings kept on your phone.</p>
+          <p>Thank you for being part of NeuroTrack.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="../">Back to NeuroTrack</a>
+            <a class="btn btn-plain" href="../privacy-policy/">Read the privacy policy</a>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="glass panel" aria-labelledby="in-app">
+          <div class="sec-head"><span class="tile tile-sm t-ocean" aria-hidden="true"><svg class="i"><use href="#i-phone"/></svg></span><h2 id="in-app">Or delete it in the app</h2></div>
+          <ol class="steps">
+            <li><span>Open NeuroTrack and sign in.</span></li>
+            <li><span>Go to <strong>Profile</strong> — on the website, select your picture at the top right.</span></li>
+            <li><span>Under <strong>Your data</strong>, choose <strong>Delete account</strong> and confirm.</span></li>
+          </ol>
+          <p class="fineprint">For your security, the app may ask you to sign out and back in first. To keep your account but clear everything in it, choose <strong>Delete all my data</strong> instead.</p>
+        </section>
+
+        <section class="glass panel" aria-labelledby="what">
+          <div class="sec-head"><span class="tile tile-sm t-danger" aria-hidden="true"><svg class="i"><use href="#i-trash"/></svg></span><h2 id="what">What’s deleted</h2></div>
+          <ul class="check-list">
+            <li><svg class="i i-sm" aria-hidden="true"><use href="#i-check"/></svg><span>Your sign-in: email, name and password</span></li>
+            <li><svg class="i i-sm" aria-hidden="true"><use href="#i-check"/></svg><span>Your profile and consent choices</span></li>
+            <li><svg class="i i-sm" aria-hidden="true"><use href="#i-check"/></svg><span>Every task result</span></li>
+            <li><svg class="i i-sm" aria-hidden="true"><use href="#i-check"/></svg><span>Your sleep log and Bedside Mode summaries</span></li>
+            <li><svg class="i i-sm" aria-hidden="true"><use href="#i-check"/></svg><span>Your check-ins, tags and notes</span></li>
+          </ul>
+          <h3 style="margin: 20px 0 10px">What’s kept, and for how long</h3>
+          <ul class="check-list keep">
+            <li><svg class="i i-sm" aria-hidden="true"><use href="#i-clock"/></svg><span>Nothing in our database — deletion is immediate. Copies in Google’s encrypted backups expire automatically within about six months.</span></li>
+            <li><svg class="i i-sm" aria-hidden="true"><use href="#i-clock"/></svg><span>If you opted in to research, de-identified data already exported can’t be linked back to you. Email us to withdraw it where that’s still possible.</span></li>
+            <li><svg class="i i-sm" aria-hidden="true"><use href="#i-clock"/></svg><span>Settings on your phone or browser stay until you uninstall the app or clear the site’s data.</span></li>
+          </ul>
+        </section>
+
+        <section class="glass panel" aria-labelledby="help">
+          <div class="sec-head"><span class="tile tile-sm t-warm" aria-hidden="true"><svg class="i"><use href="#i-life"/></svg></span><h2 id="help">Can’t sign in?</h2></div>
+          <p>Use <strong>Forgot password?</strong> to set a new one. If that doesn’t work, email us from the address on your account and we’ll delete it for you within 30 days.</p>
+          <a class="btn btn-glass btn-sm" href="mailto:tvesha.rastogi@gmail.com?subject=Delete%20my%20NeuroTrack%20account"><svg class="i i-sm" aria-hidden="true"><use href="#i-mail"/></svg>Email tvesha.rastogi@gmail.com</a>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="../" aria-label="NeuroTrack — open the app">
+            <img src="../icons/Icon-192.png" alt="" width="36" height="36">
+            <span class="wordmark">Neuro<span>Track</span></span>
+          </a>
+          <p class="tag">Learns your normal. Notices change.</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="../">Open NeuroTrack</a></li>
+            <li><a href="../privacy-policy/">Privacy policy</a></li>
+            <li><a href="./" aria-current="page">Delete your account</a></li>
+            <li><a href="mailto:tvesha.rastogi@gmail.com">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 NeuroTrack · A research screening tool. It does not diagnose, treat or predict any disease.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
