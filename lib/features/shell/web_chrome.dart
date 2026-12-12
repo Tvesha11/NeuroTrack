@@ -14,6 +14,7 @@ import '../../data/models/game_info.dart';
 import '../../state/providers.dart';
 import '../common/avatar.dart';
 import '../common/launch.dart';
+import '../common/site_links.dart';
 import '../insights/experiment_screen.dart';
 import '../profile/about_screen.dart';
 
@@ -197,10 +198,14 @@ class SiteFooter extends ConsumerWidget {
       _FooterColumn(title: 'Research', links: [
         ('The experiment', () => openPage(context, const ExperimentScreen())),
         ('The science', () => openPage(context, const AboutScreen())),
-        ('Your profile & data', () => goToTab(context, ref, profileTab)),
       ]),
       _FooterColumn(title: 'Tasks', links: [
         for (final g in Games.all.take(4)) (g.title, () => openGame(context, g.id)),
+      ]),
+      _FooterColumn(title: 'Privacy', links: [
+        ('Privacy policy', () => openSiteLink(context, SiteLinks.privacyPolicy)),
+        ('Your profile & data', () => goToTab(context, ref, profileTab)),
+        ('Delete your account', () => openSiteLink(context, SiteLinks.deleteAccount)),
       ]),
     ];
 

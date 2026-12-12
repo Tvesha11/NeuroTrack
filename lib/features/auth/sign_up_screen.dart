@@ -9,6 +9,7 @@ import '../../core/widgets/buttons.dart';
 import '../../core/widgets/text_field.dart';
 import '../../data/services/auth_service.dart';
 import '../../state/providers.dart';
+import '../common/site_links.dart';
 import 'auth_widgets.dart';
 import 'sign_in_screen.dart';
 
@@ -123,9 +124,11 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
         const SizedBox(height: Space.xl),
         NTButton(label: 'Create account', loading: _loading, onPressed: _submit),
         const SizedBox(height: Space.md),
-        Text(
-          'We’ll send a verification email. NeuroTrack is a research screening tool, not a medical device.',
-          style: NTType.footnote.copyWith(color: p.textTertiary),
+        SiteLinkNote(
+          before: 'We’ll send a verification email. By creating an account you agree to our ',
+          link: 'Privacy policy',
+          uri: SiteLinks.privacyPolicy,
+          after: '. NeuroTrack is a research screening tool, not a medical device.',
         ),
         if (googleSignInEnabled) ...[
           const SizedBox(height: Space.xl),

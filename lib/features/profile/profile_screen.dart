@@ -18,6 +18,7 @@ import '../../data/models/user_profile.dart';
 import '../../data/services/auth_service.dart';
 import '../../state/providers.dart';
 import '../common/avatar.dart';
+import '../common/site_links.dart';
 import '../insights/experiment_screen.dart';
 import 'about_screen.dart';
 import 'edit_profile_screen.dart';
@@ -197,6 +198,13 @@ class ProfileScreen extends ConsumerWidget {
       header: 'Your data',
       inset: inset,
       children: [
+        GroupedTile(
+          icon: CupertinoIcons.hand_raised_fill,
+          gradient: NTColors.tileMint,
+          title: 'Privacy policy',
+          subtitle: 'What we store, why, and your choices',
+          onTap: () => openSiteLink(context, SiteLinks.privacyPolicy),
+        ),
         GroupedTile(
           icon: CupertinoIcons.doc_on_clipboard_fill,
           gradient: NTColors.tileOcean,

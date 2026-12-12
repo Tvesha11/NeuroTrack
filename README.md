@@ -33,15 +33,16 @@ An app on phones, a website in the browser, from one Flutter codebase.</p>
 
 1. [Run it](#run-it)
 2. [Firebase](#firebase)
-3. [Two layouts, one codebase](#two-layouts-one-codebase)
-4. [What's in the app](#whats-in-the-app)
-5. [Jugnu and the meadow](#jugnu-and-the-meadow)
-6. [How the baseline works](#how-the-baseline-works)
-7. [Design system — Meadow Glass](#design-system--meadow-glass)
-8. [Project structure](#project-structure)
-9. [Tests and tooling](#tests-and-tooling)
-10. [Research data and privacy](#research-data-and-privacy)
-11. [Known limitations and next steps](#known-limitations-and-next-steps)
+3. [Website, privacy policy and account deletion](#website-privacy-policy-and-account-deletion)
+4. [Two layouts, one codebase](#two-layouts-one-codebase)
+5. [What's in the app](#whats-in-the-app)
+6. [Jugnu and the meadow](#jugnu-and-the-meadow)
+7. [How the baseline works](#how-the-baseline-works)
+8. [Design system — Meadow Glass](#design-system--meadow-glass)
+9. [Project structure](#project-structure)
+10. [Tests and tooling](#tests-and-tooling)
+11. [Research data and privacy](#research-data-and-privacy)
+12. [Known limitations and next steps](#known-limitations-and-next-steps)
 
 ---
 
@@ -71,7 +72,7 @@ The app is connected to the Firebase project **Neurotrack** (`neurotrack-79634`)
 | Cloud Firestore API | ✅ enabled |
 | Firestore database | ⬜ **to do** — see 1 below |
 | Security rules (`firestore.rules`) | ⬜ **to do** — see 1 below |
-| Email/Password sign-in (Google sign-in is hidden in the app for now) | ⬜ **to do** — see 2 below |
+| Email/Password sign-in (Google sign-in is hidden in the app for now) | ✅ enabled (checked 12 Dec 2026) |
 
 ### 1. Create the database and deploy the rules
 
@@ -133,6 +134,42 @@ Add both in Firebase console → Project settings → the Android app → *Add f
 **Web** — Google sign-in uses a popup; `localhost` is authorised by default. Add your hosting domain under
 Authentication → Settings → Authorised domains.
 
+## Website, privacy policy and account deletion
+
+One folder holds the whole website, ready for GitHub Pages:
+
+| Address | What it is | Source |
+|---|---|---|
+| `/` | The NeuroTrack web app | `lib/` (Flutter) |
+| `/privacy-policy/` | The privacy policy — the URL for Play Console and App Store Connect | `web/privacy-policy/index.html` |
+| `/delete-account/` | Delete an account on the web: sign in, then delete the account and all its data, or only the data. Google Play's *Delete account URL* | `web/delete-account/index.html`, `web/site/delete-account.js` |
+
+```bash
+tool/build_github_pages.sh     # flutter build web → github-pages/ (relative base href, .nojekyll)
+```
+
+Upload the **contents** of `github-pages/` to the root of the branch GitHub Pages serves (Settings → Pages →
+Deploy from a branch). The folder is rebuilt from scratch each time and is git-ignored. Because the base href is
+relative, the same folder works at `https://<user>.github.io/<repo>/`, on a custom domain or on Firebase Hosting.
+
+Before publishing:
+
+1. Replace `{{CONTACT_EMAIL}}` and `{{DEVELOPER_NAME}}` in `web/privacy-policy/index.html` and
+   `web/delete-account/index.html` (the build warns while they are left in). The developer name should match the
+   Play Store listing.
+2. The phone apps link to `https://tvesha11.github.io/NeuroTrack/` (`siteUrl` in
+   `lib/features/common/site_links.dart`). If the site lives elsewhere, build the apps with
+   `--dart-define=SITE_URL=https://…/`. The web app always links to the pages beside it.
+3. Add the Pages domain (e.g. `tvesha11.github.io`) under Firebase → Authentication → Settings → Authorized
+   domains, for Google sign-in and email links on the website.
+
+The pages are static HTML and CSS in the app's Meadow Glass style: Nunito and Inter subset to WOFF2 in
+`web/site/fonts`, and Jugnu rendered from the app's own painter by `tool/render_site_art_test.dart`. The deletion
+page uses the Firebase JS SDK with the same project and an in-memory session, and deletes in the same order as
+the app — tasks, sleep, check-ins, profile, then the sign-in. The Firestore rules already let an owner delete
+their own documents, so no server code is needed. The app links to the policy from the welcome page, sign-up,
+the consent step, Profile → Your data and the website footer.
+
 ## Two layouts, one codebase
 
 | | Phone (app) | Browser, tablet, desktop (≥ 840 px — website) |
@@ -165,7 +202,7 @@ browsers rotate and resize freely.
 | **Sleep** | Last-night hero, 4-7-8 wind-down, 7-night range chart, four sleep signals, history, manual log, **Bedside Mode** |
 | **Insights** | **Your week** (days you showed up, your usual sky, your steadiest signal, the sky day by day, good things), then the combined trend with a shaded "your normal" band, per-domain trends and drill-downs |
 | **The experiment** | Single domain vs combined: day-to-day noise and change detectability on the user's own data |
-| **Profile** | Haptics, language, research-sharing toggle, CSV export (tasks, nights, check-ins), delete data/account |
+| **Profile** | Haptics, language, research-sharing toggle, privacy policy, CSV export (tasks, nights, check-ins), delete data/account |
 | **The science** | Problem, approach, task-to-signal map, data sources, validation plan, goal |
 
 ### The six tasks and what they measure
@@ -294,8 +331,12 @@ lib/
     ├── splash/ auth/ setup/
     ├── home/ mood/ calm/ play/ games/ sleep/ insights/ profile/
     └── common/                   avatar, launch helpers, shared profile form, plain-language copy
+web/
+├── index.html                    the web app's loader
+├── privacy-policy/ delete-account/   static website pages (see "Website, privacy policy and account deletion")
+└── site/                         their shared CSS, deletion script, fonts and art
 firestore.rules                   per-user access, immutable task records, validated sleep entries
-tool/                             brand-asset and companion/meadow renders, screenshot harnesses (phone + website)
+tool/                             brand-asset and companion/meadow renders, screenshot harnesses, GitHub Pages build
 test/                             statistics, baseline engine, wellbeing logic, flows, layouts, contrast + frozen stage
 ```
 
@@ -310,9 +351,11 @@ flutter test tool/screenshots_games_test.dart    # opening + every task ready an
 flutter test tool/render_brand_test.dart         # re-exports logo/icon PNGs into assets/branding/
 flutter test tool/render_logo_sheet_test.dart    # logo at icon sizes, adaptive layers, opening stages → build/screenshots/
 flutter test tool/render_companion_test.dart     # Jugnu's moods and glow + meadow weathers → build/screenshots/
+flutter test tool/render_site_art_test.dart      # Jugnu for the website pages → web/site/img/
 dart run flutter_launcher_icons                  # regenerate app + web icons from assets/branding
 dart run flutter_native_splash:create            # regenerate native launch screens
 flutter build web                                # production website → build/web
+tool/build_github_pages.sh                       # website + privacy policy + account deletion → github-pages/
 ```
 
 ## Research data and privacy
@@ -333,7 +376,8 @@ users/{uid}/moods/{yyyy-MM-dd}    at, weather, energy (1–5), stress (1–5), t
   `moods/*.goodThing` — it is a private free-text note. Weather, energy, stress and tags are the research context.
 - Check-in rules accept only known skies, 1–5 scales, at most 12 tags and a note of at most 200 characters.
 - Calm-corner sessions are kept on the device only (self-care, not research data).
-- Participants can copy their own data as CSV, delete all data, or delete their account from Profile.
+- Participants can copy their own data as CSV, delete all data, or delete their account from Profile — or delete
+  their account on the website at `/delete-account/`. The public privacy policy is at `/privacy-policy/`.
 
 ## Known limitations and next steps
 
@@ -350,7 +394,8 @@ users/{uid}/moods/{yyyy-MM-dd}    at, weather, energy (1–5), stress (1–5), t
   pair naturally with Today's three.
 - **Inner weather is self-report.** It adds context to the baseline but is not a validated mood instrument; a
   study could add PHQ-2/GAD-2 alongside it if mood itself becomes an outcome.
-- **Support numbers are text**, not tap-to-call (no `url_launcher` yet), and are India-specific.
+- **Support numbers are text**, not tap-to-call yet (`url_launcher` is in the app for website links), and are
+  India-specific.
 - **Stroop words** in each Indian language should be confirmed by a native reader before the study.
 - **Validation is still to be done:** benchmarking Key Rhythm against PhysioNet neuroQWERTY, movement against
   published gait studies, and clinical review of tasks and "worth monitoring" language (ideally NIMHANS).

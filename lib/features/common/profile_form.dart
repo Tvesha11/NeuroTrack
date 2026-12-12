@@ -7,6 +7,7 @@ import '../../core/widgets/common.dart';
 import '../../core/widgets/glass.dart';
 import '../../core/widgets/text_field.dart';
 import '../../data/models/user_profile.dart';
+import 'site_links.dart';
 
 /// Editable profile fields shared by first-run setup and Edit Profile.
 class ProfileDraft extends ChangeNotifier {
@@ -206,6 +207,7 @@ class ConsentFields extends StatelessWidget {
                 for (final (icon, text) in const [
                   (CupertinoIcons.timer, 'Task timings and scores — never what you type elsewhere'),
                   (CupertinoIcons.moon_fill, 'Your sleep log and optional bedside motion summary'),
+                  (CupertinoIcons.cloud_sun_fill, 'Your daily check-ins, tags and notes'),
                   (CupertinoIcons.person_fill, 'The profile details on these screens'),
                   (CupertinoIcons.lock_shield_fill, 'All in your own account, readable only by you'),
                 ])
@@ -220,6 +222,8 @@ class ConsentFields extends StatelessWidget {
                       ],
                     ),
                   ),
+                const SizedBox(height: Space.xs),
+                SiteLinkNote(link: 'Read the full privacy policy', uri: SiteLinks.privacyPolicy),
               ],
             ),
           ),

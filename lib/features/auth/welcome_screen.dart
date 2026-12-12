@@ -12,6 +12,7 @@ import '../../core/widgets/logo.dart';
 import '../../core/widgets/meadow_scene.dart';
 import '../../data/models/mood_entry.dart';
 import '../../state/providers.dart';
+import '../common/site_links.dart';
 import 'auth_widgets.dart';
 import 'sign_in_screen.dart';
 import 'sign_up_screen.dart';
@@ -80,8 +81,10 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
       ],
     );
 
-    final note = Text(
-      'A research screening tool — never a diagnosis.',
+    final note = SiteLinkNote(
+      before: 'A research screening tool — never a diagnosis. ',
+      link: 'Privacy',
+      uri: SiteLinks.privacyPolicy,
       textAlign: TextAlign.center,
       style: NTType.caption.copyWith(color: p.textTertiary),
     );
